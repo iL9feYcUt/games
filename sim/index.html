@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>街開発シミュレーション</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="hud">
+    <button id="hud-toggle">☰</button>
+    <div id="hud-left">
+      <div id="money">お金: <span id="money-val">1000</span></div>
+      <div id="population">人口: <span id="pop-val">0</span></div>
+      <div id="jobs">雇用枠: <span id="jobs-val">0</span></div>
+      <div id="unemployed">失業者: <span id="unemployed-val">0</span></div>
+      <div id="satisfaction">満足度: <span id="satisfaction-val">100%</span></div>
+      <div id="income">収入/s: <span id="income-val">0</span></div>
+      <div id="maintenance">維持費/s: <span id="maint-val">0</span></div>
+      <div id="net">純収支/s: <span id="net-val">0</span></div>
+    </div>
+    <div id="hud-right">
+      <div id="controls">
+      <button data-tool="road">道路</button>
+      <button data-type="house">住宅（100）</button>
+      <button data-type="factory">工場（300）</button>
+      <button data-type="park">公園（150）</button>
+      <button data-zone="res">ゾーン: 住宅</button>
+      <button data-zone="com">ゾーン: 商業</button>
+      <button data-zone="ind">ゾーン: 工業</button>
+      <button id="erase">削除</button>
+    </div>
+    <div id="zone-info" style="padding:6px;">
+      <div>需要: R:<span id="d-res">0</span> C:<span id="d-com">0</span> I:<span id="d-ind">0</span></div>
+    </div>
+      <div id="selected-info">選択: <span id="selected-val">なし</span>
+      <button id="upgrade" style="margin-left:8px">アップグレード</button>
+    </div>
+    <div id="save-controls" style="margin-left:8px">
+      <button id="save">セーブ</button>
+      <button id="load">ロード</button>
+      <button id="export">エクスポート</button>
+      <input id="import-file" type="file" accept="application/json" style="display:none">
+      <button id="import">インポート</button>
+    </div>
+    </div>
+  </div>
+  <div id="tooltip" class="tooltip" style="display:none"></div>
+  <canvas id="game" width="800" height="600"></canvas>
+  <script src="main.js"></script>
+</body>
+</html>
