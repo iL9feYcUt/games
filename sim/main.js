@@ -86,9 +86,53 @@ function makeBuildingMesh(x,y,type,level){
 }
 
 function makeRoadMesh(x,y){
-  const geo = new THREE.BoxGeometry(CELL*0.96, 0.02, CELL*0.96);
-  const mat = new THREE.MeshStandardMaterial({color:0x333333});
-  const m = new THREE.Mesh(geo, mat); m.receiveShadow = true; const p = cellToWorld(x,y); m.position.set(p.x, 0.01, p.z); return m;
+  // Create a textured road tile (plane) with a dashed center line and small curbs
+  function createRoadTexture(dir){
+    const size = 256;
+    const c = document.createElement('canvas'); c.width = c.height = size;
+    const ctx = c.getContext('2d');
+    // asphalt base
+    ctx.fillStyle = '#3b3b3b'; ctx.fillRect(0,0,size,size);
+    // subtle noise/variation
+    for(let i=0;i<200;i++){ ctx.fillStyle = `rgba(0,0,0,${Math.random()*0.06})`; ctx.fillRect(Math.random()*size, Math.random()*size, Math.random()*6, Math.random()*6); }
+    // center dashed line
+    ctx.strokeStyle = '#f2f2f2'; ctx.lineWidth = 8; ctx.setLineDash([18,18]); ctx.lineDashOffset = 0;
+    ctx.beginPath();
+    if(dir === 'vertical') { ctx.moveTo(size/2, 0); ctx.lineTo(size/2, size); }
+    else if(dir === 'horizontal'){ ctx.moveTo(0, size/2); ctx.lineTo(size, size/2); }
+    else { ctx.moveTo(size/2, 0); ctx.lineTo(size/2, size); ctx.moveTo(0, size/2); ctx.lineTo(size, size/2); }
+    ctx.stroke();
+    const tex = new THREE.CanvasTexture(c); tex.wrapS = tex.wrapT = THREE.RepeatWrapping; return tex;
+  }
+
+  // decide dominant direction from neighbors
+  const n = (y>0 && roads[y-1][x]);
+  const s = (y<ROWS-1 && roads[y+1][x]);
+  const e = (x<COLS-1 && roads[y][x+1]);
+  const w = (x>0 && roads[y][x-1]);
+  let dir = 'cross';
+  const total = (n?1:0)+(s?1:0)+(e?1:0)+(w?1:0);
+  if(total === 2 && (n && s) && !e && !w) dir = 'vertical';
+  else if(total === 2 && (e && w) && !n && !s) dir = 'horizontal';
+
+  const tex = createRoadTexture(dir);
+  const geo = new THREE.PlaneGeometry(CELL*0.96, CELL*0.96);
+  const mat = new THREE.MeshStandardMaterial({map: tex});
+  const plane = new THREE.Mesh(geo, mat); plane.receiveShadow = true; plane.rotation.x = -Math.PI/2;
+  const p = cellToWorld(x,y); plane.position.set(p.x, 0.02, p.z);
+
+  // add small curbs (lighter thin boxes) to give depth
+  const group = new THREE.Group(); group.add(plane);
+  const curbMat = new THREE.MeshStandardMaterial({color:0x666666});
+  const curbThickness = 0.04;
+  const curbHeight = 0.06;
+  // left curb
+  const curbL = new THREE.BoxGeometry(CELL*0.96, curbHeight, curbThickness);
+  const meshL = new THREE.Mesh(curbL, curbMat); meshL.position.set(p.x, curbHeight/2, p.z - (CELL*0.5 - curbThickness/2)); meshL.receiveShadow = true; meshL.castShadow = false; group.add(meshL);
+  // right curb
+  const meshR = new THREE.Mesh(curbL, curbMat); meshR.position.set(p.x, curbHeight/2, p.z + (CELL*0.5 - curbThickness/2)); meshR.receiveShadow = true; meshR.castShadow = false; group.add(meshR);
+
+  return group;
 }
 
 function updateMeshes(){
