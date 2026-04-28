@@ -16,15 +16,21 @@ const tooltip = document.getElementById('tooltip');
 
 // Simulation state
 let money = 1000;
-let mode = 'house';
+let mode = 'park';
 let eraseMode = false;
 let toolMode = 'build';
 const buildingDefs = {
-  house: {cost:100, income:2, maintenance:1, pop:4, jobs:0, color:0x6aa84f, name:'住宅'},
-  factory: {cost:300, income:8, maintenance:5, pop:0, jobs:6, color:0x999999, name:'工場'},
-  park: {cost:150, income:1, maintenance:1, pop:0, jobs:0, color:0x76c7c0, name:'公園'},
-  shop: {cost:120, income:3, maintenance:1, pop:0, jobs:2, color:0xf1c40f, name:'商店'},
-  office: {cost:200, income:4, maintenance:2, pop:0, jobs:4, color:0x3498db, name:'事務所'}
+  // Residential densities
+  house_low: {cost:0, income:0, maintenance:0.2, pop:4, jobs:0, color:0x6aa84f, name:'住宅（低）', height:2},
+  house_med: {cost:0, income:0, maintenance:0.6, pop:12, jobs:0, color:0x5aa34a, name:'住宅（中）', height:6},
+  house_high: {cost:0, income:0, maintenance:2, pop:40, jobs:0, color:0x3f8f3a, name:'住宅（高）', height:18},
+  // Commercial
+  shop_low: {cost:0, income:2, maintenance:0.5, pop:0, jobs:2, color:0xf1c40f, name:'商店（低）', height:3},
+  shop_high: {cost:0, income:6, maintenance:2, pop:0, jobs:8, color:0xe0b000, name:'商業（高）', height:12},
+  // Industrial (low density only)
+  factory_low: {cost:0, income:6, maintenance:5, pop:0, jobs:6, color:0x999999, name:'工場（低）', height:6},
+  // Parks and special
+  park: {cost:150, income:0, maintenance:0.2, pop:0, jobs:0, color:0x76c7c0, name:'公園', height:1}
 };
 
 const zones = Array.from({length:ROWS}, ()=>Array(COLS).fill(null));
@@ -36,7 +42,7 @@ const SIDEWALK_OFFSET = CELL*0.5 + SIDEWALK_WIDTH/2 + 0.02;
 
 let selected = null;
 let mouse = {x:-1,y:-1,cellX:-1,cellY:-1};
-let zoneType = 'res';
+let zoneType = 'res_low';
 
 // Three.js setup
 let renderer, scene, camera, controls3d, raycaster;
@@ -104,11 +110,12 @@ function cellToWorld(x,y){
 }
 
 function makeBuildingMesh(x,y,type,level){
-  const def = buildingDefs[type] || buildingDefs.house;
-  const height = 1 + (def.pop||0)*0.12 + (level||1) * 1.2;
+  const def = buildingDefs[type] || buildingDefs.house_low;
+  const height = def.height || (1 + (def.pop||0)*0.12 + (level||1) * 1.2);
   const geo = new THREE.BoxGeometry(CELL*0.8, height, CELL*0.8);
   const mat = new THREE.MeshStandardMaterial({color: def.color});
   const m = new THREE.Mesh(geo, mat); m.castShadow = true; m.receiveShadow = true;
+  m.userData = { type, level };
   const p = cellToWorld(x,y); m.position.set(p.x, height/2, p.z);
   return m;
 }
@@ -187,7 +194,13 @@ function updateMeshes(){
     for(let x=0;x<COLS;x++){
       const key = x+','+y;
       const b = grid[y][x];
-      if(b){ if(!buildingMeshes[key]){ const m = makeBuildingMesh(x,y,b.type,b.level||1); scene.add(m); buildingMeshes[key]=m; } else { const m = buildingMeshes[key]; const h = 1 + (buildingDefs[b.type].pop||0)*0.12 + (b.level||1)*1.2; m.scale.set(1, h / m.geometry.parameters.height, 1); m.position.y = h/2; } }
+      if(b){
+        if(!buildingMeshes[key]){ const m = makeBuildingMesh(x,y,b.type,b.level||1); scene.add(m); buildingMeshes[key]=m; }
+        else {
+          const m = buildingMeshes[key];
+          if(m.userData.type !== b.type || m.userData.level !== b.level){ scene.remove(m); delete buildingMeshes[key]; const m2 = makeBuildingMesh(x,y,b.type,b.level||1); scene.add(m2); buildingMeshes[key]=m2; }
+        }
+      }
       else { if(buildingMeshes[key]){ scene.remove(buildingMeshes[key]); delete buildingMeshes[key]; } }
       if(roads[y][x]){ if(!roadMeshes[key]){ const r = makeRoadMesh(x,y); scene.add(r); roadMeshes[key]=r; } }
       else { if(roadMeshes[key]){ scene.remove(roadMeshes[key]); delete roadMeshes[key]; } }
@@ -255,9 +268,9 @@ function generateTrips(){
   const workCells = [];
   for(let y=0;y<ROWS;y++) for(let x=0;x<COLS;x++){
     const b = grid[y][x]; if(!b) continue;
-    if(b.type === 'house') houseCells.push({x,y});
-    if(b.type === 'shop' || b.type === 'office') shopCells.push({x,y});
-    if(b.type === 'factory') workCells.push({x,y});
+    if(typeof b.type === 'string' && b.type.indexOf('house')===0) houseCells.push({x,y});
+    if(typeof b.type === 'string' && (b.type.indexOf('shop')===0 || b.type.indexOf('office')===0)) shopCells.push({x,y});
+    if(typeof b.type === 'string' && b.type.indexOf('factory')===0) workCells.push({x,y});
   }
   if(houseCells.length === 0) return;
   // for each house, small chance to generate a trip
@@ -503,7 +516,16 @@ function getCellFromEvent(ev){ const rect = renderer.domElement.getBoundingClien
 // Core simulation utilities (computeTotals, HUD, save/load, zones, etc.)
 function updateHUD(incomeTotal=0, maintTotal=0, popTotal=0, jobsTotal=0, unemployed=0, satisfaction=100){ moneyEl.textContent = Math.max(0,money).toFixed(0); popEl.textContent = popTotal; jobsEl.textContent = jobsTotal; unemployedEl.textContent = unemployed; satisfactionEl.textContent = satisfaction + '%'; incomeEl.textContent = incomeTotal.toFixed(0); maintEl.textContent = maintTotal.toFixed(0); netEl.textContent = (incomeTotal - maintTotal).toFixed(0); if(selected){ const b = grid[selected.y][selected.x]; if(b){ const def = buildingDefs[b.type]; selectedVal.textContent = `${def.name} Lv.${b.level}`; } else { selectedVal.textContent = 'なし'; } } }
 
-function computeTotals(){ let incomeTotal=0, maintTotal=0, popTotal=0, jobsTotal=0; for(let y=0;y<ROWS;y++) for(let x=0;x<COLS;x++){ const b = grid[y][x]; if(!b) continue; const def = buildingDefs[b.type]; const lvl = b.level || 1; incomeTotal += (def.income||0) * lvl; maintTotal += (def.maintenance||0) * lvl; popTotal += (def.pop||0) * lvl; jobsTotal += (def.jobs||0) * lvl; } const unemployed = Math.max(0, popTotal - jobsTotal); const unemploymentRate = popTotal>0?unemployed/popTotal:0; const maintPerPerson = popTotal>0?maintTotal/popTotal:0; let satisfaction = Math.round(100 - unemploymentRate*70 - Math.min(30, maintPerPerson*5)); satisfaction = Math.max(0,Math.min(100,satisfaction)); return {incomeTotal, maintTotal, popTotal, jobsTotal, unemployed, satisfaction}; }
+function computeTotals(){
+  let incomeTotal=0, maintTotal=0, popTotal=0, jobsTotal=0;
+  for(let y=0;y<ROWS;y++) for(let x=0;x<COLS;x++){ const b = grid[y][x]; if(!b) continue; const def = buildingDefs[b.type]; if(!def) continue; incomeTotal += (def.income||0); maintTotal += (def.maintenance||0); popTotal += (def.pop||0); jobsTotal += (def.jobs||0); }
+  const unemployed = Math.max(0, popTotal - jobsTotal);
+  const unemploymentRate = popTotal>0?unemployed/popTotal:0;
+  const maintPerPerson = popTotal>0?maintTotal/popTotal:0;
+  let satisfaction = Math.round(100 - unemploymentRate*70 - Math.min(30, maintPerPerson*5));
+  satisfaction = Math.max(0,Math.min(100,satisfaction));
+  return {incomeTotal, maintTotal, popTotal, jobsTotal, unemployed, satisfaction};
+}
 
 function computeZoneDemand(){ const t = computeTotals(); const res = Math.max(0, Math.round((t.jobsTotal - t.popTotal) * -1)); const com = Math.max(0, Math.round((t.popTotal - t.jobsTotal) * 0.5)); const ind = Math.max(0, Math.round((t.popTotal - t.jobsTotal) * 0.3)); return {res, com, ind}; }
 
@@ -512,7 +534,7 @@ function computeRCIDemand(){
   const t = computeTotals();
   // count jobs by type (approx)
   let jobs_res = 0, jobs_com = 0, jobs_ind = 0;
-  for(let y=0;y<ROWS;y++) for(let x=0;x<COLS;x++){ const b = grid[y][x]; if(!b) continue; const def = buildingDefs[b.type]; if(!def) continue; if(b.type === 'factory') jobs_ind += def.jobs||0; else if(b.type === 'shop' || b.type === 'office') jobs_com += def.jobs||0; else jobs_res += def.jobs||0; }
+  for(let y=0;y<ROWS;y++) for(let x=0;x<COLS;x++){ const b = grid[y][x]; if(!b) continue; const def = buildingDefs[b.type]; if(!def) continue; if(b.type.indexOf('factory')===0) jobs_ind += def.jobs||0; else if(b.type.indexOf('shop')===0 || b.type.indexOf('office')===0) jobs_com += def.jobs||0; else if(b.type.indexOf('house')===0) jobs_res += def.jobs||0; }
   const pop = t.popTotal; const jobs = t.jobsTotal;
   // baseline factors
   const base = 10;
@@ -595,7 +617,7 @@ function tryDevelopZone(){
       const adjRoad = (y>0 && roads[y-1][x]) || (y<ROWS-1 && roads[y+1][x]) || (x>0 && roads[y][x-1]) || (x<COLS-1 && roads[y][x+1]); if(!adjRoad) continue;
       let prob = 0.01; // base
       if(typeof z === 'string'){
-        if(z.indexOf('res')===0) prob += rci.res / 100 * 0.12; // residential builds when res demand high
+        if(z.indexOf('res')===0) prob += rci.res / 100 * 0.12;
         else if(z.indexOf('com')===0) prob += rci.com / 100 * 0.12;
         else if(z.indexOf('ind')===0) prob += rci.ind / 100 * 0.12;
       }
@@ -603,9 +625,16 @@ function tryDevelopZone(){
       let nearbyBuildings = 0; for(let oy=-1;oy<=1;oy++) for(let ox=-1;ox<=1;ox++){ const ny=y+oy, nx=x+ox; if(nx>=0&&ny>=0&&nx<COLS&&ny<ROWS){ if(grid[ny][nx]) nearbyBuildings++; } }
       prob += Math.min(0.06, nearbyBuildings * 0.01);
       if(Math.random() < prob){
-        if(typeof z === 'string' && z.indexOf('res')===0) grid[y][x] = {type:'house', level:1, placedAt:now};
-        if(typeof z === 'string' && z.indexOf('com')===0) grid[y][x] = {type: (Math.random()<0.5?'shop':'office'), level:1, placedAt:now};
-        if(typeof z === 'string' && z.indexOf('ind')===0) grid[y][x] = {type:'factory', level:1, placedAt:now};
+        if(typeof z === 'string' && z.indexOf('res')===0){
+          if(z.indexOf('res_low')===0) grid[y][x] = {type:'house_low', level:1, placedAt:now};
+          else if(z.indexOf('res_med')===0) grid[y][x] = {type:'house_med', level:1, placedAt:now};
+          else grid[y][x] = {type:'house_high', level:1, placedAt:now};
+        }
+        if(typeof z === 'string' && z.indexOf('com')===0){
+          if(z.indexOf('com_low')===0) grid[y][x] = {type:'shop_low', level:1, placedAt:now};
+          else grid[y][x] = {type:'shop_high', level:1, placedAt:now};
+        }
+        if(typeof z === 'string' && z.indexOf('ind')===0) grid[y][x] = {type:'factory_low', level:1, placedAt:now};
         computeTotalsAndUpdateHUD();
       }
     }
@@ -626,11 +655,11 @@ function autoUpgradeBuildings(){
       const b = grid[y][x]; if(!b) continue;
       // small chance to upgrade if conditions favorable
       const def = buildingDefs[b.type]; if(!def) continue;
-      const baseChance = 0.01; // base 1% per tick
+      const baseChance = 0.002; // base small chance per tick
       let bonus = 0;
-      if(b.type === 'house') bonus += rci.res / 200; // more residential demand -> upgrades
-      if(b.type === 'shop' || b.type === 'office') bonus += rci.com / 200;
-      if(b.type === 'factory') bonus += rci.ind / 200;
+      if(typeof b.type === 'string' && b.type.indexOf('house')===0) bonus += rci.res / 200;
+      if(typeof b.type === 'string' && (b.type.indexOf('shop')===0 || b.type.indexOf('office')===0)) bonus += rci.com / 200;
+      if(typeof b.type === 'string' && b.type.indexOf('factory')===0) bonus += rci.ind / 200;
       // satisfaction factor
       const sat = t.satisfaction || 50; bonus += (sat - 50) / 1000;
       const chance = Math.min(0.25, baseChance + bonus);
@@ -639,7 +668,7 @@ function autoUpgradeBuildings(){
   }
   computeTotalsAndUpdateHUD(); updateMeshes();
 }
-setInterval(autoUpgradeBuildings, 5000);
+setInterval(autoUpgradeBuildings, 30000);
 
 // Start
 computeTotalsAndUpdateHUD(); updateMeshes(); animate();
