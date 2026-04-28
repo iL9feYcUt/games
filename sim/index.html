@@ -46,7 +46,16 @@
     </div>
   </div>
   <div id="tooltip" class="tooltip" style="display:none"></div>
-  <canvas id="game" width="800" height="600"></canvas>
-  <script src="main.js"></script>
+  <div id="container"></div>
+  <!-- import map to resolve bare imports like "three" used by examples/jsm modules -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.module.js"
+    }
+  }
+  </script>
+  <!-- Use ES modules for Three.js and controls; main.js runs as a module -->
+  <script type="module" src="main.js"></script>
 </body>
 </html>
