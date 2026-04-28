@@ -455,9 +455,6 @@ const incomeEl = document.getElementById('income-val');
 const maintEl = document.getElementById('maint-val');
 const netEl = document.getElementById('net-val');
 const selectedVal = document.getElementById('selected-val');
-const upgradeBtn = document.getElementById('upgrade');
-const saveBtn = document.getElementById('save');
-const loadBtn = document.getElementById('load');
 const exportBtn = document.getElementById('export');
 const importBtn = document.getElementById('import');
 const importFile = document.getElementById('import-file');
@@ -468,13 +465,12 @@ controls.addEventListener('click', e => {
   const t = e.target.closest('button'); if(!t) return; const tool = t.dataset.tool; const type = t.dataset.type; const z = t.dataset.zone;
   if(tool === 'road'){ toolMode = 'road'; eraseMode = false; document.querySelectorAll('#controls button').forEach(b=>b.classList.remove('active')); t.classList.add('active'); return; }
   if(z){ toolMode = 'zone'; eraseMode = false; document.querySelectorAll('#controls button').forEach(b=>b.classList.remove('active')); zoneType = z; t.classList.add('active'); return; }
-  if(type){ toolMode = 'build'; mode = type; eraseMode = false; document.querySelectorAll('#controls button').forEach(b=>b.classList.remove('active')); t.classList.add('active'); }
+  // allow building only for allowed types (parks remain buildable)
+  if(type){ if(type === 'park'){ toolMode = 'build'; mode = type; eraseMode = false; document.querySelectorAll('#controls button').forEach(b=>b.classList.remove('active')); t.classList.add('active'); } else { /* disallow direct purchase for houses/factories */ return; } }
 });
 eraseBtn.addEventListener('click', ()=>{ eraseMode = true; document.querySelectorAll('#controls button').forEach(b=>b.classList.remove('active')); });
 
-upgradeBtn.addEventListener('click', ()=>{ if(!selected) return; const b = grid[selected.y][selected.x]; if(!b) return; const def = buildingDefs[b.type]; const cost = Math.ceil(def.cost * (b.level || 1) * 1.5); if(money < cost) return; money -= cost; b.level = (b.level || 1) + 1; b.placedAt = performance.now(); computeTotalsAndUpdateHUD(); updateMeshes(); });
-
-saveBtn.addEventListener('click', ()=>{ saveGame(); }); loadBtn.addEventListener('click', ()=>{ loadGame(); }); exportBtn.addEventListener('click', ()=>{ exportGame(); }); importBtn.addEventListener('click', ()=>{ importFile.click(); });
+exportBtn.addEventListener('click', ()=>{ exportGame(); }); importBtn.addEventListener('click', ()=>{ importFile.click(); });
 importFile.addEventListener('change', e=>{ const f = e.target.files[0]; if(!f) return; const r = new FileReader(); r.onload = ()=>{ try{ const obj = JSON.parse(r.result); loadFromObject(obj); alert('インポートしました'); }catch(err){ alert('不正なファイルです'); }}; r.readAsText(f); });
 
 // Input: pointer -> world -> cell mapping using raycaster
@@ -488,7 +484,19 @@ renderer.domElement.addEventListener('pointermove', ev=>{
 });
 renderer.domElement.addEventListener('pointerdown', ev=>{ pointerDown = true; if(toolMode==='road'){ const p = getCellFromEvent(ev); if(p) { roads[p.y][p.x]=true; computeTotalsAndUpdateHUD(); updateMeshes(); } } });
 renderer.domElement.addEventListener('pointerup', ev=>{ pointerDown = false; });
-renderer.domElement.addEventListener('click', ev=>{ const p = getCellFromEvent(ev); if(!p) return; const x = p.x, y = p.y; if(eraseMode){ if(roads[y][x]){ roads[y][x]=false; } else { grid[y][x]=null; selected=null; } computeTotalsAndUpdateHUD(); updateMeshes(); return; } if(toolMode==='road'){ roads[y][x]=true; computeTotalsAndUpdateHUD(); updateMeshes(); return; } if(toolMode==='zone' && zoneType){ zones[y][x]=zoneType; computeTotalsAndUpdateHUD(); updateMeshes(); return; } if(grid[y][x]){ selected={x,y}; computeTotalsAndUpdateHUD(); return; } const def = buildingDefs[mode]; const adjRoad = (y>0 && roads[y-1][x]) || (y<ROWS-1 && roads[y+1][x]) || (x>0 && roads[y][x-1]) || (x<COLS-1 && roads[y][x+1]); if(!adjRoad) return; if(money < def.cost) return; money -= def.cost; grid[y][x] = {type:mode, level:1, placedAt:performance.now()}; selected = {x,y}; computeTotalsAndUpdateHUD(); updateMeshes(); });
+renderer.domElement.addEventListener('click', ev=>{
+  const p = getCellFromEvent(ev); if(!p) return; const x = p.x, y = p.y;
+  if(eraseMode){ if(roads[y][x]){ roads[y][x]=false; } else { grid[y][x]=null; selected=null; } computeTotalsAndUpdateHUD(); updateMeshes(); return; }
+  if(toolMode==='road'){ roads[y][x]=true; computeTotalsAndUpdateHUD(); updateMeshes(); return; }
+  if(toolMode==='zone' && zoneType){ zones[y][x]=zoneType; computeTotalsAndUpdateHUD(); updateMeshes(); return; }
+  if(grid[y][x]){ selected={x,y}; computeTotalsAndUpdateHUD(); return; }
+  // allow direct purchase only for certain build types (parks)
+  if(toolMode === 'build' && mode === 'park'){
+    const def = buildingDefs[mode]; const adjRoad = (y>0 && roads[y-1][x]) || (y<ROWS-1 && roads[y+1][x]) || (x>0 && roads[y][x-1]) || (x<COLS-1 && roads[y][x+1]);
+    if(!adjRoad) return; if(money < def.cost) return; money -= def.cost; grid[y][x] = {type:mode, level:1, placedAt:performance.now()}; selected = {x,y}; computeTotalsAndUpdateHUD(); updateMeshes(); return;
+  }
+  // other build types (houses, factories) are created automatically via zoning/demand
+});
 
 function getCellFromEvent(ev){ const rect = renderer.domElement.getBoundingClientRect(); const xN = ((ev.clientX - rect.left) / rect.width) * 2 - 1; const yN = -((ev.clientY - rect.top) / rect.height) * 2 + 1; raycaster.setFromCamera({x:xN,y:yN}, camera); const plane = new THREE.Plane(new THREE.Vector3(0,1,0), 0); const intersect = new THREE.Vector3(); raycaster.ray.intersectPlane(plane, intersect); if(!intersect) return null; const offX = - (COLS * CELL) / 2 + CELL/2; const offZ = - (ROWS * CELL) / 2 + CELL/2; const fx = Math.floor((intersect.x - offX) / CELL + 0.0001); const fy = Math.floor((intersect.z - offZ) / CELL + 0.0001); if(fx<0||fy<0||fx>=COLS||fy>=ROWS) return null; return {x:fx,y:fy}; }
 
@@ -608,6 +616,30 @@ setInterval(tryDevelopZone, 3000);
 // Income tick
 function tickIncome(){ const t = computeTotals(); money += t.incomeTotal - t.maintTotal; updateHUD(t.incomeTotal, t.maintTotal, t.popTotal, t.jobsTotal, t.unemployed, t.satisfaction); }
 setInterval(tickIncome, 1000);
+
+// Auto-upgrade buildings over time based on demand and satisfaction
+function autoUpgradeBuildings(){
+  const rci = computeRCIDemand();
+  const t = computeTotals();
+  for(let y=0;y<ROWS;y++){
+    for(let x=0;x<COLS;x++){
+      const b = grid[y][x]; if(!b) continue;
+      // small chance to upgrade if conditions favorable
+      const def = buildingDefs[b.type]; if(!def) continue;
+      const baseChance = 0.01; // base 1% per tick
+      let bonus = 0;
+      if(b.type === 'house') bonus += rci.res / 200; // more residential demand -> upgrades
+      if(b.type === 'shop' || b.type === 'office') bonus += rci.com / 200;
+      if(b.type === 'factory') bonus += rci.ind / 200;
+      // satisfaction factor
+      const sat = t.satisfaction || 50; bonus += (sat - 50) / 1000;
+      const chance = Math.min(0.25, baseChance + bonus);
+      if(Math.random() < chance){ b.level = (b.level||1) + 1; b.placedAt = performance.now(); }
+    }
+  }
+  computeTotalsAndUpdateHUD(); updateMeshes();
+}
+setInterval(autoUpgradeBuildings, 5000);
 
 // Start
 computeTotalsAndUpdateHUD(); updateMeshes(); animate();

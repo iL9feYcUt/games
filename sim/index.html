@@ -23,8 +23,6 @@
     <div id="hud-right">
       <div id="controls">
       <button data-tool="road">道路</button>
-      <button data-type="house">住宅（100）</button>
-      <button data-type="factory">工場（300）</button>
       <button data-type="park">公園（150）</button>
       <button data-zone="res">ゾーン: 住宅</button>
       <button data-zone="com">ゾーン: 商業</button>
@@ -34,12 +32,8 @@
     <div id="zone-info" style="padding:6px;">
       <div>需要: R:<span id="d-res">0</span> C:<span id="d-com">0</span> I:<span id="d-ind">0</span></div>
     </div>
-      <div id="selected-info">選択: <span id="selected-val">なし</span>
-      <button id="upgrade" style="margin-left:8px">アップグレード</button>
-    </div>
+      <div id="selected-info">選択: <span id="selected-val">なし</span></div>
     <div id="save-controls" style="margin-left:8px">
-      <button id="save">セーブ</button>
-      <button id="load">ロード</button>
       <button id="export">エクスポート</button>
       <input id="import-file" type="file" accept="application/json" style="display:none">
       <button id="import">インポート</button>
