@@ -39,6 +39,31 @@ let mouse = {x:-1,y:-1,cellX:-1,cellY:-1};
 let renderer, scene, camera, controls3d, raycaster;
 const buildingMeshes = {};
 const roadMeshes = {};
+const cars = [];
+const pedestrians = [];
+
+const SIGNAL_MESHES = {};
+
+const CAR_SPAWN_INTERVAL = 1400; // ms
+let lastCarSpawn = performance.now();
+
+function findPath(sx,sy,tx,ty, allowOffRoad=false){
+  if(sx===tx && sy===ty) return [{x:sx,y:sy}];
+  const inBounds = (x,y)=> x>=0&&y>=0&&x<COLS&&y<ROWS;
+  const heuristic = (x1,y1,x2,y2)=> Math.abs(x1-x2)+Math.abs(y1-y2);
+  const g = Array.from({length:ROWS},()=>Array(COLS).fill(Infinity));
+  const came = {};
+  const open = [];
+  g[sy][sx]=0; open.push({x:sx,y:sy,f:heuristic(sx,sy,tx,ty)});
+  while(open.length){
+    open.sort((a,b)=>a.f-b.f);
+    const cur = open.shift(); const cx=cur.x, cy=cur.y;
+    if(cx===tx && cy===ty){ const path = []; let key = tx+','+ty; while(key){ const [px,py] = key.split(',').map(Number); path.push({x:px,y:py}); key = came[key]; } path.reverse(); return path; }
+    const DIRS = [{dx:0,dy:-1},{dx:1,dy:0},{dx:0,dy:1},{dx:-1,dy:0}];
+    for(const d of DIRS){ const nx = cx + d.dx, ny = cy + d.dy; if(!inBounds(nx,ny)) continue; if(!allowOffRoad && !roads[ny][nx]) continue; const ng = g[cy][cx] + 1; if(ng < g[ny][nx]){ g[ny][nx]=ng; came[nx+','+ny] = cx+','+cy; const f = ng + heuristic(nx,ny,tx,ty); open.push({x:nx,y:ny,f}); } }
+  }
+  return null;
+}
 
 function initThree(){
   renderer = new THREE.WebGLRenderer({antialias:true}); renderer.setPixelRatio(window.devicePixelRatio);
@@ -148,7 +173,86 @@ function updateMeshes(){
   }
 }
 
-function animate(){ if(controls3d && typeof controls3d.update === 'function') controls3d.update(); renderer.render(scene, camera); requestAnimationFrame(animate); }
+let lastFrameTime = performance.now();
+function updateSignalTimers(dt){
+  for(let y=0;y<ROWS;y++) for(let x=0;x<COLS;x++){ const s = signals[y][x]; if(!s) continue; s.timer += dt; if(s.timer > 2500){ s.timer = 0; s.cycle = (s.cycle + 1) % 2; // update visual
+      const key = x+','+y; const group = SIGNAL_MESHES[key]; if(group){ const red = group.children[1]; const green = group.children[2]; if(red && green){ if(s.cycle === 0){ red.material.color.setHex(0xff0000); red.material.emissive.setHex(0x440000); green.material.color.setHex(0x003300); green.material.emissive.setHex(0x000000); } else { red.material.color.setHex(0x330000); red.material.emissive.setHex(0x000000); green.material.color.setHex(0x00ff00); green.material.emissive.setHex(0x004400); } } }
+    } }
+}
+
+function spawnCarRandom(){
+  const roadCells = [];
+  for(let y=0;y<ROWS;y++) for(let x=0;x<COLS;x++) if(roads[y][x]) roadCells.push({x,y});
+  if(roadCells.length < 2) return;
+  const a = roadCells[Math.floor(Math.random()*roadCells.length)];
+  let b = roadCells[Math.floor(Math.random()*roadCells.length)]; let tries=0; while(a.x===b.x && a.y===b.y && tries++<6) b = roadCells[Math.floor(Math.random()*roadCells.length)];
+  const path = findPath(a.x,a.y,b.x,b.y);
+  if(!path || path.length<2) return;
+  // create car mesh
+  const color = Math.random()<0.6?0xc0392b:0x2980b9;
+  const geo = new THREE.BoxGeometry(0.8,0.4,0.5);
+  const mat = new THREE.MeshStandardMaterial({color:color});
+  const mesh = new THREE.Mesh(geo, mat); mesh.castShadow = true; mesh.receiveShadow = false;
+  const start = path[0]; const pos = cellToWorld(start.x, start.y); mesh.position.set(pos.x, 0.22, pos.z);
+  scene.add(mesh);
+  cars.push({path, index:1, mesh, speed: 0.02 + Math.random()*0.06});
+}
+
+function updateCars(dt){
+  for(let i=cars.length-1;i>=0;i--){ const car = cars[i]; const next = car.path[car.index]; if(!next){ scene.remove(car.mesh); cars.splice(i,1); continue; }
+    const target = cellToWorld(next.x,next.y); const vx = target.x - car.mesh.position.x; const vz = target.z - car.mesh.position.z; const dist = Math.hypot(vx,vz);
+    // check signal at next cell
+    const sig = signals[next.y] ? signals[next.y][next.x] : null;
+    // determine dir index for signal logic (0: north,1:east,2:south,3:west)
+    const cx = Math.floor((car.mesh.position.x + (COLS*CELL)/2 - CELL/2)/CELL + 0.0001);
+    const cy = Math.floor((car.mesh.position.z + (ROWS*CELL)/2 - CELL/2)/CELL + 0.0001);
+    // simple approach: if signal exists and red, stop when close
+    let canEnter = true;
+    if(sig){ const fromDirX = next.x - cx; const fromDirY = next.y - cy; let fromDir = 0; if(fromDirX===0 && fromDirY===-1) fromDir=0; else if(fromDirX===1 && fromDirY===0) fromDir=1; else if(fromDirX===0 && fromDirY===1) fromDir=2; else if(fromDirX===-1 && fromDirY===0) fromDir=3; const nsGreen = (sig.cycle % 2) === 0; if(nsGreen){ if(!(fromDir===0||fromDir===2)) canEnter=false; } else { if(!(fromDir===1||fromDir===3)) canEnter=false; } }
+    if(!canEnter && dist < 0.6){ /* stop */ continue; }
+    const move = Math.min(dist, car.speed * dt);
+    if(dist < 0.05){ car.mesh.position.set(target.x, car.mesh.position.y, target.z); car.index++; }
+    else { car.mesh.position.x += (vx/dist) * move; car.mesh.position.z += (vz/dist) * move; }
+    // orient
+    const angle = Math.atan2(vz, vx); car.mesh.rotation.y = -angle;
+  }
+  // spawn
+  const now = performance.now(); if(now - lastCarSpawn > CAR_SPAWN_INTERVAL){ lastCarSpawn = now; if(cars.length < 40 && Math.random() < 0.9) spawnCarRandom(); }
+}
+
+function spawnPedestrian(){
+  // find cell adjacent to road but not road
+  const candidates = [];
+  for(let y=0;y<ROWS;y++) for(let x=0;x<COLS;x++){
+    if(roads[y][x]) continue;
+    if((y>0 && roads[y-1][x])||(y<ROWS-1&&roads[y+1][x])||(x>0&&roads[y][x-1])||(x<COLS-1&&roads[y][x+1])) candidates.push({x,y});
+  }
+  if(candidates.length<2) return;
+  const a = candidates[Math.floor(Math.random()*candidates.length)]; let b = candidates[Math.floor(Math.random()*candidates.length)]; let tries=0; while(a.x===b.x&&a.y===b.y&&tries++<6) b = candidates[Math.floor(Math.random()*candidates.length)];
+  const path = findPath(a.x,a.y,b.x,b.y, true);
+  if(!path || path.length<2) return;
+  const geo = new THREE.CylinderGeometry(0.12,0.12,0.28,8);
+  const mat = new THREE.MeshStandardMaterial({color:0xffd1a4});
+  const mesh = new THREE.Mesh(geo, mat); mesh.castShadow = true; mesh.position.set(cellToWorld(a.x,a.y).x, 0.14, cellToWorld(a.x,a.y).z);
+  scene.add(mesh);
+  pedestrians.push({path, index:1, mesh, speed: 0.01 + Math.random()*0.02});
+}
+
+function updatePedestrians(dt){
+  for(let i=pedestrians.length-1;i>=0;i--){ const p = pedestrians[i]; const next = p.path[p.index]; if(!next){ scene.remove(p.mesh); pedestrians.splice(i,1); continue; } const target = cellToWorld(next.x,next.y); const vx = target.x - p.mesh.position.x; const vz = target.z - p.mesh.position.z; const dist = Math.hypot(vx,vz); const move = Math.min(dist, p.speed * dt); if(dist < 0.05){ p.mesh.position.set(target.x, p.mesh.position.y, target.z); p.index++; } else { p.mesh.position.x += (vx/dist) * move; p.mesh.position.z += (vz/dist) * move; } }
+  // occasionally spawn
+  if(Math.random() < 0.01) { if(pedestrians.length < 30) spawnPedestrian(); }
+}
+
+function animate(){
+  const now = performance.now(); const dt = now - lastFrameTime; lastFrameTime = now;
+  if(controls3d && typeof controls3d.update === 'function') controls3d.update();
+  updateSignalTimers(dt);
+  updateCars(dt);
+  updatePedestrians(dt);
+  renderer.render(scene, camera);
+  requestAnimationFrame(animate);
+}
 
 initThree();
 
@@ -207,7 +311,47 @@ function computeZoneDemand(){ const t = computeTotals(); const res = Math.max(0,
 
 function computeTotalsAndUpdateHUD(){ const t = computeTotals(); updateHUD(t.incomeTotal, t.maintTotal, t.popTotal, t.jobsTotal, t.unemployed, t.satisfaction); const demand = computeZoneDemand(); const dRes = document.getElementById('d-res'); const dCom = document.getElementById('d-com'); const dInd = document.getElementById('d-ind'); if(dRes) dRes.textContent = demand.res; if(dCom) dCom.textContent = demand.com; if(dInd) dInd.textContent = demand.ind; updateSignals(); updateMeshes(); }
 
-function updateSignals(){ for(let y=0;y<ROWS;y++){ for(let x=0;x<COLS;x++){ if(!roads[y][x]){ signals[y][x]=null; continue; } const n=(y>0 && roads[y-1][x])?1:0; const s=(y<ROWS-1 && roads[y+1][x])?1:0; const e=(x<COLS-1 && roads[y][x+1])?1:0; const w=(x>0 && roads[y][x-1])?1:0; const con = n+s+e+w; if(con>=3){ if(!signals[y][x]) signals[y][x] = {timer:0,cycle:0}; } else signals[y][x]=null; } } }
+function updateSignals(){
+  for(let y=0;y<ROWS;y++){
+    for(let x=0;x<COLS;x++){
+      if(!roads[y][x]){
+        // remove visual if exists
+        const key = x+','+y;
+        if(signals[y][x]) signals[y][x] = null;
+        if(SIGNAL_MESHES[key]){ scene.remove(SIGNAL_MESHES[key]); delete SIGNAL_MESHES[key]; }
+        continue;
+      }
+      const n=(y>0 && roads[y-1][x])?1:0;
+      const s=(y<ROWS-1 && roads[y+1][x])?1:0;
+      const e=(x<COLS-1 && roads[y][x+1])?1:0;
+      const w=(x>0 && roads[y][x-1])?1:0;
+      const con = n+s+e+w;
+      const key = x+','+y;
+      if(con >= 3){
+        if(!signals[y][x]){
+          signals[y][x] = {timer:0,cycle:0};
+        }
+        // ensure visual exists
+        if(!SIGNAL_MESHES[key]){
+          const baseMat = new THREE.MeshStandardMaterial({color:0x222222});
+          const pole = new THREE.Mesh(new THREE.BoxGeometry(0.12,0.6,0.12), baseMat);
+          const pos = cellToWorld(x,y);
+          pole.position.set(pos.x, 0.35, pos.z);
+          const lights = new THREE.Group();
+          const red = new THREE.Mesh(new THREE.SphereGeometry(0.06,8,6), new THREE.MeshStandardMaterial({color:0x330000, emissive:0x000000}));
+          const green = new THREE.Mesh(new THREE.SphereGeometry(0.06,8,6), new THREE.MeshStandardMaterial({color:0x003300, emissive:0x000000}));
+          red.position.set(0,0.18,-0.12); green.position.set(0,0.18,0.12);
+          lights.add(pole); lights.add(red); lights.add(green);
+          lights.position.set(pos.x, 0, pos.z);
+          scene.add(lights); SIGNAL_MESHES[key]=lights;
+        }
+      } else {
+        if(signals[y][x]) signals[y][x]=null;
+        if(SIGNAL_MESHES[key]){ scene.remove(SIGNAL_MESHES[key]); delete SIGNAL_MESHES[key]; }
+      }
+    }
+  }
+}
 
 function saveGame(){ const data = { money, grid: grid.map(row=>row.map(cell=>cell?{type:cell.type, level:cell.level||1}:null)), roads: roads, savedAt: Date.now() }; localStorage.setItem('city_save_v1', JSON.stringify(data)); alert('セーブしました'); }
 function loadFromObject(obj){ if(!obj) return; money = obj.money || money; const g = obj.grid || []; const r = obj.roads || []; for(let y=0;y<ROWS;y++) for(let x=0;x<COLS;x++){ const c = (g[y] && g[y][x]) ? g[y][x] : null; grid[y][x] = c ? {type:c.type, level:c.level||1, placedAt:performance.now()} : null; roads[y][x] = (r[y] && r[y][x]) ? true : false; } computeTotalsAndUpdateHUD(); updateMeshes(); }
