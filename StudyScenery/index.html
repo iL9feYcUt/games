@@ -1,35 +1,21 @@
 <!DOCTYPE html>
 <html lang="ja">
-
 <head>
-
   <meta charset="UTF-8">
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
-  >
-
-  <meta
-    name="theme-color"
-    content="#f5f7f4"
-  >
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#f5f7f4">
   <title>Study Scenery</title>
-
-
-  <!-- ========================================================
+  <!-- ======================================================
        SUPABASE
-  ========================================================= -->
+  ======================================================= -->
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 
   <style>
-
-    /* ========================================================
+    /* ======================================================
        RESET
-    ========================================================= */
+    ======================================================= */
 
     * {
       box-sizing: border-box;
@@ -45,7 +31,7 @@
     body {
       min-height: 100vh;
 
-      background: #e8ece9;
+      background: #e7ece8;
 
       color: #26342d;
 
@@ -76,9 +62,9 @@
     }
 
 
-    /* ========================================================
+    /* ======================================================
        APP
-    ========================================================= */
+    ======================================================= */
 
     .app {
       width: 100%;
@@ -94,9 +80,9 @@
     }
 
 
-    /* ========================================================
-       SCREENS
-    ========================================================= */
+    /* ======================================================
+       SCREEN
+    ======================================================= */
 
     .screen {
       display: none;
@@ -111,12 +97,241 @@
     }
 
 
-    /* ========================================================
+    /* ======================================================
+       AUTH SCREEN
+    ======================================================= */
+
+    .auth-screen {
+      min-height: 100vh;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      padding:
+        25px 20px 40px;
+    }
+
+    .auth-box {
+      width: 100%;
+
+      max-width: 420px;
+    }
+
+    .auth-brand {
+      color: #718078;
+
+      font-size: 11px;
+
+      font-weight: 900;
+
+      letter-spacing: 0.16em;
+
+      text-transform: uppercase;
+    }
+
+    .auth-title {
+      margin-top: 9px;
+
+      font-size: 31px;
+
+      line-height: 1.2;
+
+      font-weight: 900;
+
+      letter-spacing: -0.05em;
+    }
+
+    .auth-description {
+      margin-top: 9px;
+
+      color: #7c8881;
+
+      font-size: 13px;
+
+      line-height: 1.7;
+    }
+
+    .auth-card {
+      margin-top: 25px;
+
+      padding: 21px;
+
+      border-radius: 22px;
+
+      background: white;
+
+      box-shadow:
+        0 15px 40px rgba(40,
+          55,
+          47,
+          0.08);
+    }
+
+    .auth-tabs {
+      display: flex;
+
+      gap: 5px;
+
+      padding: 4px;
+
+      border-radius: 12px;
+
+      background: #f0f3f1;
+    }
+
+    .auth-tab {
+      flex: 1;
+
+      padding: 10px;
+
+      border-radius: 9px;
+
+      background: transparent;
+
+      color: #8a958f;
+
+      font-size: 12px;
+
+      font-weight: 900;
+    }
+
+    .auth-tab.active {
+      background: white;
+
+      color: #263b32;
+
+      box-shadow:
+        0 2px 7px rgba(0,
+          0,
+          0,
+          0.06);
+    }
+
+    .auth-form {
+      margin-top: 20px;
+    }
+
+    .auth-field {
+      margin-bottom: 14px;
+    }
+
+    .auth-label {
+      display: block;
+
+      margin-bottom: 7px;
+
+      color: #68756e;
+
+      font-size: 11px;
+
+      font-weight: 900;
+    }
+
+    .auth-input {
+      width: 100%;
+
+      padding:
+        13px 14px;
+
+      border:
+        1px solid #dce2de;
+
+      border-radius: 12px;
+
+      outline: none;
+
+      background: #f9faf9;
+
+      color: #26342d;
+
+      font-size: 14px;
+    }
+
+    .auth-input:focus {
+      border-color: #72877b;
+
+      background: white;
+    }
+
+    .auth-submit {
+      width: 100%;
+
+      margin-top: 4px;
+
+      padding: 14px;
+
+      border-radius: 13px;
+
+      background: #263b32;
+
+      color: white;
+
+      font-size: 13px;
+
+      font-weight: 900;
+    }
+
+    .auth-submit:disabled {
+      opacity: 0.5;
+
+      cursor: default;
+    }
+
+    .auth-link {
+      display: block;
+
+      margin-top: 13px;
+
+      text-align: center;
+
+      color: #728178;
+
+      background: transparent;
+
+      font-size: 11px;
+
+      font-weight: 800;
+    }
+
+    .auth-message {
+      display: none;
+
+      margin-top: 15px;
+
+      padding: 12px;
+
+      border-radius: 12px;
+
+      background: #edf2ee;
+
+      color: #596b60;
+
+      font-size: 11px;
+
+      line-height: 1.7;
+    }
+
+    .auth-message.show {
+      display: block;
+    }
+
+    .auth-message.error {
+      background: #f6e9e7;
+
+      color: #875e57;
+    }
+
+
+    /* ======================================================
        HEADER
-    ========================================================= */
+    ======================================================= */
 
     .header {
-      padding: 24px 20px 14px;
+      padding:
+        24px 20px 14px;
     }
 
     .brand {
@@ -154,23 +369,67 @@
     }
 
 
-    /* ========================================================
+    /* ======================================================
+       ACCOUNT
+    ======================================================= */
+
+    .account-row {
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      gap: 10px;
+
+      margin:
+        0 20px 7px;
+    }
+
+    .account-email {
+      min-width: 0;
+
+      overflow: hidden;
+
+      white-space: nowrap;
+
+      text-overflow: ellipsis;
+
+      color: #8a958f;
+
+      font-size: 10px;
+    }
+
+    .logout-button {
+      flex: 0 0 auto;
+
+      padding: 7px 10px;
+
+      border-radius: 9px;
+
+      background: #e9eeeb;
+
+      color: #647269;
+
+      font-size: 10px;
+
+      font-weight: 900;
+    }
+
+
+    /* ======================================================
        PUZZLE
-    ========================================================= */
+    ======================================================= */
 
     .hero {
-      padding: 10px 20px 0;
+      padding:
+        10px 20px 0;
     }
 
     .puzzle-card {
-
       position: relative;
 
       width: 100%;
-
-      /*
-        6 : 4
-      */
 
       aspect-ratio: 6 / 4;
 
@@ -181,23 +440,13 @@
       background: #263b32;
 
       box-shadow:
-        0 18px 45px
-        rgba(39, 56, 47, 0.14),
-
-        0 4px 12px
-        rgba(39, 56, 47, 0.06);
+        0 18px 45px rgba(39,
+          56,
+          47,
+          0.14);
     }
 
-
-    /*
-      完成した元画像
-
-      画像自体には
-      グリッド線を表示しない。
-    */
-
     .puzzle-image {
-
       position: absolute;
 
       inset: 0;
@@ -208,21 +457,17 @@
       object-fit: cover;
     }
 
-
     /*
-      24 PIECES
+      24 pieces
 
-      6 columns
-      4 rows
+      6 columns × 4 rows
 
-      gap: 0
+      gap = 0
 
-      重要：
-      ピース間に隙間を作らない。
+      完全に隙間なし
     */
 
     .puzzle-grid {
-
       position: absolute;
 
       inset: 0;
@@ -238,99 +483,64 @@
       gap: 0;
     }
 
-
     /*
       未完成ピース
 
-      写真を完全に隠す。
-
-      blurなし
-      opacityなし
-      backdrop-filterなし
+      写真を完全に隠す
     */
 
     .puzzle-piece {
-
       position: relative;
 
       width: 100%;
       height: 100%;
 
-      background: #263b32;
-
-      overflow: hidden;
-
-      /*
-        ピース間の隙間を完全に0にする
-      */
-
-      margin: 0;
       padding: 0;
+      margin: 0;
 
       border: 0;
 
+      background-color: #263b32;
+      background-repeat: no-repeat;
+
+      overflow: hidden;
+
       transition:
-        transform 0.35s
-        cubic-bezier(
-          0.2,
-          0.9,
-          0.2,
-          1
-        );
+        transform 0.35s cubic-bezier(.2,
+          .9,
+          .2,
+          1);
     }
 
-
-    /*
-      未完成ピースのカバー
-
-      完全な単色。
-    */
-
     .puzzle-piece::after {
-
       content: "";
 
       position: absolute;
 
       inset: 0;
+      z-index: 2;
 
       background: #263b32;
+      opacity: 1;
+      transition: opacity 180ms ease;
     }
 
-
-    /*
-      完成したピース
-
-      カバーを消す。
-    */
-
     .puzzle-piece.revealed::after {
-
       display: none;
     }
 
-
-    /*
-      ピース解放アニメーション
-    */
-
     .puzzle-piece.pop {
-
       animation:
-        piecePop
-        0.45s
-        cubic-bezier(
-          0.2,
-          0.9,
-          0.2,
-          1
-        );
+        piecePop .45s cubic-bezier(.2,
+          .9,
+          .2,
+          1);
     }
 
     @keyframes piecePop {
 
       0% {
-        transform: scale(0.94);
+        transform: scale(.94);
       }
 
       60% {
@@ -344,19 +554,18 @@
     }
 
 
-    /* ========================================================
-       PUZZLE PROGRESS
-    ========================================================= */
+    /* ======================================================
+       PUZZLE OVERLAY
+    ======================================================= */
 
     .puzzle-overlay {
-
       position: absolute;
+
+      z-index: 10;
 
       left: 14px;
       right: 14px;
       bottom: 14px;
-
-      z-index: 10;
 
       display: flex;
 
@@ -366,29 +575,26 @@
 
       gap: 12px;
 
-      padding: 11px 13px;
+      padding:
+        10px 13px;
 
       border-radius: 15px;
 
       background:
-        rgba(
-          22,
+        rgba(22,
           35,
           29,
-          0.78
-        );
+          .78);
 
       color: white;
     }
 
     .progress-label {
-
-      color: rgba(
-        255,
-        255,
-        255,
-        0.75
-      );
+      color:
+        rgba(255,
+          255,
+          255,
+          .7);
 
       font-size: 10px;
 
@@ -396,14 +602,12 @@
     }
 
     .progress-number {
-
       font-size: 17px;
 
       font-weight: 900;
     }
 
     .progress-bar {
-
       flex: 0 0 105px;
 
       height: 6px;
@@ -413,16 +617,13 @@
       border-radius: 999px;
 
       background:
-        rgba(
+        rgba(255,
           255,
           255,
-          255,
-          0.2
-        );
+          .2);
     }
 
     .progress-bar-fill {
-
       width: 0;
 
       height: 100%;
@@ -432,16 +633,15 @@
       background: white;
 
       transition:
-        width 0.4s ease;
+        width .4s ease;
     }
 
 
-    /* ========================================================
-       PHOTO SOURCE
-    ========================================================= */
+    /* ======================================================
+       API NOTE
+    ======================================================= */
 
     .api-note {
-
       margin:
         13px 20px 0;
 
@@ -464,18 +664,16 @@
     }
 
 
-    /* ========================================================
+    /* ======================================================
        SECTION
-    ========================================================= */
+    ======================================================= */
 
     .section {
-
       padding:
         25px 20px 0;
     }
 
     .section-heading {
-
       display: flex;
 
       align-items: center;
@@ -486,16 +684,14 @@
     }
 
     .section-title {
-
       font-size: 18px;
 
       font-weight: 900;
 
-      letter-spacing: -0.03em;
+      letter-spacing: -.03em;
     }
 
     .section-count {
-
       color: #87928c;
 
       font-size: 11px;
@@ -504,12 +700,11 @@
     }
 
 
-    /* ========================================================
+    /* ======================================================
        TASKS
-    ========================================================= */
+    ======================================================= */
 
     .task-list {
-
       display: flex;
 
       flex-direction: column;
@@ -518,7 +713,6 @@
     }
 
     .task {
-
       display: flex;
 
       align-items: center;
@@ -534,29 +728,17 @@
       border-radius: 16px;
 
       box-shadow:
-        0 3px 13px
-        rgba(
-          39,
+        0 3px 13px rgba(39,
           56,
           47,
-          0.055
-        );
-
-      transition:
-        opacity 0.2s ease;
+          .055);
     }
 
     .task.completed {
-      opacity: 0.55;
+      opacity: .55;
     }
 
-
-    /* ========================================================
-       CHECKBOX
-    ========================================================= */
-
     .task-checkbox {
-
       flex: 0 0 30px;
 
       width: 30px;
@@ -578,64 +760,48 @@
       color: white;
 
       transition:
-        background 0.2s ease,
-        border-color 0.2s ease,
-        transform 0.15s ease;
+        background .2s ease,
+        border-color .2s ease,
+        transform .15s ease;
     }
 
     .task-checkbox:active {
-
-      transform:
-        scale(0.9);
+      transform: scale(.9);
     }
 
-    .task.completed
-    .task-checkbox {
-
+    .task.completed .task-checkbox {
       border-color: #667d71;
 
       background: #667d71;
     }
 
     .task-checkbox span {
-
       opacity: 0;
 
-      transform:
-        scale(0.4);
+      transform: scale(.4);
 
       font-size: 15px;
 
       font-weight: 900;
 
       transition:
-        opacity 0.15s ease,
-        transform 0.15s ease;
+        opacity .15s ease,
+        transform .15s ease;
     }
 
-    .task.completed
-    .task-checkbox span {
-
+    .task.completed .task-checkbox span {
       opacity: 1;
 
-      transform:
-        scale(1);
+      transform: scale(1);
     }
 
-
-    /* ========================================================
-       TASK CONTENT
-    ========================================================= */
-
     .task-content {
-
       flex: 1;
 
       min-width: 0;
     }
 
     .task-name {
-
       font-size: 14px;
 
       line-height: 1.4;
@@ -645,17 +811,13 @@
       word-break: break-word;
     }
 
-    .task.completed
-    .task-name {
-
+    .task.completed .task-name {
       color: #8d9892;
 
-      text-decoration:
-        line-through;
+      text-decoration: line-through;
     }
 
     .task-meta {
-
       margin-top: 3px;
 
       color: #9aa49f;
@@ -663,13 +825,7 @@
       font-size: 10px;
     }
 
-
-    /* ========================================================
-       DELETE
-    ========================================================= */
-
     .task-delete {
-
       flex: 0 0 auto;
 
       width: 28px;
@@ -685,18 +841,15 @@
     }
 
     .task-delete:active {
-
-      transform:
-        scale(0.9);
+      transform: scale(.9);
     }
 
 
-    /* ========================================================
+    /* ======================================================
        ADD TASK
-    ========================================================= */
+    ======================================================= */
 
     .add-task-button {
-
       width: 100%;
 
       margin-top: 12px;
@@ -714,28 +867,44 @@
       font-weight: 900;
 
       box-shadow:
-        0 9px 22px
-        rgba(
-          38,
+        0 9px 22px rgba(38,
           59,
           50,
-          0.16
-        );
+          .16);
     }
 
     .add-task-button:active {
-
-      transform:
-        scale(0.98);
+      transform: scale(.98);
     }
 
 
-    /* ========================================================
+    /* ======================================================
+       EMPTY TASK
+    ======================================================= */
+
+    .empty-task {
+      padding:
+        28px 15px;
+
+      border-radius: 16px;
+
+      background: #edf1ee;
+
+      color: #89958e;
+
+      text-align: center;
+
+      font-size: 12px;
+
+      line-height: 1.7;
+    }
+
+
+    /* ======================================================
        BOTTOM NAV
-    ========================================================= */
+    ======================================================= */
 
     .bottom-nav {
-
       position: fixed;
 
       z-index: 50;
@@ -744,10 +913,8 @@
       bottom: 0;
 
       width:
-        min(
-          520px,
-          100%
-        );
+        min(520px,
+          100%);
 
       height: 72px;
 
@@ -757,31 +924,19 @@
       display: flex;
 
       padding:
-        7px
-        18px
-        calc(
-          7px +
-          env(
-            safe-area-inset-bottom
-          )
-        );
+        7px 18px calc(7px + env(safe-area-inset-bottom));
 
       background:
-        rgba(
+        rgba(255,
           255,
           255,
-          255,
-          0.96
-        );
+          .96);
 
       border-top:
-        1px solid
-        rgba(
+        1px solid rgba(0,
           0,
           0,
-          0,
-          0.05
-        );
+          .05);
 
       backdrop-filter:
         blur(14px);
@@ -791,7 +946,6 @@
     }
 
     .nav-button {
-
       flex: 1;
 
       display: flex;
@@ -814,24 +968,32 @@
     }
 
     .nav-button.active {
-
       color: #263b32;
     }
 
     .nav-icon {
-
-      font-size: 20px;
-
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
       line-height: 1;
     }
 
+    .nav-icon svg {
+      width: 24px;
+      height: 24px;
+      display: block;
+      fill: currentColor;
+      shape-rendering: geometricPrecision;
+    }
 
-    /* ========================================================
+
+    /* ======================================================
        MODAL
-    ========================================================= */
+    ======================================================= */
 
     .modal-backdrop {
-
       position: fixed;
 
       z-index: 100;
@@ -847,50 +1009,36 @@
       padding: 12px;
 
       background:
-        rgba(
-          18,
+        rgba(18,
           27,
           23,
-          0.48
-        );
+          .48);
     }
 
     .modal-backdrop.show {
-
       display: flex;
     }
 
     .modal {
-
       width:
-        min(
-          500px,
-          100%
-        );
+        min(500px,
+          100%);
 
       padding:
-        20px
-        20px
-        22px;
+        20px 20px 22px;
 
       border-radius:
-        25px
-        25px
-        18px
-        18px;
+        25px 25px 18px 18px;
 
       background: white;
 
       animation:
-        modalUp
-        0.25s
-        ease;
+        modalUp .25s ease;
     }
 
     @keyframes modalUp {
 
       from {
-
         opacity: 0;
 
         transform:
@@ -898,7 +1046,6 @@
       }
 
       to {
-
         opacity: 1;
 
         transform:
@@ -908,7 +1055,6 @@
     }
 
     .modal-handle {
-
       width: 42px;
       height: 4px;
 
@@ -921,7 +1067,6 @@
     }
 
     .modal-title {
-
       margin-bottom: 17px;
 
       font-size: 21px;
@@ -930,12 +1075,10 @@
     }
 
     .form-group {
-
       margin-bottom: 15px;
     }
 
     .form-label {
-
       display: block;
 
       margin-bottom: 7px;
@@ -950,15 +1093,13 @@
     .form-input,
     .form-select,
     .form-textarea {
-
       width: 100%;
 
       padding:
         13px 14px;
 
       border:
-        1px solid
-        #dfe4e1;
+        1px solid #dfe4e1;
 
       border-radius: 13px;
 
@@ -974,20 +1115,17 @@
     .form-input:focus,
     .form-select:focus,
     .form-textarea:focus {
-
       border-color:
         #73887c;
     }
 
     .form-textarea {
-
       min-height: 78px;
 
       resize: vertical;
     }
 
     .modal-actions {
-
       display: flex;
 
       gap: 9px;
@@ -997,7 +1135,6 @@
 
     .modal-cancel,
     .modal-submit {
-
       flex: 1;
 
       padding: 14px;
@@ -1008,41 +1145,75 @@
     }
 
     .modal-cancel {
-
       background: #f0f2f0;
 
       color: #657169;
     }
 
     .modal-submit {
-
       background: #263b32;
 
       color: white;
     }
 
+    .detail-photo {
+      width: 100%;
+      border-radius: 18px;
+      object-fit: cover;
+      aspect-ratio: 4 / 3;
+      margin-bottom: 16px;
+    }
 
-    /* ========================================================
+    .detail-heading {
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .detail-title {
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    .detail-subtitle {
+      color: #55655d;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .detail-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+      color: #68756e;
+      font-size: 13px;
+    }
+
+    .detail-meta a {
+      color: #263b32;
+      text-decoration: none;
+    }
+
+
+    /* ======================================================
        COMPLETION
-    ========================================================= */
+    ======================================================= */
 
     .completion-screen {
-
       padding:
-        25px
-        20px
-        110px;
+        25px 20px 110px;
     }
 
     .completion-heading {
-
       margin-bottom: 18px;
 
       text-align: center;
     }
 
     .completion-badge {
-
       display: inline-flex;
 
       padding:
@@ -1058,22 +1229,20 @@
 
       font-weight: 900;
 
-      letter-spacing: 0.1em;
+      letter-spacing: .1em;
     }
 
     .completion-title {
-
       margin-top: 10px;
 
       font-size: 28px;
 
       font-weight: 900;
 
-      letter-spacing: -0.04em;
+      letter-spacing: -.04em;
     }
 
     .completion-subtitle {
-
       margin-top: 6px;
 
       color: #7e8984;
@@ -1082,7 +1251,6 @@
     }
 
     .completed-photo {
-
       width: 100%;
 
       aspect-ratio: 4 / 3;
@@ -1094,17 +1262,13 @@
       background: #e1e6e2;
 
       box-shadow:
-        0 16px 42px
-        rgba(
-          39,
+        0 16px 42px rgba(39,
           56,
           47,
-          0.15
-        );
+          .15);
     }
 
     .completed-photo img {
-
       width: 100%;
       height: 100%;
 
@@ -1112,7 +1276,6 @@
     }
 
     .photo-info {
-
       margin-top: 17px;
 
       padding: 18px;
@@ -1123,14 +1286,12 @@
     }
 
     .photo-title {
-
       font-size: 20px;
 
       font-weight: 900;
     }
 
     .photo-location {
-
       margin-top: 5px;
 
       color: #75827b;
@@ -1139,7 +1300,6 @@
     }
 
     .photo-description {
-
       margin-top: 14px;
 
       color: #68756e;
@@ -1150,14 +1310,12 @@
     }
 
     .photo-credit {
-
       margin-top: 14px;
 
       padding-top: 13px;
 
       border-top:
-        1px solid
-        #edf0ed;
+        1px solid #edf0ed;
 
       color: #8b9690;
 
@@ -1165,14 +1323,12 @@
     }
 
     .photo-credit a {
-
       color: inherit;
 
       font-weight: 800;
     }
 
     .completion-actions {
-
       display: flex;
 
       gap: 9px;
@@ -1182,7 +1338,6 @@
 
     .primary-button,
     .secondary-button {
-
       flex: 1;
 
       padding: 14px;
@@ -1195,38 +1350,31 @@
     }
 
     .primary-button {
-
       background: #263b32;
 
       color: white;
     }
 
     .secondary-button {
-
       background: white;
 
       color: #53635a;
 
       border:
-        1px solid
-        #dfe4e1;
+        1px solid #dfe4e1;
     }
 
 
-    /* ========================================================
+    /* ======================================================
        COLLECTION
-    ========================================================= */
+    ======================================================= */
 
     .collection {
-
       padding:
-        18px
-        20px
-        100px;
+        18px 20px 100px;
     }
 
     .collection-empty {
-
       padding:
         60px 20px;
 
@@ -1236,21 +1384,18 @@
     }
 
     .collection-empty-icon {
-
       margin-bottom: 15px;
 
       font-size: 45px;
     }
 
     .collection-empty-title {
-
       color: #526057;
 
       font-weight: 900;
     }
 
     .collection-empty-text {
-
       margin-top: 6px;
 
       font-size: 12px;
@@ -1259,7 +1404,6 @@
     }
 
     .collection-grid {
-
       display: grid;
 
       grid-template-columns:
@@ -1269,7 +1413,6 @@
     }
 
     .collection-card {
-
       overflow: hidden;
 
       border-radius: 16px;
@@ -1277,17 +1420,13 @@
       background: white;
 
       box-shadow:
-        0 4px 15px
-        rgba(
-          39,
+        0 4px 15px rgba(39,
           56,
           47,
-          0.06
-        );
+          .06);
     }
 
     .collection-image {
-
       width: 100%;
 
       aspect-ratio:
@@ -1297,12 +1436,10 @@
     }
 
     .collection-info {
-
       padding: 10px;
     }
 
     .collection-name {
-
       overflow: hidden;
 
       white-space: nowrap;
@@ -1315,7 +1452,6 @@
     }
 
     .collection-date {
-
       margin-top: 3px;
 
       color: #98a29d;
@@ -1324,12 +1460,11 @@
     }
 
 
-    /* ========================================================
+    /* ======================================================
        LOADING
-    ========================================================= */
+    ======================================================= */
 
     .loading-screen {
-
       position: fixed;
 
       z-index: 500;
@@ -1346,71 +1481,60 @@
     }
 
     .loading-screen.hidden {
-
       display: none;
     }
 
     .loading-content {
-
       text-align: center;
+      color: #24332d;
     }
 
     .loading-mark {
-
-      width: 48px;
-      height: 48px;
-
-      margin: 0 auto 15px;
-
-      border-radius: 15px;
-
-      background: #263b32;
-
-      animation:
-        loadingPulse
-        1.1s
-        ease-in-out
-        infinite;
-    }
-
-    @keyframes loadingPulse {
-
-      0%,
-      100% {
-        transform: scale(0.92);
-        opacity: 0.7;
-      }
-
-      50% {
-        transform: scale(1);
-        opacity: 1;
-      }
-
-    }
-
-    .loading-text {
-
-      color: #748078;
-
-      font-size: 12px;
-
-      font-weight: 800;
-    }
-
-
-    /* ========================================================
-       ERROR
-    ========================================================= */
-
-    .error-message {
-
-      display: none;
+      width: 56px;
+      height: 56px;
 
       margin:
-        20px;
+        0 auto 18px;
 
-      padding:
-        14px;
+      position: relative;
+
+      border-radius: 50%;
+
+      border: 6px solid rgba(38, 59, 50, .16);
+      border-top-color: #263b32;
+      border-right-color: rgba(38, 59, 50, .4);
+      border-bottom-color: rgba(38, 59, 50, .4);
+      border-left-color: rgba(38, 59, 50, .4);
+
+      animation:
+        loadingSpin 0.8s linear infinite;
+    }
+
+    .loading-mark::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      background: rgba(38, 59, 50, .12);
+    }
+
+    @keyframes loadingSpin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+
+    /* ======================================================
+       ERROR
+    ======================================================= */
+
+    .error-message {
+      display: none;
+
+      margin: 20px;
+
+      padding: 14px;
 
       border-radius: 14px;
 
@@ -1424,56 +1548,47 @@
     }
 
     .error-message.show {
-
       display: block;
     }
 
 
-    /* ========================================================
+    /* ======================================================
        DESKTOP
-    ========================================================= */
+    ======================================================= */
 
     @media (min-width: 700px) {
 
       .app {
-
         box-shadow:
-          0 0 50px
-          rgba(
+          0 0 50px rgba(0,
             0,
             0,
-            0,
-            0.08
-          );
+            .08);
       }
 
     }
 
 
-    /* ========================================================
+    /* ======================================================
        REDUCED MOTION
-    ========================================================= */
+    ======================================================= */
 
-    @media (
-      prefers-reduced-motion: reduce
-    ) {
+    @media (prefers-reduced-motion: reduce) {
 
       *,
       *::before,
       *::after {
-
         animation-duration:
-          0.01ms !important;
+          .01ms !important;
 
         animation-iteration-count:
           1 !important;
 
         transition-duration:
-          0.01ms !important;
+          .01ms !important;
       }
 
     }
-
   </style>
 
 </head>
@@ -1482,3027 +1597,3974 @@
 <body>
 
 
-<!-- ==========================================================
+  <!-- ========================================================
      LOADING
-=========================================================== -->
+========================================================= -->
 
-<div
-  id="loadingScreen"
-  class="loading-screen"
->
+  <div id="loadingScreen" class="loading-screen">
 
-  <div class="loading-content">
+    <div class="loading-content">
 
-    <div class="loading-mark"></div>
+      <div class="loading-mark"></div>
 
-    <div class="loading-text">
-      Study Scenery
-    </div>
-
-  </div>
-
-</div>
-
-
-<!-- ==========================================================
-     APP
-=========================================================== -->
-
-<div class="app">
-
-
-  <!-- ========================================================
-       ERROR
-  ========================================================= -->
-
-  <div
-    id="errorMessage"
-    class="error-message"
-  ></div>
-
-
-  <!-- ========================================================
-       HOME
-  ========================================================= -->
-
-  <main
-    id="homeScreen"
-    class="screen active"
-  >
-
-    <header class="header">
-
-      <div class="brand">
+      <div class="loading-text">
         Study Scenery
       </div>
 
-      <h1 class="page-title">
-        今日の景色
-      </h1>
-
-      <p class="page-subtitle">
-        タスクを完了すると、少しずつ景色が見えてきます。
-      </p>
-
-    </header>
-
-
-    <!-- ======================================================
-         PUZZLE
-    ======================================================= -->
-
-    <section class="hero">
-
-      <div class="puzzle-card">
-
-        <img
-          id="puzzleImage"
-          class="puzzle-image"
-          src=""
-          alt="今日の風景"
-        >
-
-
-        <!--
-          6 × 4 = 24
-
-          gap: 0
-        -->
-
-        <div
-          id="puzzleGrid"
-          class="puzzle-grid"
-        ></div>
-
-
-        <div class="puzzle-overlay">
-
-          <div>
-
-            <div class="progress-label">
-              完了
-            </div>
-
-            <div>
-
-              <span
-                id="completedCount"
-                class="progress-number"
-              >
-                0
-              </span>
-
-              <span>
-                /
-              </span>
-
-              <span
-                id="totalCount"
-                class="progress-label"
-              >
-                0
-              </span>
-
-            </div>
-
-          </div>
-
-
-          <div class="progress-bar">
-
-            <div
-              id="progressBarFill"
-              class="progress-bar-fill"
-            ></div>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <div class="api-note">
-
-      <strong>PHOTO</strong>
-      Unsplash API
-      ·
-      <strong>PUZZLE</strong>
-      24 PIECES
-
     </div>
-
-
-    <!-- ======================================================
-         TASKS
-    ======================================================= -->
-
-    <section class="section">
-
-      <div class="section-heading">
-
-        <h2 class="section-title">
-          今日のタスク
-        </h2>
-
-        <span
-          id="taskCountLabel"
-          class="section-count"
-        >
-          0 tasks
-        </span>
-
-      </div>
-
-
-      <div
-        id="taskList"
-        class="task-list"
-      ></div>
-
-
-      <button
-        id="addTaskButton"
-        class="add-task-button"
-        type="button"
-      >
-        ＋ タスクを追加
-      </button>
-
-    </section>
-
-  </main>
-
-
-  <!-- ========================================================
-       COMPLETION
-  ========================================================= -->
-
-  <main
-    id="completionScreen"
-    class="screen"
-  >
-
-    <section class="completion-screen">
-
-      <div class="completion-heading">
-
-        <div class="completion-badge">
-          TODAY'S SCENERY
-        </div>
-
-        <h1 class="completion-title">
-          景色が完成しました。
-        </h1>
-
-        <p class="completion-subtitle">
-          今日の勉強、おつかれさまでした。
-        </p>
-
-      </div>
-
-
-      <div class="completed-photo">
-
-        <img
-          id="completedPhoto"
-          src=""
-          alt="完成した風景"
-        >
-
-      </div>
-
-
-      <div class="photo-info">
-
-        <h2
-          id="photoTitle"
-          class="photo-title"
-        >
-          Beautiful Landscape
-        </h2>
-
-        <div
-          id="photoLocation"
-          class="photo-location"
-        >
-          Nature
-        </div>
-
-        <p
-          id="photoDescription"
-          class="photo-description"
-        >
-          今日のタスクをすべて完了して、
-          この景色を完成させました。
-        </p>
-
-        <div class="photo-credit">
-
-          Photo by
-
-          <a
-            id="photoPhotographer"
-            href="https://unsplash.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Unsplash
-          </a>
-
-        </div>
-
-      </div>
-
-
-      <div class="completion-actions">
-
-        <button
-          id="backToTasksButton"
-          class="primary-button"
-          type="button"
-        >
-          今日の記録を見る
-        </button>
-
-        <button
-          id="newSceneryButton"
-          class="secondary-button"
-          type="button"
-        >
-          新しい景色
-        </button>
-
-      </div>
-
-    </section>
-
-  </main>
-
-
-  <!-- ========================================================
-       COLLECTION
-  ========================================================= -->
-
-  <main
-    id="collectionScreen"
-    class="screen"
-  >
-
-    <header class="header">
-
-      <div class="brand">
-        My Collection
-      </div>
-
-      <h1 class="page-title">
-        完成した景色
-      </h1>
-
-      <p class="page-subtitle">
-        あなたが完成させた風景。
-      </p>
-
-    </header>
-
-
-    <section class="collection">
-
-      <div
-        id="collectionEmpty"
-        class="collection-empty"
-      >
-
-        <div class="collection-empty-icon">
-          🌄
-        </div>
-
-        <div class="collection-empty-title">
-          まだ景色がありません
-        </div>
-
-        <div class="collection-empty-text">
-          今日のタスクをすべて完了すると、<br>
-          最初の景色がここに保存されます。
-        </div>
-
-      </div>
-
-
-      <div
-        id="collectionGrid"
-        class="collection-grid"
-      ></div>
-
-    </section>
-
-  </main>
-
-
-  <!-- ========================================================
-       BOTTOM NAV
-  ========================================================= -->
-
-  <nav class="bottom-nav">
-
-    <button
-      class="nav-button active"
-      data-screen="homeScreen"
-      type="button"
-    >
-
-      <span class="nav-icon">
-        ☀
-      </span>
-
-      今日
-
-    </button>
-
-
-    <button
-      class="nav-button"
-      data-screen="collectionScreen"
-      type="button"
-    >
-
-      <span class="nav-icon">
-        ▦
-      </span>
-
-      景色
-
-    </button>
-
-  </nav>
-
-</div>
-
-
-<!-- ==========================================================
-     TASK MODAL
-=========================================================== -->
-
-<div
-  id="taskModalBackdrop"
-  class="modal-backdrop"
->
-
-  <div class="modal">
-
-    <div class="modal-handle"></div>
-
-    <h2 class="modal-title">
-      新しいタスク
-    </h2>
-
-
-    <form id="taskForm">
-
-      <div class="form-group">
-
-        <label
-          class="form-label"
-          for="taskName"
-        >
-          タスク名
-        </label>
-
-        <input
-          id="taskName"
-          class="form-input"
-          type="text"
-          placeholder="例：数学の問題を10問解く"
-          maxlength="80"
-          required
-        >
-
-      </div>
-
-
-      <div class="form-group">
-
-        <label
-          class="form-label"
-          for="taskSubject"
-        >
-          科目
-        </label>
-
-        <select
-          id="taskSubject"
-          class="form-select"
-        >
-
-          <option value="その他">
-            その他
-          </option>
-
-          <option value="英語">
-            英語
-          </option>
-
-          <option value="数学">
-            数学
-          </option>
-
-          <option value="国語">
-            国語
-          </option>
-
-          <option value="理科">
-            理科
-          </option>
-
-          <option value="社会">
-            社会
-          </option>
-
-          <option value="プログラミング">
-            プログラミング
-          </option>
-
-        </select>
-
-      </div>
-
-
-      <div class="form-group">
-
-        <label
-          class="form-label"
-          for="taskDetail"
-        >
-          詳細（任意）
-        </label>
-
-        <textarea
-          id="taskDetail"
-          class="form-textarea"
-          placeholder="例：P.45〜48"
-          maxlength="200"
-        ></textarea>
-
-      </div>
-
-
-      <div class="modal-actions">
-
-        <button
-          id="cancelTaskButton"
-          class="modal-cancel"
-          type="button"
-        >
-          キャンセル
-        </button>
-
-        <button
-          class="modal-submit"
-          type="submit"
-        >
-          タスクを追加
-        </button>
-
-      </div>
-
-    </form>
 
   </div>
 
-</div>
 
+  <!-- ========================================================
+     AUTH
+========================================================= -->
 
-<script>
+  <section id="authScreen" class="auth-screen">
 
-/* ============================================================
-   CONFIG
-============================================================ */
+    <div class="auth-box">
 
+      <div class="auth-brand">
+        Study Scenery
+      </div>
 
-/*
-  ============================================================
-  ① SUPABASE
-  ============================================================
+      <h1 class="auth-title">
+        勉強を、<br>
+        景色に変える。
+      </h1>
 
-  Supabase Dashboard
+      <p class="auth-description">
+        タスクをひとつずつ完了すると、<br>
+        24ピースの風景が少しずつ完成します。
+      </p>
 
-  Project Settings
-      ↓
-  Data API
-      ↓
-  Project URL
 
-  と
+      <div class="auth-card">
 
-  Publishable / anon key
+        <div class="auth-tabs">
 
-  を入れてください。
-*/
+          <button id="loginTab" class="auth-tab active" type="button">
+            ログイン
+          </button>
 
-const SUPABASE_URL =
-  "https://evdmtevgglmknwiooawq.supabase.co";
+          <button id="signupTab" class="auth-tab" type="button">
+            新規登録
+          </button>
 
+        </div>
 
-const SUPABASE_ANON_KEY =
-  "sb_publishable_AIPXvx_YYeyZE5mbcITUQw_nWyvwQ5o";
 
+        <!-- LOGIN -->
 
-/*
-  ============================================================
-  ② UNSPLASH
-  ============================================================
+        <form id="loginForm" class="auth-form">
 
-  Unsplash Developer Dashboardから
-  Access Keyを取得してください。
-*/
+          <div class="auth-field">
 
-const UNSPLASH_ACCESS_KEY =
-  "z5QgX0LQRnC9I4Jjr7CxOKitxmcbFTWeVmsE1YIRK1A";
+            <label class="auth-label" for="loginEmail">
+              メールアドレス
+            </label>
 
+            <input id="loginEmail" class="auth-input" type="email" autocomplete="email" placeholder="example@email.com"
+              required>
 
-/*
-  ============================================================
-  APP CONFIG
-  ============================================================
-*/
+          </div>
 
-const CONFIG = {
 
-  /*
-    6 × 4
+          <div class="auth-field">
 
-    = 24
-  */
+            <label class="auth-label" for="loginPassword">
+              パスワード
+            </label>
 
-  columns: 6,
+            <input id="loginPassword" class="auth-input" type="password" autocomplete="current-password"
+              placeholder="パスワード" minlength="6" required>
 
-  rows: 4,
+          </div>
 
-  maxPieces: 24,
 
-  photoQuery:
-    "beautiful landscape nature",
+          <button class="auth-submit" type="submit">
+            ログイン
+          </button>
 
-  apiTimeout:
-    10000
+          <button id="forgotPasswordButton" class="auth-link" type="button">
+            パスワードを忘れた場合
+          </button>
 
-};
+        </form>
 
 
-/* ============================================================
-   SUPABASE CLIENT
-============================================================ */
+        <!-- SIGNUP -->
 
-const {
-  createClient
-} = supabase;
+        <form id="signupForm" class="auth-form" style="display:none;">
 
+          <div class="auth-field">
 
-const db =
-  createClient(
-    SUPABASE_URL,
-    SUPABASE_ANON_KEY
-  );
+            <label class="auth-label" for="signupEmail">
+              メールアドレス
+            </label>
 
+            <input id="signupEmail" class="auth-input" type="email" autocomplete="email" placeholder="example@email.com"
+              required>
 
-/* ============================================================
-   STATE
-============================================================ */
+          </div>
 
-let currentUser = null;
 
-let currentPhoto = null;
+          <div class="auth-field">
 
-let tasks = [];
+            <label class="auth-label" for="signupPassword">
+              パスワード
+            </label>
 
-let collection = [];
+            <input id="signupPassword" class="auth-input" type="password" autocomplete="new-password"
+              placeholder="6文字以上" minlength="6" required>
 
-let currentSceneryId = null;
+          </div>
 
 
-/* ============================================================
-   DEMO FALLBACK PHOTOS
-============================================================ */
+          <div class="auth-field">
 
-const FALLBACK_PHOTOS = [
+            <label class="auth-label" for="signupPasswordConfirm">
+              パスワード（確認）
+            </label>
 
-  {
-    id: "fallback-1",
+            <input id="signupPasswordConfirm" class="auth-input" type="password" autocomplete="new-password"
+              placeholder="もう一度入力" minlength="6" required>
 
-    url:
-      "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1400&q=90",
+          </div>
 
-    thumb:
-      "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=700&q=85",
 
-    title:
-      "Mountain Landscape",
+          <button class="auth-submit" type="submit">
+            アカウントを作成
+          </button>
 
-    location:
-      "Mountain · Nature",
+        </form>
 
-    description:
-      "静かな山々と広がる自然。今日の学習の成果を景色として残します。",
 
-    photographer:
-      "Unsplash",
+        <div id="authMessage" class="auth-message"></div>
 
-    photographerUrl:
-      "https://unsplash.com/"
+      </div>
 
-  },
+    </div>
 
-  {
-    id: "fallback-2",
+  </section>
 
-    url:
-      "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=90",
 
-    thumb:
-      "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=700&q=85",
+  <!-- ========================================================
+     APP
+========================================================= -->
 
-    title:
-      "Quiet Lake",
+  <div id="app" class="app" style="display:none;">
 
-    location:
-      "Lake · Nature",
 
-    description:
-      "湖と山に囲まれた穏やかな風景。ひとつひとつのタスクが景色を完成させます。",
+    <!-- ======================================================
+       ERROR
+  ======================================================= -->
 
-    photographer:
-      "Unsplash",
+    <div id="errorMessage" class="error-message"></div>
 
-    photographerUrl:
-      "https://unsplash.com/"
 
-  },
+    <!-- ======================================================
+       HOME
+  ======================================================= -->
 
-  {
-    id: "fallback-3",
+    <main id="homeScreen" class="screen active">
 
-    url:
-      "https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=1400&q=90",
+      <header class="header">
 
-    thumb:
-      "https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=700&q=85",
+        <div class="brand">
+          Study Scenery
+        </div>
 
-    title:
-      "Green Valley",
+        <h1 class="page-title">
+          今日の景色
+        </h1>
 
-    location:
-      "Valley · Nature",
+        <p class="page-subtitle">
+          タスクを完了すると、少しずつ景色が見えてきます。
+        </p>
 
-    description:
-      "緑豊かな谷の景色。今日の勉強の成果を景色として残します。",
+      </header>
 
-    photographer:
-      "Unsplash",
 
-    photographerUrl:
-      "https://unsplash.com/"
+      <div class="account-row">
 
-  },
+        <div id="accountEmail" class="account-email"></div>
 
-  {
-    id: "fallback-4",
+        <button id="logoutButton" class="logout-button" type="button">
+          ログアウト
+        </button>
 
-    url:
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=90",
+      </div>
 
-    thumb:
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=700&q=85",
 
-    title:
-      "Ocean Sunset",
+      <!-- ====================================================
+         PUZZLE
+    ===================================================== -->
 
-    location:
-      "Ocean · Sunset",
+      <section class="hero">
 
-    description:
-      "海辺に広がる夕暮れの景色。今日の努力を静かに記録します。",
+        <div class="puzzle-card">
 
-    photographer:
-      "Unsplash",
+          <img id="puzzleImage" class="puzzle-image" src="" alt="今日の風景">
 
-    photographerUrl:
-      "https://unsplash.com/"
+          <div id="puzzleGrid" class="puzzle-grid"></div>
 
-  }
+          <div class="puzzle-overlay">
 
-];
+            <div>
 
+              <div class="progress-label">
+                完了
+              </div>
 
-/* ============================================================
-   DOM
-============================================================ */
+              <div>
 
-const loadingScreen =
-  document.getElementById(
-    "loadingScreen"
-  );
+                <span id="completedCount" class="progress-number">
+                  0
+                </span>
 
+                <span>
+                  /
+                </span>
 
-const errorMessage =
-  document.getElementById(
-    "errorMessage"
-  );
+                <span id="totalCount" class="progress-label">
+                  0
+                </span>
 
+              </div>
 
-const homeScreen =
-  document.getElementById(
-    "homeScreen"
-  );
+            </div>
 
 
-const completionScreen =
-  document.getElementById(
-    "completionScreen"
-  );
+            <div class="progress-bar">
 
+              <div id="progressBarFill" class="progress-bar-fill"></div>
 
-const collectionScreen =
-  document.getElementById(
-    "collectionScreen"
-  );
+            </div>
 
+          </div>
 
-const puzzleImage =
-  document.getElementById(
-    "puzzleImage"
-  );
+        </div>
 
+      </section>
 
-const puzzleGrid =
-  document.getElementById(
-    "puzzleGrid"
-  );
 
+      <div class="api-note">
 
-const completedCount =
-  document.getElementById(
-    "completedCount"
-  );
+        <strong>PHOTO</strong>
+        Unsplash API
+        ·
+        <strong>PUZZLE</strong>
+        24 PIECES
 
+      </div>
 
-const totalCount =
-  document.getElementById(
-    "totalCount"
-  );
 
+      <!-- ====================================================
+         TASKS
+    ===================================================== -->
 
-const progressBarFill =
-  document.getElementById(
-    "progressBarFill"
-  );
+      <section class="section">
 
+        <div class="section-heading">
 
-const taskList =
-  document.getElementById(
-    "taskList"
-  );
+          <h2 class="section-title">
+            今日のタスク
+          </h2>
 
+          <span id="taskCountLabel" class="section-count">
+            0 tasks
+          </span>
 
-const taskCountLabel =
-  document.getElementById(
-    "taskCountLabel"
-  );
+        </div>
 
 
-const addTaskButton =
-  document.getElementById(
-    "addTaskButton"
-  );
+        <div id="taskList" class="task-list"></div>
 
 
-const taskModalBackdrop =
-  document.getElementById(
-    "taskModalBackdrop"
-  );
+        <button id="addTaskButton" class="add-task-button" type="button">
+          ＋ タスクを追加
+        </button>
 
+      </section>
 
-const taskForm =
-  document.getElementById(
-    "taskForm"
-  );
+    </main>
 
 
-const taskName =
-  document.getElementById(
-    "taskName"
-  );
+    <!-- ======================================================
+       COMPLETION
+  ======================================================= -->
 
+    <main id="completionScreen" class="screen">
 
-const taskSubject =
-  document.getElementById(
-    "taskSubject"
-  );
+      <section class="completion-screen">
 
+        <div class="completion-heading">
 
-const taskDetail =
-  document.getElementById(
-    "taskDetail"
-  );
+          <div class="completion-badge">
+            TODAY'S SCENERY
+          </div>
 
+          <h1 class="completion-title">
+            景色が完成しました。
+          </h1>
 
-const collectionGrid =
-  document.getElementById(
-    "collectionGrid"
-  );
+          <p class="completion-subtitle">
+            今日の勉強の記録です。
+          </p>
 
+        </div>
 
-const collectionEmpty =
-  document.getElementById(
-    "collectionEmpty"
-  );
 
+        <div class="completed-photo">
 
-const completedPhoto =
-  document.getElementById(
-    "completedPhoto"
-  );
+          <img id="completedPhoto" src="" alt="完成した風景">
 
+        </div>
 
-const photoTitle =
-  document.getElementById(
-    "photoTitle"
-  );
 
+        <div class="photo-info">
 
-const photoLocation =
-  document.getElementById(
-    "photoLocation"
-  );
+          <h2 id="photoTitle" class="photo-title">
+            Beautiful Landscape
+          </h2>
 
+          <div id="photoLocation" class="photo-location">
+            Nature
+          </div>
 
-const photoDescription =
-  document.getElementById(
-    "photoDescription"
-  );
+          <p id="photoDescription" class="photo-description"></p>
 
+          <div class="photo-credit">
 
-const photoPhotographer =
-  document.getElementById(
-    "photoPhotographer"
-  );
+            Photo by
 
+            <a id="photoPhotographer" href="https://unsplash.com/" target="_blank" rel="noopener noreferrer">
+              Unsplash
+            </a>
 
-/* ============================================================
-   INITIALIZATION
-============================================================ */
+          </div>
 
-document.addEventListener(
-  "DOMContentLoaded",
-  init
-);
+        </div>
 
 
-async function init() {
+        <div class="completion-actions">
 
-  try {
+          <button id="backToTasksButton" class="primary-button" type="button">
+            今日の記録を見る
+          </button>
+
+          <button id="newSceneryButton" class="secondary-button" type="button">
+            新しい景色
+          </button>
+
+        </div>
+
+      </section>
+
+    </main>
+
+
+    <!-- ======================================================
+       COLLECTION
+  ======================================================= -->
+
+    <main id="collectionScreen" class="screen">
+
+      <header class="header">
+
+        <div class="brand">
+          My Collection
+        </div>
+
+        <h1 class="page-title">
+          完成した景色
+        </h1>
+
+        <p class="page-subtitle">
+          あなたが完成させた風景。
+        </p>
+
+      </header>
+
+
+      <section class="collection">
+
+        <div id="collectionEmpty" class="collection-empty">
+
+          <div class="collection-empty-icon">
+            🌄
+          </div>
+
+          <div class="collection-empty-title">
+            まだ景色がありません
+          </div>
+
+          <div class="collection-empty-text">
+            今日のタスクをすべて完了すると、<br>
+            最初の景色がここに保存されます。
+          </div>
+
+        </div>
+
+
+        <div id="collectionGrid" class="collection-grid"></div>
+
+      </section>
+
+    </main>
+
+
+    <!-- ======================================================
+       BOTTOM NAV
+  ======================================================= -->
+
+    <nav class="bottom-nav">
+
+      <button class="nav-button active" data-screen="homeScreen" type="button">
+
+        <span class="nav-icon" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" role="img">
+            <g fill="currentColor">
+              <!-- central circle -->
+              <circle cx="12" cy="12" r="6" />
+              <!-- cardinal small bars -->
+              <rect x="11" y="1.5" width="2" height="3" rx="1" />
+              <rect x="11" y="19.5" width="2" height="3" rx="1" />
+              <rect x="1.5" y="11" width="3" height="2" rx="1" />
+              <rect x="19.5" y="11" width="3" height="2" rx="1" />
+              <!-- diagonal small circles (symmetrical) -->
+              <rect x="5" y="4.2" width="2" height="3" rx="1" transform="rotate(135, 6, 5.5)" />
+              <rect x="5" y="4.2" width="2" height="3" rx="1" transform="rotate(45, 12, 20)" />
+              <rect x="5" y="4.2" width="2" height="3" rx="1" transform="rotate(45, -9, 11)" />
+              <rect x="5" y="4.2" width="2" height="3" rx="1" transform="rotate(135, 9.5, 14.5)" />
+            </g>
+          </svg>
+        </span>
+
+        今日
+
+      </button>
+
+
+      <button class="nav-button" data-screen="collectionScreen" type="button">
+
+        <span class="nav-icon" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" role="img">
+            <path
+              d="M4 5.5A1.5 1.5 0 0 1 5.5 4h4A1.5 1.5 0 0 1 11 5.5v4A1.5 1.5 0 0 1 9.5 11h-4A1.5 1.5 0 0 1 4 9.5v-4Zm9 0A1.5 1.5 0 0 1 14.5 4h4A1.5 1.5 0 0 1 20 5.5v4a1.5 1.5 0 0 1-1.5 1.5h-4A1.5 1.5 0 0 1 13 9.5v-4Zm-9 9A1.5 1.5 0 0 1 5.5 13h4A1.5 1.5 0 0 1 11 14.5v4A1.5 1.5 0 0 1 9.5 20h-4A1.5 1.5 0 0 1 4 18.5v-4Zm9 0A1.5 1.5 0 0 1 14.5 13h4A1.5 1.5 0 0 1 20 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-4A1.5 1.5 0 0 1 13 18.5v-4Z" />
+          </svg>
+        </span>
+
+        景色
+
+      </button>
+
+    </nav>
+
+  </div>
+
+
+  <!-- ========================================================
+     TASK MODAL
+========================================================= -->
+
+  <div id="taskModalBackdrop" class="modal-backdrop">
+
+    <div class="modal">
+
+      <div class="modal-handle"></div>
+
+      <h2 class="modal-title">
+        新しいタスク
+      </h2>
+
+
+      <form id="taskForm">
+
+        <div class="form-group">
+
+          <label class="form-label" for="taskName">
+            タスク名
+          </label>
+
+          <input id="taskName" class="form-input" type="text" placeholder="例：数学の問題を10問解く" maxlength="80" required>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label class="form-label" for="taskSubject">
+            科目
+          </label>
+
+          <select id="taskSubject" class="form-select">
+
+            <option value="英語">
+              英語
+            </option>
+
+            <option value="数学">
+              数学
+            </option>
+
+            <option value="国語">
+              国語
+            </option>
+
+            <option value="化学">
+              化学
+            </option>
+
+            <option value="生物">
+              生物
+            </option>
+
+            <option value="地理">
+              地理
+            </option>
+
+            <option value="その他">
+              その他
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label class="form-label" for="taskDetail">
+            詳細（任意）
+          </label>
+
+          <textarea id="taskDetail" class="form-textarea" placeholder="例：問題集 P.45〜48" maxlength="200"></textarea>
+
+        </div>
+
+
+        <div class="modal-actions">
+
+          <button id="cancelTaskButton" class="modal-cancel" type="button">
+            キャンセル
+          </button>
+
+          <button class="modal-submit" type="submit">
+            タスクを追加
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+  <div id="collectionDetailBackdrop" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-handle"></div>
+      <img id="collectionDetailImage" class="detail-photo" src="" alt="景色の詳細画像">
+      <div class="detail-heading">
+        <div id="collectionDetailTitle" class="detail-title">景色タイトル</div>
+        <div id="collectionDetailSubtitle" class="detail-subtitle">撮影地・説明</div>
+      </div>
+      <div class="detail-meta">
+        <div id="collectionDetailLocation">撮影地: </div>
+        <div>撮影者: <a id="collectionDetailPhotographer" href="#" target="_blank" rel="noopener noreferrer">Unsplash</a></div>
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+
+    /* ============================================================
+       CONFIG
+    ============================================================ */
+
 
     /*
-      Supabase設定チェック
+      Supabase Dashboard
+      → Project Settings
+      → Data API
+    
+      Project URL
     */
 
-    if (
-      SUPABASE_URL.includes(
-        "YOUR_"
-      ) ||
-
-      SUPABASE_ANON_KEY.includes(
-        "YOUR_"
-      )
-    ) {
-
-      throw new Error(
-        "SupabaseのURLとAnon Keyを設定してください。"
-      );
-
-    }
+    const SUPABASE_URL =
+      "https://evdmtevgglmknwiooawq.supabase.co";
 
 
     /*
-      匿名ログイン
+      Supabase Dashboard
+      → Project Settings
+      → API
+    
+      Publishable key / anon key
     */
 
-    await ensureAnonymousUser();
+    const SUPABASE_ANON_KEY =
+      "sb_publishable_AIPXvx_YYeyZE5mbcITUQw_nWyvwQ5o";
 
 
     /*
-      今日の景色を取得
+      Unsplash Developer Dashboard
     */
 
-    await loadTodayScenery();
+    const UNSPLASH_ACCESS_KEY =
+      "z5QgX0LQRnC9I4Jjr7CxOKitxmcbFTWeVmsE1YIRK1A";
 
 
-    /*
-      タスク取得
-    */
+    const CONFIG = {
 
-    await loadTasks();
+      columns: 6,
 
+      rows: 4,
 
-    /*
-      完成履歴取得
-    */
+      maxPieces: 24,
 
-    await loadCollection();
+      photoQuery:
+        "beautiful landscape",
 
-
-    /*
-      初期タスク
-    */
-
-    if (
-      tasks.length === 0
-    ) {
-
-      await createInitialTasks();
-
-      await loadTasks();
-
-    }
-
-
-    /*
-      UI
-    */
-
-    renderAll();
-
-
-    /*
-      loading終了
-    */
-
-    loadingScreen.classList.add(
-      "hidden"
-    );
-
-
-  } catch (error) {
-
-    console.error(
-      error
-    );
-
-
-    showError(
-      error.message ||
-      "初期化に失敗しました。"
-    );
-
-
-    loadingScreen.classList.add(
-      "hidden"
-    );
-
-  }
-
-}
-
-
-/* ============================================================
-   AUTH
-============================================================ */
-
-async function ensureAnonymousUser() {
-
-  /*
-    既存セッション
-  */
-
-  const {
-    data: {
-      session
-    }
-  } =
-    await db.auth.getSession();
-
-
-  if (
-    session?.user
-  ) {
-
-    currentUser =
-      session.user;
-
-    return;
-
-  }
-
-
-  /*
-    新しい匿名ユーザー
-  */
-
-  const {
-    data,
-    error
-  } =
-    await db.auth.signInAnonymously();
-
-
-  if (error) {
-
-    throw error;
-
-  }
-
-
-  currentUser =
-    data.user;
-
-}
-
-
-/* ============================================================
-   DATE
-============================================================ */
-
-function todayString() {
-
-  const date =
-    new Date();
-
-
-  const year =
-    date.getFullYear();
-
-
-  const month =
-    String(
-      date.getMonth() + 1
-    ).padStart(
-      2,
-      "0"
-    );
-
-
-  const day =
-    String(
-      date.getDate()
-    ).padStart(
-      2,
-      "0"
-    );
-
-
-  return (
-    `${year}-${month}-${day}`
-  );
-
-}
-
-
-/* ============================================================
-   LOAD TODAY SCENERY
-============================================================ */
-
-async function loadTodayScenery() {
-
-  const today =
-    todayString();
-
-
-  const {
-    data,
-    error
-  } =
-    await db
-
-      .from(
-        "daily_scenery"
-      )
-
-      .select(
-        "*"
-      )
-
-      .eq(
-        "user_id",
-        currentUser.id
-      )
-
-      .eq(
-        "scenery_date",
-        today
-      )
-
-      .maybeSingle();
-
-
-  if (error) {
-
-    throw error;
-
-  }
-
-
-  if (data) {
-
-    currentSceneryId =
-      data.id;
-
-
-    currentPhoto = {
-
-      id:
-        data.photo_id,
-
-      url:
-        data.photo_url,
-
-      thumb:
-        data.photo_thumb_url,
-
-      title:
-        data.photo_title,
-
-      location:
-        data.photo_location,
-
-      description:
-        data.photo_description,
-
-      photographer:
-        data.photographer,
-
-      photographerUrl:
-        data.photographer_url
+      apiTimeout:
+        10000
 
     };
 
 
-    return;
+    /* ============================================================
+       SUPABASE
+    ============================================================ */
 
-  }
-
-
-  /*
-    今日の景色がない
-  */
-
-  currentPhoto =
-    await fetchLandscapePhoto();
+    const {
+      createClient
+    } = supabase;
 
 
-  const {
-    data: inserted,
-    error: insertError
-  } =
-    await db
-
-      .from(
-        "daily_scenery"
-      )
-
-      .insert({
-
-        user_id:
-          currentUser.id,
-
-        scenery_date:
-          today,
-
-        photo_id:
-          currentPhoto.id,
-
-        photo_url:
-          currentPhoto.url,
-
-        photo_thumb_url:
-          currentPhoto.thumb,
-
-        photo_title:
-          currentPhoto.title,
-
-        photo_location:
-          currentPhoto.location,
-
-        photo_description:
-          currentPhoto.description,
-
-        photographer:
-          currentPhoto.photographer,
-
-        photographer_url:
-          currentPhoto.photographerUrl,
-
-        completed:
-          false
-
-      })
-
-      .select()
-      .single();
-
-
-  if (insertError) {
-
-    throw insertError;
-
-  }
-
-
-  currentSceneryId =
-    inserted.id;
-
-}
-
-
-/* ============================================================
-   LOAD TASKS
-============================================================ */
-
-async function loadTasks() {
-
-  const {
-    data,
-    error
-  } =
-    await db
-
-      .from(
-        "tasks"
-      )
-
-      .select(
-        "*"
-      )
-
-      .eq(
-        "user_id",
-        currentUser.id
-      )
-
-      .order(
-        "created_at",
-        {
-          ascending: true
-        }
+    const db =
+      createClient(
+        SUPABASE_URL,
+        SUPABASE_ANON_KEY
       );
 
 
-  if (error) {
+    /* ============================================================
+       STATE
+    ============================================================ */
 
-    throw error;
+    let currentUser = null;
 
-  }
+    let currentSession = null;
 
+    let currentPhoto = null;
 
-  tasks =
-    data || [];
+    let tasks = [];
 
-}
+    let collection = [];
 
+    let currentSceneryId = null;
 
-/* ============================================================
-   CREATE INITIAL TASKS
-============================================================ */
+    let puzzleRevealOrder = [];
 
-async function createInitialTasks() {
+    let currentPuzzlePhotoId = null;
 
-  const initialTasks = [
+    function getPuzzleRevealStorageKey(photoId) {
 
-    {
-      user_id:
-        currentUser.id,
-
-      name:
-        "英単語を30個覚える",
-
-      subject:
-        "英語",
-
-      detail:
-        "",
-
-      completed:
-        false
-    },
-
-    {
-      user_id:
-        currentUser.id,
-
-      name:
-        "数学の問題を10問解く",
-
-      subject:
-        "数学",
-
-      detail:
-        "",
-
-      completed:
-        false
-    },
-
-    {
-      user_id:
-        currentUser.id,
-
-      name:
-        "英文法 Chapter 3を読む",
-
-      subject:
-        "英語",
-
-      detail:
-        "",
-
-      completed:
-        false
-    },
-
-    {
-      user_id:
-        currentUser.id,
-
-      name:
-        "理科のノートを整理する",
-
-      subject:
-        "理科",
-
-      detail:
-        "",
-
-      completed:
-        false
-    }
-
-  ];
-
-
-  const {
-    error
-  } =
-    await db
-
-      .from(
-        "tasks"
-      )
-
-      .insert(
-        initialTasks
-      );
-
-
-  if (error) {
-
-    throw error;
-
-  }
-
-}
-
-
-/* ============================================================
-   LOAD COLLECTION
-============================================================ */
-
-async function loadCollection() {
-
-  const {
-    data,
-    error
-  } =
-    await db
-
-      .from(
-        "daily_scenery"
-      )
-
-      .select(
-        "*"
-      )
-
-      .eq(
-        "user_id",
-        currentUser.id
-      )
-
-      .eq(
-        "completed",
-        true
-      )
-
-      .order(
-        "completed_at",
-        {
-          ascending: false
-        }
-      );
-
-
-  if (error) {
-
-    throw error;
-
-  }
-
-
-  collection =
-    data || [];
-
-}
-
-
-/* ============================================================
-   FETCH LANDSCAPE PHOTO
-============================================================ */
-
-async function fetchLandscapePhoto() {
-
-  /*
-    APIキーがない場合
-    フォールバック画像
-  */
-
-  if (
-    !UNSPLASH_ACCESS_KEY ||
-
-    UNSPLASH_ACCESS_KEY.includes(
-      "YOUR_"
-    )
-  ) {
-
-    return getFallbackPhoto();
-
-  }
-
-
-  try {
-
-    const controller =
-      new AbortController();
-
-
-    const timeout =
-      setTimeout(
-        () =>
-          controller.abort(),
-
-        CONFIG.apiTimeout
-      );
-
-
-    const url =
-      new URL(
-        "https://api.unsplash.com/photos/random"
-      );
-
-
-    url.searchParams.set(
-      "query",
-      CONFIG.photoQuery
-    );
-
-
-    url.searchParams.set(
-      "orientation",
-      "landscape"
-    );
-
-
-    url.searchParams.set(
-      "client_id",
-      UNSPLASH_ACCESS_KEY
-    );
-
-
-    const response =
-      await fetch(
-        url.toString(),
-        {
-          signal:
-            controller.signal
-        }
-      );
-
-
-    clearTimeout(
-      timeout
-    );
-
-
-    if (
-      !response.ok
-    ) {
-
-      throw new Error(
-        "Unsplash API request failed."
-      );
+      return `study-scenery-puzzle-${photoId}`;
 
     }
 
 
-    const data =
-      await response.json();
+    function loadPuzzleRevealOrder(photoId) {
 
+      if (!photoId) {
 
-    return {
+        return [];
 
-      id:
-        data.id,
+      }
 
-      url:
-        data.urls?.regular ||
-        data.urls?.full,
 
-      thumb:
-        data.urls?.small,
+      try {
 
-      title:
-        data.alt_description ||
-        "Beautiful Landscape",
+        const stored =
+          localStorage.getItem(
+            getPuzzleRevealStorageKey(
+              photoId
+            )
+          );
 
-      location:
-        data.location?.name ||
-        data.location?.country ||
-        "Nature",
 
-      description:
-        "今日のタスクをすべて完了して、この景色を完成させました。",
+        if (!stored) {
 
-      photographer:
-        data.user?.name ||
-        "Unsplash",
+          return [];
+        }
 
-      photographerUrl:
-        data.user?.links?.html ||
-        "https://unsplash.com/"
 
-    };
+        const parsed =
+          JSON.parse(stored);
 
 
-  } catch (error) {
+        return Array.isArray(parsed)
+          ? parsed
+          : [];
 
-    console.warn(
-      "Unsplash failed:",
-      error
-    );
+      } catch (error) {
 
-
-    return getFallbackPhoto();
-
-  }
-
-}
-
-
-/* ============================================================
-   FALLBACK PHOTO
-============================================================ */
-
-function getFallbackPhoto() {
-
-  const index =
-    Math.floor(
-      Math.random() *
-      FALLBACK_PHOTOS.length
-    );
-
-
-  return {
-    ...FALLBACK_PHOTOS[index]
-  };
-
-}
-
-
-/* ============================================================
-   ADD TASK
-============================================================ */
-
-addTaskButton.addEventListener(
-  "click",
-  openTaskModal
-);
-
-
-taskForm.addEventListener(
-  "submit",
-  addTask
-);
-
-
-document
-  .getElementById(
-    "cancelTaskButton"
-  )
-  .addEventListener(
-    "click",
-    closeTaskModal
-  );
-
-
-async function addTask(
-  event
-) {
-
-  event.preventDefault();
-
-
-  if (
-    tasks.length >=
-    CONFIG.maxPieces
-  ) {
-
-    alert(
-      "タスクは24個まで登録できます。"
-    );
-
-    return;
-
-  }
-
-
-  const name =
-    taskName.value.trim();
-
-
-  if (!name) {
-
-    return;
-
-  }
-
-
-  const {
-    error
-  } =
-    await db
-
-      .from(
-        "tasks"
-      )
-
-      .insert({
-
-        user_id:
-          currentUser.id,
-
-        name,
-
-        subject:
-          taskSubject.value,
-
-        detail:
-          taskDetail.value.trim(),
-
-        completed:
-          false
-
-      });
-
-
-  if (error) {
-
-    alert(
-      error.message
-    );
-
-    return;
-
-  }
-
-
-  closeTaskModal();
-
-
-  taskForm.reset();
-
-
-  await loadTasks();
-
-
-  renderAll();
-
-}
-
-
-/* ============================================================
-   TOGGLE TASK
-============================================================ */
-
-async function toggleTask(
-  task
-) {
-
-  /*
-    既に完了しているタスクは
-    再度開かない。
-
-    これにより
-    1タスク = 1ピース
-    が維持される。
-  */
-
-  if (
-    task.completed
-  ) {
-
-    return;
-
-  }
-
-
-  const completedAt =
-    new Date().toISOString();
-
-
-  const {
-    error
-  } =
-    await db
-
-      .from(
-        "tasks"
-      )
-
-      .update({
-
-        completed:
-          true,
-
-        completed_at:
-          completedAt
-
-      })
-
-      .eq(
-        "id",
-        task.id
-      )
-
-      .eq(
-        "user_id",
-        currentUser.id
-      );
-
-
-  if (error) {
-
-    alert(
-      error.message
-    );
-
-    return;
-
-  }
-
-
-  /*
-    DBから再取得
-  */
-
-  await loadTasks();
-
-
-  /*
-    ピースを1つ解放
-  */
-
-  revealNextPiece();
-
-
-  /*
-    UI
-  */
-
-  renderProgress();
-
-  renderTasks();
-
-
-  /*
-    すべて完了したか
-  */
-
-  if (
-    isAllCompleted()
-  ) {
-
-    await completeScenery();
-
-  }
-
-}
-
-
-/* ============================================================
-   DELETE TASK
-============================================================ */
-
-async function deleteTask(
-  taskId
-) {
-
-  const task =
-    tasks.find(
-      item =>
-        item.id === taskId
-    );
-
-
-  if (!task) {
-
-    return;
-
-  }
-
-
-  const ok =
-    window.confirm(
-      `「${task.name}」を削除しますか？`
-    );
-
-
-  if (!ok) {
-
-    return;
-
-  }
-
-
-  const {
-    error
-  } =
-    await db
-
-      .from(
-        "tasks"
-      )
-
-      .delete()
-
-      .eq(
-        "id",
-        taskId
-      )
-
-      .eq(
-        "user_id",
-        currentUser.id
-      );
-
-
-  if (error) {
-
-    alert(
-      error.message
-    );
-
-    return;
-
-  }
-
-
-  await loadTasks();
-
-
-  renderAll();
-
-}
-
-
-/* ============================================================
-   COMPLETE SCENERY
-============================================================ */
-
-async function completeScenery() {
-
-  const {
-    error
-  } =
-    await db
-
-      .from(
-        "daily_scenery"
-      )
-
-      .update({
-
-        completed:
-          true,
-
-        completed_at:
-          new Date().toISOString()
-
-      })
-
-      .eq(
-        "id",
-        currentSceneryId
-      )
-
-      .eq(
-        "user_id",
-        currentUser.id
-      );
-
-
-  if (error) {
-
-    alert(
-      error.message
-    );
-
-    return;
-
-  }
-
-
-  await loadCollection();
-
-
-  showCompletionScreen();
-
-}
-
-
-/* ============================================================
-   NEW SCENERY
-============================================================ */
-
-document
-  .getElementById(
-    "newSceneryButton"
-  )
-  .addEventListener(
-    "click",
-    startNewScenery
-  );
-
-
-async function startNewScenery() {
-
-  const newPhoto =
-    await fetchLandscapePhoto();
-
-
-  const today =
-    todayString();
-
-
-  /*
-    今日の既存景色を更新
-  */
-
-  const {
-    data,
-    error
-  } =
-    await db
-
-      .from(
-        "daily_scenery"
-      )
-
-      .update({
-
-        photo_id:
-          newPhoto.id,
-
-        photo_url:
-          newPhoto.url,
-
-        photo_thumb_url:
-          newPhoto.thumb,
-
-        photo_title:
-          newPhoto.title,
-
-        photo_location:
-          newPhoto.location,
-
-        photo_description:
-          newPhoto.description,
-
-        photographer:
-          newPhoto.photographer,
-
-        photographer_url:
-          newPhoto.photographerUrl,
-
-        completed:
-          false,
-
-        completed_at:
-          null
-
-      })
-
-      .eq(
-        "id",
-        currentSceneryId
-      )
-
-      .eq(
-        "user_id",
-        currentUser.id
-      )
-
-      .select()
-      .single();
-
-
-  if (error) {
-
-    alert(
-      error.message
-    );
-
-    return;
-
-  }
-
-
-  currentPhoto = {
-
-    id:
-      data.photo_id,
-
-    url:
-      data.photo_url,
-
-    thumb:
-      data.photo_thumb_url,
-
-    title:
-      data.photo_title,
-
-    location:
-      data.photo_location,
-
-    description:
-      data.photo_description,
-
-    photographer:
-      data.photographer,
-
-    photographerUrl:
-      data.photographer_url
-
-  };
-
-
-  /*
-    タスクをすべて未完了に戻す
-  */
-
-  const {
-    error: taskError
-  } =
-    await db
-
-      .from(
-        "tasks"
-      )
-
-      .update({
-
-        completed:
-          false,
-
-        completed_at:
-          null
-
-      })
-
-      .eq(
-        "user_id",
-        currentUser.id
-      );
-
-
-  if (taskError) {
-
-    alert(
-      taskError.message
-    );
-
-    return;
-
-  }
-
-
-  await loadTasks();
-
-
-  renderAll();
-
-
-  showScreen(
-    "homeScreen"
-  );
-
-}
-
-
-/* ============================================================
-   PUZZLE
-============================================================ */
-
-function createPuzzle() {
-
-  puzzleGrid.innerHTML =
-    "";
-
-
-  const total =
-    CONFIG.columns *
-    CONFIG.rows;
-
-
-  for (
-    let i = 0;
-    i < total;
-    i++
-  ) {
-
-    const piece =
-      document.createElement(
-        "div"
-      );
-
-
-    piece.className =
-      "puzzle-piece";
-
-
-    piece.dataset.index =
-      String(i);
-
-
-    puzzleGrid.appendChild(
-      piece
-    );
-
-  }
-
-}
-
-
-/* ============================================================
-   SYNC PUZZLE
-============================================================ */
-
-function syncPuzzle() {
-
-  const pieces =
-    Array.from(
-      document.querySelectorAll(
-        ".puzzle-piece"
-      )
-    );
-
-
-  /*
-    完了タスク数
-    =
-    開いているピース数
-  */
-
-  const completed =
-    tasks.filter(
-      task =>
-        task.completed
-    ).length;
-
-
-  pieces.forEach(
-    (piece, index) => {
-
-      if (
-        index < completed
-      ) {
-
-        piece.classList.add(
-          "revealed"
+        console.warn(
+          "puzzle order load failed",
+          error
         );
 
-      } else {
+        return [];
 
-        piece.classList.remove(
-          "revealed"
+      }
+
+    }
+
+
+    function savePuzzleRevealOrder(photoId, order) {
+
+      if (!photoId) {
+
+        return;
+      }
+
+
+      try {
+
+        localStorage.setItem(
+          getPuzzleRevealStorageKey(
+            photoId
+          ),
+          JSON.stringify(order)
+        );
+
+      } catch (error) {
+
+        console.warn(
+          "puzzle order save failed",
+          error
         );
 
       }
 
     }
-  );
-
-}
 
 
-/* ============================================================
-   REVEAL NEXT PIECE
-============================================================ */
+    /* ============================================================
+       FALLBACK PHOTOS
+    ============================================================ */
 
-function revealNextPiece() {
+    const FALLBACK_PHOTOS = [
 
-  const pieces =
-    Array.from(
-      document.querySelectorAll(
-        ".puzzle-piece"
-      )
+      {
+        id: "fallback-1",
+
+        url:
+          "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1400&q=90",
+
+        thumb:
+          "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=700&q=85",
+
+        title:
+          "Mountain Landscape",
+
+        location:
+          "Mountain · Nature",
+
+        description:
+          "",
+
+        photographer:
+          "Unsplash",
+
+        photographerUrl:
+          "https://unsplash.com/"
+
+      },
+
+      {
+        id: "fallback-2",
+
+        url:
+          "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=90",
+
+        thumb:
+          "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=700&q=85",
+
+        title:
+          "Quiet Lake",
+
+        location:
+          "Lake · Nature",
+
+        description:
+          "",
+
+        photographer:
+          "Unsplash",
+
+        photographerUrl:
+          "https://unsplash.com/"
+
+      },
+
+      {
+        id: "fallback-3",
+
+        url:
+          "https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=1400&q=90",
+
+        thumb:
+          "https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=700&q=85",
+
+        title:
+          "Green Valley",
+
+        location:
+          "Valley · Nature",
+
+        description:
+          "",
+
+        photographer:
+          "Unsplash",
+
+        photographerUrl:
+          "https://unsplash.com/"
+
+      }
+
+    ];
+
+
+    /* ============================================================
+       DOM
+    ============================================================ */
+
+    const loadingScreen =
+      document.getElementById(
+        "loadingScreen"
+      );
+
+    const authScreen =
+      document.getElementById(
+        "authScreen"
+      );
+
+    const app =
+      document.getElementById(
+        "app"
+      );
+
+    const authMessage =
+      document.getElementById(
+        "authMessage"
+      );
+
+    const loginTab =
+      document.getElementById(
+        "loginTab"
+      );
+
+    const signupTab =
+      document.getElementById(
+        "signupTab"
+      );
+
+    const loginForm =
+      document.getElementById(
+        "loginForm"
+      );
+
+    const signupForm =
+      document.getElementById(
+        "signupForm"
+      );
+
+    const forgotPasswordButton =
+      document.getElementById(
+        "forgotPasswordButton"
+      );
+
+    const errorMessage =
+      document.getElementById(
+        "errorMessage"
+      );
+
+    const homeScreen =
+      document.getElementById(
+        "homeScreen"
+      );
+
+    const completionScreen =
+      document.getElementById(
+        "completionScreen"
+      );
+
+    const collectionScreen =
+      document.getElementById(
+        "collectionScreen"
+      );
+
+    const accountEmail =
+      document.getElementById(
+        "accountEmail"
+      );
+
+    const puzzleImage =
+      document.getElementById(
+        "puzzleImage"
+      );
+
+    const puzzleGrid =
+      document.getElementById(
+        "puzzleGrid"
+      );
+
+    const completedCount =
+      document.getElementById(
+        "completedCount"
+      );
+
+    const totalCount =
+      document.getElementById(
+        "totalCount"
+      );
+
+    const progressBarFill =
+      document.getElementById(
+        "progressBarFill"
+      );
+
+    const taskList =
+      document.getElementById(
+        "taskList"
+      );
+
+    const taskCountLabel =
+      document.getElementById(
+        "taskCountLabel"
+      );
+
+    const addTaskButton =
+      document.getElementById(
+        "addTaskButton"
+      );
+
+    const taskModalBackdrop =
+      document.getElementById(
+        "taskModalBackdrop"
+      );
+
+    const taskForm =
+      document.getElementById(
+        "taskForm"
+      );
+
+    const taskName =
+      document.getElementById(
+        "taskName"
+      );
+
+    const taskSubject =
+      document.getElementById(
+        "taskSubject"
+      );
+
+    const taskDetail =
+      document.getElementById(
+        "taskDetail"
+      );
+
+    const collectionGrid =
+      document.getElementById(
+        "collectionGrid"
+      );
+
+    const collectionEmpty =
+      document.getElementById(
+        "collectionEmpty"
+      );
+
+    const collectionDetailBackdrop =
+      document.getElementById(
+        "collectionDetailBackdrop"
+      );
+
+    const collectionDetailImage =
+      document.getElementById(
+        "collectionDetailImage"
+      );
+
+    const collectionDetailTitle =
+      document.getElementById(
+        "collectionDetailTitle"
+      );
+
+    const collectionDetailSubtitle =
+      document.getElementById(
+        "collectionDetailSubtitle"
+      );
+
+    const collectionDetailLocation =
+      document.getElementById(
+        "collectionDetailLocation"
+      );
+
+    const collectionDetailPhotographer =
+      document.getElementById(
+        "collectionDetailPhotographer"
+      );
+
+    const completedPhoto =
+      document.getElementById(
+        "completedPhoto"
+      );
+
+    const photoTitle =
+      document.getElementById(
+        "photoTitle"
+      );
+
+    const photoLocation =
+      document.getElementById(
+        "photoLocation"
+      );
+
+    const photoDescription =
+      document.getElementById(
+        "photoDescription"
+      );
+
+    const photoPhotographer =
+      document.getElementById(
+        "photoPhotographer"
+      );
+
+
+    /* ============================================================
+       INITIALIZATION
+    ============================================================ */
+
+    document.addEventListener(
+      "DOMContentLoaded",
+      init
     );
 
 
-  const nextIndex =
-    tasks.filter(
-      task =>
-        task.completed
-    ).length - 1;
+    async function init() {
 
+      try {
 
-  if (
-    nextIndex < 0 ||
-    nextIndex >= pieces.length
-  ) {
+        if (
+          SUPABASE_URL.includes(
+            "YOUR_"
+          ) ||
 
-    return;
-
-  }
-
-
-  /*
-    タスク順に開く。
-
-    ランダムではなく、
-    毎回同じ場所が開くため
-    進捗が分かりやすい。
-  */
-
-  const piece =
-    pieces[nextIndex];
-
-
-  piece.classList.add(
-    "pop"
-  );
-
-
-  setTimeout(
-    () => {
-
-      piece.classList.add(
-        "revealed"
-      );
-
-    },
-    80
-  );
-
-}
-
-
-/* ============================================================
-   PROGRESS
-============================================================ */
-
-function renderProgress() {
-
-  const total =
-    tasks.length;
-
-
-  const completed =
-    tasks.filter(
-      task =>
-        task.completed
-    ).length;
-
-
-  completedCount.textContent =
-    completed;
-
-
-  totalCount.textContent =
-    total;
-
-
-  taskCountLabel.textContent =
-    `${total} tasks`;
-
-
-  const percentage =
-    total === 0
-      ? 0
-      :
-        (
-          completed /
-          total
-        ) * 100;
-
-
-  progressBarFill.style.width =
-    `${percentage}%`;
-
-}
-
-
-/* ============================================================
-   RENDER TASKS
-============================================================ */
-
-function renderTasks() {
-
-  taskList.innerHTML =
-    "";
-
-
-  tasks.forEach(
-    task => {
-
-      const row =
-        document.createElement(
-          "div"
-        );
-
-
-      row.className =
-        "task" +
-        (
-          task.completed
-            ? " completed"
-            : ""
-        );
-
-
-      /*
-        Checkbox
-      */
-
-      const checkbox =
-        document.createElement(
-          "button"
-        );
-
-
-      checkbox.type =
-        "button";
-
-
-      checkbox.className =
-        "task-checkbox";
-
-
-      checkbox.innerHTML =
-        "<span>✓</span>";
-
-
-      checkbox.addEventListener(
-        "click",
-        () =>
-          toggleTask(
-            task
+          SUPABASE_ANON_KEY.includes(
+            "YOUR_"
           )
-      );
+        ) {
+
+          throw new Error(
+            "SupabaseのURLとキーを設定してください。"
+          );
+
+        }
+
+
+        /*
+          Authイベントを最初に登録
+    
+          メール確認後のリダイレクトも
+          ここで検知する。
+        */
+
+        db.auth.onAuthStateChange(
+          (
+            event,
+            session
+          ) => {
+
+            if (
+              event ===
+              "SIGNED_OUT"
+            ) {
+
+              currentUser = null;
+
+              currentSession = null;
+
+              showLoggedOut();
+
+            }
+
+          }
+        );
+
+
+        /*
+          現在のセッション
+        */
+
+        const {
+          data,
+          error
+        } =
+          await db.auth.getSession();
+
+
+        if (error) {
+
+          throw error;
+
+        }
+
+
+        currentSession =
+          data.session;
+
+
+        if (
+          currentSession?.user
+        ) {
+
+          currentUser =
+            currentSession.user;
+
+
+          await showAuthenticatedApp();
+
+        } else {
+
+          showLoggedOut();
+
+        }
+
+
+      } catch (error) {
+
+        console.error(
+          error
+        );
+
+
+        showError(
+          error.message ||
+          "初期化に失敗しました。"
+        );
+
+      } finally {
+
+        loadingScreen.classList.add(
+          "hidden"
+        );
+
+      }
+
+    }
+
+
+    /* ============================================================
+       AUTH STATE
+    ============================================================ */
+
+    function showLoggedOut() {
+
+      authScreen.style.display =
+        "flex";
+
+      app.style.display =
+        "none";
+
+    }
+
+
+    async function showAuthenticatedApp() {
+
+      authScreen.style.display =
+        "none";
+
+      app.style.display =
+        "block";
+
+
+      accountEmail.textContent =
+        currentUser.email || "";
+
+
+      await loadTodayScenery();
+
+      await loadTasks();
+
+      await loadCollection();
+
+      renderAll();
 
 
       /*
-        Content
+        すでに全タスク完了なら
+        完成画面を表示
       */
 
-      const content =
-        document.createElement(
-          "div"
+      if (
+        tasks.length > 0 &&
+        isAllCompleted()
+      ) {
+
+        showCompletionScreen();
+
+      } else {
+
+        showScreen(
+          "homeScreen"
+        );
+
+      }
+
+    }
+
+
+    /* ============================================================
+       AUTH TABS
+    ============================================================ */
+
+    loginTab.addEventListener(
+      "click",
+      () => {
+
+        loginTab.classList.add(
+          "active"
+        );
+
+        signupTab.classList.remove(
+          "active"
+        );
+
+        loginForm.style.display =
+          "block";
+
+        signupForm.style.display =
+          "none";
+
+        clearAuthMessage();
+
+      }
+    );
+
+
+    signupTab.addEventListener(
+      "click",
+      () => {
+
+        signupTab.classList.add(
+          "active"
+        );
+
+        loginTab.classList.remove(
+          "active"
+        );
+
+        signupForm.style.display =
+          "block";
+
+        loginForm.style.display =
+          "none";
+
+        clearAuthMessage();
+
+      }
+    );
+
+
+    /* ============================================================
+       SIGN UP
+    ============================================================ */
+
+    signupForm.addEventListener(
+      "submit",
+      async event => {
+
+        event.preventDefault();
+
+
+        const email =
+          document
+            .getElementById(
+              "signupEmail"
+            )
+            .value
+            .trim();
+
+
+        const password =
+          document
+            .getElementById(
+              "signupPassword"
+            )
+            .value;
+
+
+        const passwordConfirm =
+          document
+            .getElementById(
+              "signupPasswordConfirm"
+            )
+            .value;
+
+
+        if (
+          password !==
+          passwordConfirm
+        ) {
+
+          showAuthMessage(
+            "パスワードが一致していません。",
+            true
+          );
+
+          return;
+
+        }
+
+
+        if (
+          password.length < 6
+        ) {
+
+          showAuthMessage(
+            "パスワードは6文字以上にしてください。",
+            true
+          );
+
+          return;
+
+        }
+
+
+        setAuthButtonsDisabled(
+          true
         );
 
 
-      content.className =
-        "task-content";
+        try {
+
+          /*
+            現在のページURLを
+            メール確認後の戻り先にする。
+          */
+
+          const redirectTo =
+            window.location.origin +
+            window.location.pathname;
 
 
-      const name =
-        document.createElement(
-          "div"
+          const {
+            data,
+            error
+          } =
+            await db.auth.signUp({
+
+              email,
+
+              password,
+
+              options: {
+
+                emailRedirectTo:
+                  redirectTo
+
+              }
+
+            });
+
+
+          if (error) {
+
+            throw error;
+
+          }
+
+
+          /*
+            メール確認ONの場合、
+            通常 session は null。
+          */
+
+          if (
+            data.user &&
+            !data.session
+          ) {
+
+            showAuthMessage(
+              "確認メールを送信しました。メール内の確認リンクを開いて、メールアドレスの認証を完了してください。",
+              false
+            );
+
+          } else if (
+            data.session
+          ) {
+
+            /*
+              AutoconfirmがONになっている場合。
+    
+              本番ではConfirm emailをONにしてください。
+            */
+
+            currentSession =
+              data.session;
+
+            currentUser =
+              data.user;
+
+            await showAuthenticatedApp();
+
+          }
+
+
+        } catch (error) {
+
+          console.error(
+            error
+          );
+
+
+          showAuthMessage(
+            getAuthErrorMessage(
+              error
+            ),
+            true
+          );
+
+
+        } finally {
+
+          setAuthButtonsDisabled(
+            false
+          );
+
+        }
+
+      }
+    );
+
+
+    /* ============================================================
+       LOGIN
+    ============================================================ */
+
+    loginForm.addEventListener(
+      "submit",
+      async event => {
+
+        event.preventDefault();
+
+
+        const email =
+          document
+            .getElementById(
+              "loginEmail"
+            )
+            .value
+            .trim();
+
+
+        const password =
+          document
+            .getElementById(
+              "loginPassword"
+            )
+            .value;
+
+
+        setAuthButtonsDisabled(
+          true
         );
 
 
-      name.className =
-        "task-name";
+        try {
+
+          const {
+            data,
+            error
+          } =
+            await db.auth.signInWithPassword({
+
+              email,
+
+              password
+
+            });
 
 
-      name.textContent =
-        task.name;
+          if (error) {
+
+            throw error;
+
+          }
 
 
-      const meta =
-        document.createElement(
-          "div"
-        );
+          currentSession =
+            data.session;
+
+          currentUser =
+            data.user;
 
 
-      meta.className =
-        "task-meta";
+          await showAuthenticatedApp();
 
 
-      meta.textContent =
-        task.detail
-          ?
-          `${task.subject} · ${task.detail}`
-          :
-          task.subject;
+        } catch (error) {
+
+          console.error(
+            error
+          );
 
 
-      content.appendChild(
-        name
-      );
+          showAuthMessage(
+            getAuthErrorMessage(
+              error
+            ),
+            true
+          );
 
 
-      content.appendChild(
-        meta
-      );
+        } finally {
+
+          setAuthButtonsDisabled(
+            false
+          );
+
+        }
+
+      }
+    );
 
 
-      /*
-        Delete
-      */
+    /* ============================================================
+       FORGOT PASSWORD
+    ============================================================ */
 
-      const deleteButton =
-        document.createElement(
-          "button"
-        );
+    forgotPasswordButton.addEventListener(
+      "click",
+      async () => {
 
-
-      deleteButton.type =
-        "button";
-
-
-      deleteButton.className =
-        "task-delete";
-
-
-      deleteButton.textContent =
-        "×";
+        const email =
+          document
+            .getElementById(
+              "loginEmail"
+            )
+            .value
+            .trim();
 
 
-      deleteButton.addEventListener(
+        if (!email) {
+
+          showAuthMessage(
+            "先にメールアドレスを入力してください。",
+            true
+          );
+
+          return;
+
+        }
+
+
+        try {
+
+          const redirectTo =
+            window.location.origin +
+            window.location.pathname;
+
+
+          const {
+            error
+          } =
+            await db.auth.resetPasswordForEmail(
+              email,
+              {
+                redirectTo
+              }
+            );
+
+
+          if (error) {
+
+            throw error;
+
+          }
+
+
+          showAuthMessage(
+            "パスワード再設定用のメールを送信しました。メールを確認してください。",
+            false
+          );
+
+
+        } catch (error) {
+
+          showAuthMessage(
+            getAuthErrorMessage(
+              error
+            ),
+            true
+          );
+
+        }
+
+      }
+    );
+
+
+    /* ============================================================
+       LOGOUT
+    ============================================================ */
+
+    document
+      .getElementById(
+        "logoutButton"
+      )
+      .addEventListener(
         "click",
-        () =>
-          deleteTask(
-            task.id
-          )
+        async () => {
+
+          const {
+            error
+          } =
+            await db.auth.signOut();
+
+
+          if (error) {
+
+            showError(
+              error.message
+            );
+
+          }
+
+        }
       );
 
 
-      /*
-        Assemble
-      */
+    /* ============================================================
+       AUTH MESSAGE
+    ============================================================ */
 
-      row.appendChild(
-        checkbox
+    function showAuthMessage(
+      message,
+      isError = false
+    ) {
+
+      authMessage.textContent =
+        message;
+
+      authMessage.classList.add(
+        "show"
       );
 
-
-      row.appendChild(
-        content
-      );
-
-
-      row.appendChild(
-        deleteButton
-      );
-
-
-      taskList.appendChild(
-        row
+      authMessage.classList.toggle(
+        "error",
+        isError
       );
 
     }
-  );
-
-}
 
 
-/* ============================================================
-   RENDER PHOTO
-============================================================ */
+    function clearAuthMessage() {
 
-function renderPhoto() {
+      authMessage.textContent =
+        "";
 
-  if (
-    !currentPhoto
-  ) {
+      authMessage.classList.remove(
+        "show",
+        "error"
+      );
 
-    return;
-
-  }
+    }
 
 
-  puzzleImage.src =
-    currentPhoto.url;
+    function setAuthButtonsDisabled(
+      disabled
+    ) {
+
+      document
+        .querySelectorAll(
+          ".auth-submit"
+        )
+        .forEach(
+          button => {
+
+            button.disabled =
+              disabled;
+
+          }
+        );
+
+    }
 
 
-  puzzleImage.alt =
-    currentPhoto.title ||
-    "今日の風景";
+    /* ============================================================
+       AUTH ERROR
+    ============================================================ */
 
+    function getAuthErrorMessage(
+      error
+    ) {
 
-  completedPhoto.src =
-    currentPhoto.url;
-
-
-  completedPhoto.alt =
-    currentPhoto.title ||
-    "完成した風景";
-
-
-  photoTitle.textContent =
-    currentPhoto.title ||
-    "Beautiful Landscape";
-
-
-  photoLocation.textContent =
-    currentPhoto.location ||
-    "Nature";
-
-
-  photoDescription.textContent =
-    currentPhoto.description ||
-    "今日のタスクをすべて完了しました。";
-
-
-  photoPhotographer.textContent =
-    currentPhoto.photographer ||
-    "Unsplash";
-
-
-  photoPhotographer.href =
-    currentPhoto.photographerUrl ||
-    "https://unsplash.com/";
-
-}
-
-
-/* ============================================================
-   RENDER COLLECTION
-============================================================ */
-
-function renderCollection() {
-
-  collectionGrid.innerHTML =
-    "";
-
-
-  if (
-    collection.length === 0
-  ) {
-
-    collectionEmpty.style.display =
-      "block";
-
-    return;
-
-  }
-
-
-  collectionEmpty.style.display =
-    "none";
-
-
-  collection.forEach(
-    scenery => {
-
-      const card =
-        document.createElement(
-          "article"
+      const message =
+        String(
+          error?.message ||
+          ""
         );
 
 
-      card.className =
-        "collection-card";
+      if (
+        message.includes(
+          "Invalid login credentials"
+        )
+      ) {
+
+        return "メールアドレスまたはパスワードが正しくありません。";
+
+      }
 
 
-      const image =
-        document.createElement(
-          "img"
-        );
+      if (
+        message.includes(
+          "Email not confirmed"
+        )
+      ) {
+
+        return "メールアドレスがまだ認証されていません。確認メールを確認してください。";
+
+      }
 
 
-      image.className =
-        "collection-image";
+      if (
+        message.includes(
+          "Password should be at least"
+        )
+      ) {
+
+        return "パスワードが短すぎます。6文字以上にしてください。";
+
+      }
 
 
-      image.src =
-        scenery.photo_thumb_url ||
-        scenery.photo_url;
+      if (
+        message.includes(
+          "User already registered"
+        )
+      ) {
+
+        return "このメールアドレスはすでに登録されています。ログインしてください。";
+
+      }
 
 
-      image.alt =
-        scenery.photo_title ||
-        "完成した景色";
+      if (
+        message.includes(
+          "rate limit"
+        )
+      ) {
+
+        return "メール送信回数の上限に達しています。しばらくしてから再度お試しください。";
+
+      }
 
 
-      image.loading =
-        "lazy";
+      return message ||
+        "認証処理に失敗しました。";
+
+    }
 
 
-      const info =
-        document.createElement(
-          "div"
-        );
+    /* ============================================================
+       DATE
+    ============================================================ */
 
-
-      info.className =
-        "collection-info";
-
-
-      const name =
-        document.createElement(
-          "div"
-        );
-
-
-      name.className =
-        "collection-name";
-
-
-      name.textContent =
-        scenery.photo_title ||
-        "Beautiful Landscape";
-
+    function todayString() {
 
       const date =
-        document.createElement(
-          "div"
+        new Date();
+
+
+      const year =
+        date.getFullYear();
+
+
+      const month =
+        String(
+          date.getMonth() + 1
+        ).padStart(
+          2,
+          "0"
         );
 
 
-      date.className =
-        "collection-date";
-
-
-      date.textContent =
-        formatDate(
-          scenery.scenery_date
+      const day =
+        String(
+          date.getDate()
+        ).padStart(
+          2,
+          "0"
         );
 
 
-      info.appendChild(
-        name
-      );
-
-
-      info.appendChild(
-        date
-      );
-
-
-      card.appendChild(
-        image
-      );
-
-
-      card.appendChild(
-        info
-      );
-
-
-      collectionGrid.appendChild(
-        card
+      return (
+        `${year}-${month}-${day}`
       );
 
     }
-  );
-
-}
 
 
-/* ============================================================
-   RENDER ALL
-============================================================ */
+    /* ============================================================
+       LOAD TODAY SCENERY
+    ============================================================ */
 
-function renderAll() {
+    async function loadTodayScenery() {
 
-  renderPhoto();
-
-  createPuzzle();
-
-  syncPuzzle();
-
-  renderProgress();
-
-  renderTasks();
-
-  renderCollection();
-
-}
+      const today =
+        todayString();
 
 
-/* ============================================================
-   COMPLETION SCREEN
-============================================================ */
+      const {
+        data,
+        error
+      } =
+        await db
+          .from(
+            "daily_scenery"
+          )
+          .select("*")
+          .eq(
+            "user_id",
+            currentUser.id
+          )
+          .eq(
+            "scenery_date",
+            today
+          )
+          .order(
+            "created_at",
+            {
+              ascending: false
+            }
+          )
+          .limit(1)
+          .maybeSingle();
 
-function showCompletionScreen() {
 
-  renderPhoto();
+      if (error) {
 
+        throw error;
 
-  showScreen(
-    "completionScreen"
-  );
-
-}
+      }
 
 
-/* ============================================================
-   BACK TO TASKS
-============================================================ */
+      if (data) {
 
-document
-  .getElementById(
-    "backToTasksButton"
-  )
-  .addEventListener(
-    "click",
-    () => {
+        currentSceneryId =
+          data.id;
+
+
+        currentPhoto = {
+
+          id:
+            data.photo_id,
+
+          url:
+            data.photo_url,
+
+          thumb:
+            data.photo_thumb_url,
+
+          title:
+            data.photo_title,
+
+          location:
+            data.photo_location,
+
+          description:
+            data.photo_description,
+
+          photographer:
+            data.photographer,
+
+          photographerUrl:
+            data.photographer_url
+
+        };
+
+
+        return;
+
+      }
+
+
+      /*
+        今日の景色がまだない。
+    
+        画像をAPIから取得して保存。
+      */
+
+      currentPhoto =
+        await fetchLandscapePhoto();
+
+
+      const {
+        data: inserted,
+        error: insertError
+      } =
+        await db
+          .from(
+            "daily_scenery"
+          )
+          .insert({
+
+            user_id:
+              currentUser.id,
+
+            scenery_date:
+              today,
+
+            photo_id:
+              currentPhoto.id,
+
+            photo_url:
+              currentPhoto.url,
+
+            photo_thumb_url:
+              currentPhoto.thumb,
+
+            photo_title:
+              currentPhoto.title,
+
+            photo_location:
+              currentPhoto.location,
+
+            photo_description:
+              currentPhoto.description,
+
+            photographer:
+              currentPhoto.photographer,
+
+            photographer_url:
+              currentPhoto.photographerUrl,
+
+            completed:
+              false
+
+          })
+          .select()
+          .single();
+
+
+      if (insertError) {
+
+        throw insertError;
+
+      }
+
+
+      currentSceneryId =
+        inserted.id;
+
+    }
+
+
+    /* ============================================================
+       LOAD TASKS
+    ============================================================ */
+
+    async function loadTasks() {
+
+      if (!currentSceneryId) {
+
+        tasks = [];
+
+        return;
+
+      }
+
+
+      const {
+        data,
+        error
+      } =
+        await db
+          .from(
+            "tasks"
+          )
+          .select("*")
+          .eq(
+            "user_id",
+            currentUser.id
+          )
+          .eq(
+            "scenery_id",
+            currentSceneryId
+          )
+          .order(
+            "created_at",
+            {
+              ascending: true
+            }
+          );
+
+
+      if (error) {
+
+        throw error;
+
+      }
+
+
+      tasks =
+        data || [];
+
+    }
+
+
+    /* ============================================================
+       LOAD COLLECTION
+    ============================================================ */
+
+    async function loadCollection() {
+
+      const {
+        data,
+        error
+      } =
+        await db
+          .from(
+            "daily_scenery"
+          )
+          .select("*")
+          .eq(
+            "user_id",
+            currentUser.id
+          )
+          .eq(
+            "completed",
+            true
+          )
+          .order(
+            "completed_at",
+            {
+              ascending: false
+            }
+          );
+
+
+      if (error) {
+
+        throw error;
+
+      }
+
+
+      collection =
+        data || [];
+
+    }
+
+
+    /* ============================================================
+       FETCH LANDSCAPE PHOTO
+    ============================================================ */
+
+    async function fetchLandscapePhoto() {
+
+      if (
+        !UNSPLASH_ACCESS_KEY ||
+
+        UNSPLASH_ACCESS_KEY.includes(
+          "YOUR_"
+        )
+      ) {
+
+        return getFallbackPhoto();
+
+      }
+
+
+      try {
+
+        const controller =
+          new AbortController();
+
+
+        const timeout =
+          setTimeout(
+            () =>
+              controller.abort(),
+
+            CONFIG.apiTimeout
+          );
+
+
+        const url =
+          new URL(
+            "https://api.unsplash.com/photos/random"
+          );
+
+
+        url.searchParams.set(
+          "query",
+          CONFIG.photoQuery
+        );
+
+
+        url.searchParams.set(
+          "orientation",
+          "landscape"
+        );
+
+
+        url.searchParams.set(
+          "client_id",
+          UNSPLASH_ACCESS_KEY
+        );
+
+
+        const response =
+          await fetch(
+            url.toString(),
+            {
+              signal:
+                controller.signal
+            }
+          );
+
+
+        clearTimeout(
+          timeout
+        );
+
+
+        if (
+          !response.ok
+        ) {
+
+          throw new Error(
+            "Unsplash API request failed."
+          );
+
+        }
+
+
+        const data =
+          await response.json();
+
+
+        return {
+
+          id:
+            data.id,
+
+          url:
+            data.urls?.regular ||
+            data.urls?.full,
+
+          thumb:
+            data.urls?.small,
+
+          title:
+            data.alt_description ||
+            "beautiful landscape travel",
+
+          location:
+            data.location?.name ||
+            data.location?.country ||
+            "Nature",
+
+          description:
+            "",
+
+          photographer:
+            data.user?.name ||
+            "Unsplash",
+
+          photographerUrl:
+            data.user?.links?.html ||
+            "https://unsplash.com/"
+
+        };
+
+
+      } catch (error) {
+
+        console.warn(
+          error
+        );
+
+
+        return getFallbackPhoto();
+
+      }
+
+    }
+
+
+    /* ============================================================
+       FALLBACK
+    ============================================================ */
+
+    function getFallbackPhoto() {
+
+      const index =
+        Math.floor(
+          Math.random() *
+          FALLBACK_PHOTOS.length
+        );
+
+
+      return {
+        ...FALLBACK_PHOTOS[index]
+      };
+
+    }
+
+
+    /* ============================================================
+       ADD TASK
+    ============================================================ */
+
+    addTaskButton.addEventListener(
+      "click",
+      openTaskModal
+    );
+
+
+    taskForm.addEventListener(
+      "submit",
+      addTask
+    );
+
+
+    document
+      .getElementById(
+        "cancelTaskButton"
+      )
+      .addEventListener(
+        "click",
+        closeTaskModal
+      );
+
+
+    async function addTask(
+      event
+    ) {
+
+      event.preventDefault();
+
+
+      /*
+        最大24タスク
+    
+        1タスク = 1ピース
+      */
+
+      if (
+        tasks.length >=
+        CONFIG.maxPieces
+      ) {
+
+        alert(
+          "タスクは24個まで登録できます。"
+        );
+
+        return;
+
+      }
+
+
+      const name =
+        taskName.value.trim();
+
+
+      if (!name) {
+
+        return;
+
+      }
+
+
+      const {
+        error
+      } =
+        await db
+          .from(
+            "tasks"
+          )
+          .insert({
+
+            user_id:
+              currentUser.id,
+
+            scenery_id:
+              currentSceneryId,
+
+            name,
+
+            subject:
+              taskSubject.value,
+
+            detail:
+              taskDetail.value.trim(),
+
+            completed:
+              false
+
+          });
+
+
+      if (error) {
+
+        alert(
+          error.message
+        );
+
+        return;
+
+      }
+
+
+      closeTaskModal();
+
+
+      taskForm.reset();
+
+
+      await loadTasks();
+
+
+      renderAll();
+
+    }
+
+
+    /* ============================================================
+       TOGGLE TASK
+    ============================================================ */
+
+    async function toggleTask(
+      task
+    ) {
+
+      /*
+        完了済みは変更しない。
+      */
+
+      if (
+        task.completed
+      ) {
+
+        return;
+
+      }
+
+
+      const completedAt =
+        new Date().toISOString();
+
+
+      const {
+        error
+      } =
+        await db
+          .from(
+            "tasks"
+          )
+          .update({
+
+            completed:
+              true,
+
+            completed_at:
+              completedAt
+
+          })
+          .eq(
+            "id",
+            task.id
+          )
+          .eq(
+            "user_id",
+            currentUser.id
+          );
+
+
+      if (error) {
+
+        alert(
+          error.message
+        );
+
+        return;
+
+      }
+
+
+      await loadTasks();
+
+
+      renderAll();
+
+
+      /*
+        ピースを1つ解放
+      */
+
+      revealNextPiece();
+
+
+      if (
+        isAllCompleted()
+      ) {
+
+        setTimeout(
+          () => {
+
+            completeScenery();
+
+          },
+          220
+        );
+
+      }
+
+    }
+
+
+    /* ============================================================
+       DELETE TASK
+    ============================================================ */
+
+    async function deleteTask(
+      taskId
+    ) {
+
+      const task =
+        tasks.find(
+          item =>
+            item.id === taskId
+        );
+
+
+      if (!task) {
+
+        return;
+
+      }
+
+
+      const ok =
+        window.confirm(
+          `「${task.name}」を削除しますか？`
+        );
+
+
+      if (!ok) {
+
+        return;
+
+      }
+
+
+      const {
+        error
+      } =
+        await db
+          .from(
+            "tasks"
+          )
+          .delete()
+          .eq(
+            "id",
+            taskId
+          )
+          .eq(
+            "user_id",
+            currentUser.id
+          );
+
+
+      if (error) {
+
+        alert(
+          error.message
+        );
+
+        return;
+
+      }
+
+
+      await loadTasks();
+
+
+      renderAll();
+
+    }
+
+
+    /* ============================================================
+       COMPLETE SCENERY
+    ============================================================ */
+
+    async function completeScenery() {
+
+      const {
+        error
+      } =
+        await db
+          .from(
+            "daily_scenery"
+          )
+          .update({
+
+            completed:
+              true,
+
+            completed_at:
+              new Date().toISOString()
+
+          })
+          .eq(
+            "id",
+            currentSceneryId
+          )
+          .eq(
+            "user_id",
+            currentUser.id
+          );
+
+
+      if (error) {
+
+        alert(
+          error.message
+        );
+
+        return;
+
+      }
+
+
+      await loadCollection();
+
+
+      showCompletionScreen();
+
+    }
+
+
+    /* ============================================================
+       NEW SCENERY
+    ============================================================ */
+
+    document
+      .getElementById(
+        "newSceneryButton"
+      )
+      .addEventListener(
+        "click",
+        startNewScenery
+      );
+
+
+    async function startNewScenery() {
+
+      const today =
+        todayString();
+
+
+      if (currentSceneryId) {
+
+        const {
+          error: clearError
+        } =
+          await db
+            .from(
+              "tasks"
+            )
+            .delete()
+            .eq(
+              "user_id",
+              currentUser.id
+            )
+            .eq(
+              "scenery_id",
+              currentSceneryId
+            );
+
+
+        if (clearError) {
+
+          alert(
+            clearError.message
+          );
+
+          return;
+
+        }
+
+      }
+
+
+      const newPhoto =
+        await fetchLandscapePhoto();
+
+
+      // Always insert a new daily_scenery row for a new scenery instance.
+      // Note: if the database enforces a unique constraint on (user_id, scenery_date),
+      // this insert may fail. In that case the DB schema must be adjusted to allow
+      // multiple entries per day.
+      // Try inserting a new daily_scenery row. If insert fails due to unique
+      // constraint (same user_id + scenery_date), fall back to updating the
+      // existing row so the operation succeeds.
+      let data;
+      let error;
+
+      ({ data, error } = await db
+        .from("daily_scenery")
+        .insert({
+          user_id: currentUser.id,
+          scenery_date: today,
+          photo_id: newPhoto.id,
+          photo_url: newPhoto.url,
+          photo_thumb_url: newPhoto.thumb,
+          photo_title: newPhoto.title,
+          photo_location: newPhoto.location,
+          photo_description: newPhoto.description,
+          photographer: newPhoto.photographer,
+          photographer_url: newPhoto.photographerUrl,
+          completed: false,
+          completed_at: null
+        })
+        .select()
+        .single());
+
+      if (error) {
+        const msg = String(error.message || "").toLowerCase();
+
+        if (msg.includes("duplicate key") || msg.includes("unique")) {
+          // Find the existing row for today and update it.
+          const {
+            data: existing,
+            error: existingError
+          } = await db
+            .from("daily_scenery")
+            .select("*")
+            .eq("user_id", currentUser.id)
+            .eq("scenery_date", today)
+            .order("created_at", { ascending: false })
+            .limit(1)
+            .maybeSingle();
+
+          if (existingError) {
+            alert(existingError.message);
+            return;
+          }
+
+          if (!existing) {
+            alert("既存の景色が見つかりませんでした。");
+            return;
+          }
+
+          const {
+            data: updated,
+            error: updateError
+          } = await db
+            .from("daily_scenery")
+            .update({
+              photo_id: newPhoto.id,
+              photo_url: newPhoto.url,
+              photo_thumb_url: newPhoto.thumb,
+              photo_title: newPhoto.title,
+              photo_location: newPhoto.location,
+              photo_description: newPhoto.description,
+              photographer: newPhoto.photographer,
+              photographer_url: newPhoto.photographerUrl,
+              completed: false,
+              completed_at: null
+            })
+            .eq("id", existing.id)
+            .eq("user_id", currentUser.id)
+            .select()
+            .single();
+
+          if (updateError) {
+            alert(updateError.message);
+            return;
+          }
+
+          data = updated;
+
+        } else {
+          alert(error.message);
+          return;
+        }
+      }
+
+      currentSceneryId = data.id;
+
+      currentPhoto = {
+        id: data.photo_id,
+        url: data.photo_url,
+        thumb: data.photo_thumb_url,
+        title: data.photo_title,
+        location: data.photo_location,
+        description: data.photo_description,
+        photographer: data.photographer,
+        photographerUrl: data.photographer_url
+      };
+
+
+      tasks = [];
+
+
+      renderAll();
+
 
       showScreen(
         "homeScreen"
       );
 
     }
-  );
 
 
-/* ============================================================
-   NAVIGATION
-============================================================ */
+    /* ============================================================
+       PUZZLE
+    ============================================================ */
 
-document
-  .querySelectorAll(
-    ".nav-button"
-  )
-  .forEach(
-    button => {
+    function getRevealBatchSize(totalTasks) {
 
-      button.addEventListener(
-        "click",
-        () => {
+      if (
+        totalTasks <= 0
+      ) {
 
-          showScreen(
-            button.dataset.screen
+        return 1;
+
+      }
+
+
+      if (
+        totalTasks <= 4
+      ) {
+
+        return 4;
+
+      }
+
+
+      if (
+        totalTasks <= 8
+      ) {
+
+        return 2;
+
+      }
+
+
+      return 1;
+
+    }
+
+
+    function createPuzzle() {
+
+      puzzleGrid.innerHTML =
+        "";
+
+
+      const total =
+        CONFIG.columns *
+        CONFIG.rows;
+
+
+      if (
+        currentPuzzlePhotoId !== currentPhoto?.id
+      ) {
+
+        puzzleRevealOrder =
+          loadPuzzleRevealOrder(
+            currentPhoto?.id
+          );
+
+
+        if (
+          puzzleRevealOrder.length !== total
+        ) {
+
+          const order =
+            Array.from(
+              {
+                length: total
+              },
+              (
+                _, index
+              ) => index
+            );
+
+
+          for (
+            let i = order.length - 1;
+            i > 0;
+            i--
+          ) {
+
+            const j =
+              Math.floor(
+                Math.random() *
+                (i + 1)
+              );
+
+            [
+              order[i],
+              order[j]
+            ] = [
+                order[j],
+                order[i]
+              ];
+
+          }
+
+
+          puzzleRevealOrder =
+            order;
+
+          savePuzzleRevealOrder(
+            currentPhoto?.id,
+            puzzleRevealOrder
+          );
+
+        }
+
+
+        currentPuzzlePhotoId =
+          currentPhoto?.id || null;
+
+      }
+
+
+      for (
+        let i = 0;
+        i < total;
+        i++
+      ) {
+
+        const piece =
+          document.createElement(
+            "div"
+          );
+
+
+        piece.className =
+          "puzzle-piece";
+
+
+        piece.dataset.position =
+          String(i);
+
+
+        if (
+          currentPhoto?.url
+        ) {
+
+          const col =
+            i % CONFIG.columns;
+
+          const row =
+            Math.floor(
+              i / CONFIG.columns
+            );
+
+          const x =
+            (col / (CONFIG.columns - 1)) *
+            100;
+
+          const y =
+            (row / (CONFIG.rows - 1)) *
+            100;
+
+          piece.style.backgroundImage =
+            `url(${currentPhoto.url})`;
+
+          piece.style.backgroundSize =
+            `${CONFIG.columns * 100}% ${CONFIG.rows * 100}%`;
+
+          piece.style.backgroundPosition =
+            `${x}% ${y}%`;
+
+        }
+
+
+        puzzleGrid.appendChild(
+          piece
+        );
+
+      }
+
+    }
+
+
+    /* ============================================================
+       SYNC PUZZLE
+    ============================================================ */
+
+    function syncPuzzle() {
+
+      const pieces =
+        Array.from(
+          document.querySelectorAll(
+            ".puzzle-piece"
+          )
+        );
+
+
+      if (
+        puzzleRevealOrder.length === 0
+      ) {
+
+        return;
+
+      }
+
+
+      const completed =
+        tasks.filter(
+          task =>
+            task.completed
+        ).length;
+
+
+      const batchSize =
+        getRevealBatchSize(
+          tasks.length
+        );
+
+
+      const revealedCount =
+        Math.min(
+          CONFIG.maxPieces,
+          completed * batchSize
+        );
+
+
+      const revealedPositions =
+        puzzleRevealOrder.slice(
+          0,
+          revealedCount
+        );
+
+
+      pieces.forEach(
+        piece => {
+
+          const position =
+            Number(
+              piece.dataset.position
+            );
+
+
+          const isRevealed =
+            revealedPositions.includes(
+              position
+            );
+
+
+          piece.classList.toggle(
+            "revealed",
+            isRevealed
+          );
+
+          piece.classList.remove(
+            "pop"
           );
 
         }
       );
 
     }
-  );
 
 
-function showScreen(
-  screenId
-) {
+    /* ============================================================
+       REVEAL NEXT PIECE
+    ============================================================ */
 
-  document
-    .querySelectorAll(
-      ".screen"
-    )
-    .forEach(
-      screen => {
+    function revealNextPiece() {
 
-        screen.classList.remove(
+      const pieces =
+        Array.from(
+          document.querySelectorAll(
+            ".puzzle-piece"
+          )
+        );
+
+
+      if (
+        puzzleRevealOrder.length === 0
+      ) {
+
+        return;
+
+      }
+
+
+      const completed =
+        tasks.filter(
+          task =>
+            task.completed
+        ).length;
+
+
+      const batchSize =
+        getRevealBatchSize(
+          tasks.length
+        );
+
+
+      const previouslyRevealedCount =
+        Math.min(
+          CONFIG.maxPieces,
+          Math.max(
+            0,
+            completed - 1
+          ) * batchSize
+        );
+
+
+      const newlyRevealedCount =
+        Math.min(
+          CONFIG.maxPieces,
+          completed * batchSize
+        );
+
+
+      const positionsToReveal =
+        puzzleRevealOrder.slice(
+          previouslyRevealedCount,
+          newlyRevealedCount
+        );
+
+
+      positionsToReveal.forEach(
+        position => {
+
+          const piece =
+            pieces.find(
+              item =>
+                Number(
+                  item.dataset.position
+                ) === position
+            );
+
+
+          if (!piece) {
+
+            return;
+
+          }
+
+
+          piece.classList.remove(
+            "pop"
+          );
+
+
+          void piece.offsetWidth;
+
+
+          piece.classList.add(
+            "pop"
+          );
+
+
+          setTimeout(
+            () => {
+
+              piece.classList.add(
+                "revealed"
+              );
+
+              piece.classList.remove(
+                "pop"
+              );
+
+            },
+            80
+          );
+
+        }
+      );
+
+    }
+
+
+    /* ============================================================
+       PROGRESS
+    ============================================================ */
+
+    function renderProgress() {
+
+      const total =
+        tasks.length;
+
+
+      const completed =
+        tasks.filter(
+          task =>
+            task.completed
+        ).length;
+
+
+      completedCount.textContent =
+        completed;
+
+
+      totalCount.textContent =
+        total;
+
+
+      taskCountLabel.textContent =
+        `${total} tasks`;
+
+
+      const percentage =
+        total === 0
+          ? 0
+          :
+          (
+            completed /
+            total
+          ) * 100;
+
+
+      progressBarFill.style.width =
+        `${percentage}%`;
+
+    }
+
+
+    /* ============================================================
+       TASK RENDER
+    ============================================================ */
+
+    function renderTasks() {
+
+      taskList.innerHTML =
+        "";
+
+
+      /*
+        タスク0件
+      */
+
+      if (
+        tasks.length === 0
+      ) {
+
+        const empty =
+          document.createElement(
+            "div"
+          );
+
+
+        empty.className =
+          "empty-task";
+
+
+        empty.innerHTML =
+          `
+        まだタスクがありません。<br>
+        「＋ タスクを追加」から今日の勉強を登録してください。
+      `;
+
+
+        taskList.appendChild(
+          empty
+        );
+
+
+        return;
+
+      }
+
+
+      const sortedTasks =
+        [...tasks].sort(
+          (a, b) => {
+
+            if (
+              a.completed &&
+              !b.completed
+            ) {
+
+              return 1;
+
+            }
+
+
+            if (
+              !a.completed &&
+              b.completed
+            ) {
+
+              return -1;
+
+            }
+
+
+            return 0;
+
+          }
+        );
+
+
+      sortedTasks.forEach(
+        task => {
+
+          const row =
+            document.createElement(
+              "div"
+            );
+
+
+          row.className =
+            "task" +
+            (
+              task.completed
+                ? " completed"
+                : ""
+            );
+
+
+          /*
+            Checkbox
+          */
+
+          const checkbox =
+            document.createElement(
+              "button"
+            );
+
+
+          checkbox.type =
+            "button";
+
+
+          checkbox.className =
+            "task-checkbox";
+
+
+          checkbox.innerHTML =
+            "<span>✓</span>";
+
+
+          checkbox.addEventListener(
+            "click",
+            () =>
+              toggleTask(
+                task
+              )
+          );
+
+
+          /*
+            Content
+          */
+
+          const content =
+            document.createElement(
+              "div"
+            );
+
+
+          content.className =
+            "task-content";
+
+
+          const name =
+            document.createElement(
+              "div"
+            );
+
+
+          name.className =
+            "task-name";
+
+
+          name.textContent =
+            task.name;
+
+
+          const meta =
+            document.createElement(
+              "div"
+            );
+
+
+          meta.className =
+            "task-meta";
+
+
+          meta.textContent =
+            task.detail
+              ?
+              `${task.subject} · ${task.detail}`
+              :
+              task.subject;
+
+
+          content.appendChild(
+            name
+          );
+
+
+          content.appendChild(
+            meta
+          );
+
+
+          /*
+            Delete
+          */
+
+          const deleteButton =
+            document.createElement(
+              "button"
+            );
+
+
+          deleteButton.type =
+            "button";
+
+
+          deleteButton.className =
+            "task-delete";
+
+
+          deleteButton.textContent =
+            "×";
+
+
+          deleteButton.addEventListener(
+            "click",
+            () =>
+              deleteTask(
+                task.id
+              )
+          );
+
+
+          row.appendChild(
+            checkbox
+          );
+
+
+          row.appendChild(
+            content
+          );
+
+
+          row.appendChild(
+            deleteButton
+          );
+
+
+          taskList.appendChild(
+            row
+          );
+
+        }
+      );
+
+    }
+
+
+    /* ============================================================
+       PHOTO
+    ============================================================ */
+
+    function renderPhoto() {
+
+      if (
+        !currentPhoto
+      ) {
+
+        return;
+
+      }
+
+
+      puzzleImage.src =
+        currentPhoto.url;
+
+
+      puzzleImage.alt =
+        currentPhoto.title ||
+        "今日の風景";
+
+
+      completedPhoto.src =
+        currentPhoto.url;
+
+
+      completedPhoto.alt =
+        currentPhoto.title ||
+        "完成した風景";
+
+
+      photoTitle.textContent =
+        currentPhoto.title ||
+        "Beautiful Landscape";
+
+
+      photoLocation.textContent =
+        currentPhoto.location ||
+        "Nature";
+
+
+      photoDescription.textContent =
+        currentPhoto.description ||
+        "";
+
+
+      photoPhotographer.textContent =
+        currentPhoto.photographer ||
+        "Unsplash";
+
+
+      photoPhotographer.href =
+        currentPhoto.photographerUrl ||
+        "https://unsplash.com/";
+
+    }
+
+
+    /* ============================================================
+       COLLECTION
+    ============================================================ */
+
+    function renderCollection() {
+
+      collectionGrid.innerHTML =
+        "";
+
+
+      if (
+        collection.length === 0
+      ) {
+
+        collectionEmpty.style.display =
+          "block";
+
+        return;
+
+      }
+
+
+      collectionEmpty.style.display =
+        "none";
+
+
+      collection.forEach(
+        scenery => {
+
+          const card =
+            document.createElement(
+              "article"
+            );
+
+
+          card.className =
+            "collection-card";
+
+
+          const image =
+            document.createElement(
+              "img"
+            );
+
+
+          image.className =
+            "collection-image";
+
+
+          image.src =
+            scenery.photo_thumb_url ||
+            scenery.photo_url;
+
+
+          image.alt =
+            scenery.photo_title ||
+            "完成した景色";
+
+
+          image.loading =
+            "lazy";
+
+
+          const info =
+            document.createElement(
+              "div"
+            );
+
+
+          info.className =
+            "collection-info";
+
+
+          const name =
+            document.createElement(
+              "div"
+            );
+
+
+          name.className =
+            "collection-name";
+
+
+          name.textContent =
+            scenery.photo_title ||
+            "Beautiful Landscape";
+
+
+          const date =
+            document.createElement(
+              "div"
+            );
+
+
+          date.className =
+            "collection-date";
+
+
+          date.textContent =
+            formatDate(
+              scenery.scenery_date
+            );
+
+
+          info.appendChild(
+            name
+          );
+
+
+          info.appendChild(
+            date
+          );
+
+
+          card.appendChild(
+            image
+          );
+
+
+          card.appendChild(
+            info
+          );
+
+
+          card.addEventListener(
+            "click",
+            () => {
+              openCollectionDetail(
+                scenery
+              );
+            }
+          );
+
+          collectionGrid.appendChild(
+            card
+          );
+
+        }
+      );
+
+    }
+
+    function openCollectionDetail(
+      scenery
+    ) {
+
+      if (!scenery) {
+        return;
+      }
+
+      collectionDetailImage.src =
+        scenery.photo_url ||
+        scenery.photo_thumb_url ||
+        "";
+
+      collectionDetailImage.alt =
+        scenery.photo_title ||
+        "完成した景色";
+
+      collectionDetailTitle.textContent =
+        scenery.photo_title ||
+        "Beautiful Landscape";
+
+      collectionDetailSubtitle.textContent =
+        scenery.photo_location
+        ? scenery.photo_location
+        : "撮影地情報なし";
+
+      collectionDetailLocation.textContent =
+        `撮影地: ${
+          scenery.photo_location ||
+          "不明"
+        }`;
+
+      collectionDetailPhotographer.href =
+        scenery.photographer_url ||
+        "https://unsplash.com/";
+
+      collectionDetailPhotographer.textContent =
+        scenery.photographer ||
+        "Unsplash";
+
+      collectionDetailBackdrop.classList.add(
+        "show"
+      );
+
+    }
+
+
+    collectionDetailBackdrop.addEventListener(
+      "click",
+      event => {
+        if (
+          event.target ===
+          collectionDetailBackdrop
+        ) {
+          collectionDetailBackdrop.classList.remove(
+            "show"
+          );
+        }
+      }
+    );
+
+
+    /* ============================================================
+       RENDER ALL
+    ============================================================ */
+
+    function renderAll() {
+
+      renderPhoto();
+
+      createPuzzle();
+
+      syncPuzzle();
+
+      renderProgress();
+
+      renderTasks();
+
+      renderCollection();
+
+    }
+
+
+    /* ============================================================
+       COMPLETION
+    ============================================================ */
+
+    function showCompletionScreen() {
+
+      renderPhoto();
+
+
+      showScreen(
+        "completionScreen"
+      );
+
+    }
+
+
+    /* ============================================================
+       BACK TO TASKS
+    ============================================================ */
+
+    document
+      .getElementById(
+        "backToTasksButton"
+      )
+      .addEventListener(
+        "click",
+        () => {
+
+          renderAll();
+
+          showScreen(
+            "homeScreen"
+          );
+
+        }
+      );
+
+
+    /* ============================================================
+       NAVIGATION
+    ============================================================ */
+
+    document
+      .querySelectorAll(
+        ".nav-button"
+      )
+      .forEach(
+        button => {
+
+          button.addEventListener(
+            "click",
+            async () => {
+
+              const target = button.dataset.screen;
+
+              // Ensure tasks are loaded before deciding which screen to show
+              try {
+                await loadTasks();
+              } catch (e) {
+                console.error("Failed to load tasks on nav click", e);
+              }
+
+              if (
+                target === "homeScreen" &&
+                isAllCompleted()
+              ) {
+
+                // If today's scenery is completed and user hasn't started a new one,
+                // show the completion screen instead of the home screen.
+                showCompletionScreen();
+
+              } else {
+
+                renderAll();
+
+                showScreen(
+                  target
+                );
+
+              }
+
+            }
+          );
+
+        }
+      );
+
+
+    function showScreen(
+      screenId
+    ) {
+
+      document
+        .querySelectorAll(
+          ".screen"
+        )
+        .forEach(
+          screen => {
+
+            screen.classList.remove(
+              "active"
+            );
+
+          }
+        );
+
+
+      const target =
+        document.getElementById(
+          screenId
+        );
+
+
+      if (target) {
+
+        target.classList.add(
           "active"
         );
 
       }
-    );
 
 
-  const target =
-    document.getElementById(
-      screenId
-    );
+      const navActiveTarget =
+        screenId === "completionScreen"
+          ? "homeScreen"
+          : screenId;
 
+      document
+        .querySelectorAll(
+          ".nav-button"
+        )
+        .forEach(
+          button => {
 
-  if (target) {
+            button.classList.toggle(
+              "active",
 
-    target.classList.add(
-      "active"
-    );
+              button.dataset.screen ===
+              navActiveTarget
+            );
 
-  }
-
-
-  document
-    .querySelectorAll(
-      ".nav-button"
-    )
-    .forEach(
-      button => {
-
-        button.classList.toggle(
-          "active",
-
-          button.dataset.screen ===
-            screenId
+          }
         );
+
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+    }
+
+
+    /* ============================================================
+       MODAL
+    ============================================================ */
+
+    function openTaskModal() {
+
+      if (
+        tasks.length >=
+        CONFIG.maxPieces
+      ) {
+
+        alert(
+          "24個までタスクを登録できます。"
+        );
+
+        return;
+
+      }
+
+
+      taskModalBackdrop.classList.add(
+        "show"
+      );
+
+
+      setTimeout(
+        () => {
+
+          taskName.focus();
+
+        },
+        100
+      );
+
+    }
+
+
+    function closeTaskModal() {
+
+      taskModalBackdrop.classList.remove(
+        "show"
+      );
+
+    }
+
+
+    taskModalBackdrop.addEventListener(
+      "click",
+      event => {
+
+        if (
+          event.target ===
+          taskModalBackdrop
+        ) {
+
+          closeTaskModal();
+
+        }
 
       }
     );
 
 
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
+    /* ============================================================
+       ALL COMPLETED
+    ============================================================ */
 
-}
+    function isAllCompleted() {
 
+      if (
+        tasks.length === 0
+      ) {
 
-/* ============================================================
-   MODAL
-============================================================ */
+        return false;
 
-function openTaskModal() {
-
-  if (
-    tasks.length >=
-    CONFIG.maxPieces
-  ) {
-
-    alert(
-      "24個までタスクを登録できます。"
-    );
-
-    return;
-
-  }
+      }
 
 
-  taskModalBackdrop.classList.add(
-    "show"
-  );
+      return tasks.every(
+        task =>
+          task.completed
+      );
+
+    }
 
 
-  setTimeout(
-    () => {
+    /* ============================================================
+       DATE
+    ============================================================ */
 
-      taskName.focus();
-
-    },
-    100
-  );
-
-}
-
-
-function closeTaskModal() {
-
-  taskModalBackdrop.classList.remove(
-    "show"
-  );
-
-}
-
-
-/* ============================================================
-   MODAL OUTSIDE CLICK
-============================================================ */
-
-taskModalBackdrop.addEventListener(
-  "click",
-  event => {
-
-    if (
-      event.target ===
-      taskModalBackdrop
+    function formatDate(
+      date
     ) {
 
-      closeTaskModal();
+      if (!date) {
+
+        return "";
+
+      }
+
+
+      const d =
+        new Date(
+          `${date}T00:00:00`
+        );
+
+
+      return d.toLocaleDateString(
+        "ja-JP",
+        {
+          year: "numeric",
+          month: "numeric",
+          day: "numeric"
+        }
+      );
 
     }
 
-  }
-);
+
+    /* ============================================================
+       ERROR
+    ============================================================ */
+
+    function showError(
+      message
+    ) {
+
+      errorMessage.textContent =
+        message;
 
 
-/* ============================================================
-   ALL COMPLETED
-============================================================ */
+      errorMessage.classList.add(
+        "show"
+      );
 
-function isAllCompleted() {
-
-  if (
-    tasks.length === 0
-  ) {
-
-    return false;
-
-  }
-
-
-  return tasks.every(
-    task =>
-      task.completed
-  );
-
-}
-
-
-/* ============================================================
-   FORMAT DATE
-============================================================ */
-
-function formatDate(
-  date
-) {
-
-  if (!date) {
-
-    return "";
-
-  }
-
-
-  const d =
-    new Date(
-      `${date}T00:00:00`
-    );
-
-
-  return d.toLocaleDateString(
-    "ja-JP",
-    {
-      year: "numeric",
-      month: "numeric",
-      day: "numeric"
     }
-  );
 
-}
-
-
-/* ============================================================
-   ERROR
-============================================================ */
-
-function showError(
-  message
-) {
-
-  errorMessage.textContent =
-    message;
-
-
-  errorMessage.classList.add(
-    "show"
-  );
-
-}
-
-</script>
+  </script>
 
 </body>
 
