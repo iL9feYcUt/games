@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1, viewport-fit=cover"
+    >
+
+    <meta name="theme-color" content="#f3eee4">
+
+    <title>勉強盆栽</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="app">
+
+    <!-- =========================
+         LOGIN
+    ========================== -->
+
+    <section id="auth-screen">
+
+        <div class="auth-card">
+
+            <div class="auth-logo">
+                <div class="logo-tree">盆</div>
+                <h1>勉強盆栽</h1>
+            </div>
+
+            <p class="auth-description">
+                勉強を終えるたびに、<br>
+                あなたの盆栽が育ちます。
+            </p>
+
+            <input
+                id="email"
+                type="email"
+                placeholder="メールアドレス"
+                autocomplete="email"
+            >
+
+            <input
+                id="password"
+                type="password"
+                placeholder="パスワード"
+                autocomplete="current-password"
+            >
+
+            <button id="login-button" class="button primary">
+                ログイン
+            </button>
+
+            <button id="signup-button" class="button secondary">
+                新規登録
+            </button>
+
+            <p id="auth-message" class="message"></p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         MAIN
+    ========================== -->
+
+    <section id="main-screen" class="hidden">
+
+        <header class="header">
+
+            <div>
+                <h1>勉強盆栽</h1>
+                <p id="today-label"></p>
+            </div>
+
+            <button id="logout-button" class="logout-button">
+                ログアウト
+            </button>
+
+        </header>
+
+
+        <!-- =========================
+             BONSAI
+        ========================== -->
+
+        <section class="bonsai-card">
+
+            <div class="bonsai-header">
+
+                <div>
+                    <span class="bonsai-label">
+                        MY BONSAI
+                    </span>
+
+                    <h2>あなたの盆栽</h2>
+                </div>
+
+                <div class="growth-display">
+                    <span id="growth-value">0</span>
+                    <small>growth</small>
+                </div>
+
+            </div>
+
+
+            <div
+                id="bonsai-stage"
+                class="bonsai-stage"
+            >
+
+                <svg
+                    id="bonsai-svg"
+                    class="bonsai-svg"
+                    viewBox="0 0 600 500"
+                    preserveAspectRatio="xMidYMid meet"
+                    aria-label="成長する盆栽"
+                >
+
+                    <!-- 地面 -->
+                    <ellipse
+                        cx="300"
+                        cy="435"
+                        rx="165"
+                        ry="18"
+                        class="ground-shadow"
+                    />
+
+
+                    <!-- 花 -->
+                    <g id="svg-flowers"></g>
+
+
+                    <!-- 葉 -->
+                    <g id="svg-leaves"></g>
+
+
+                    <!-- 枝 -->
+                    <g id="svg-branches"></g>
+
+
+                    <!-- 幹 -->
+                    <g id="svg-trunk"></g>
+
+
+                    <!-- 鉢 -->
+                    <g id="svg-pot">
+
+                        <path
+                            class="pot-rim"
+                            d="
+                                M195 390
+                                Q300 378 405 390
+                                L398 414
+                                Q300 425 202 414
+                                Z
+                            "
+                        />
+
+                        <path
+                            class="pot-body"
+                            d="
+                                M207 411
+                                Q300 423 393 411
+                                L370 470
+                                Q300 485 230 470
+                                Z
+                            "
+                        />
+
+                        <path
+                            class="pot-highlight"
+                            d="
+                                M230 423
+                                Q240 426 247 427
+                                L238 461
+                                Q232 459 227 457
+                                Z
+                            "
+                        />
+
+                        <path
+                            class="pot-line"
+                            d="
+                                M225 451
+                                Q300 466 375 451
+                            "
+                        />
+
+                    </g>
+
+                </svg>
+
+                <div
+                    id="growth-animation"
+                    class="growth-animation"
+                ></div>
+
+            </div>
+
+
+            <div class="growth-progress">
+
+                <div class="progress-label">
+
+                    <span>成長</span>
+
+                    <span>
+                        次の段階まで
+                        <strong id="next-growth-value">100</strong>
+                    </span>
+
+                </div>
+
+                <div class="progress-bar">
+                    <div
+                        id="growth-bar-fill"
+                        class="progress-bar-fill"
+                    ></div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             TASKS
+        ========================== -->
+
+        <section class="section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>今日のタスク</h2>
+                    <p id="task-summary">
+                        0 / 0 完了
+                    </p>
+                </div>
+
+                <button
+                    id="add-task-button"
+                    class="add-task-button"
+                >
+                    ＋
+                </button>
+
+            </div>
+
+
+            <div
+                id="task-list"
+                class="task-list"
+            ></div>
+
+        </section>
+
+
+        <!-- =========================
+             HISTORY
+        ========================== -->
+
+        <section class="section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>成長記録</h2>
+                    <p>最近完了した勉強</p>
+                </div>
+
+            </div>
+
+            <div
+                id="history-list"
+                class="history-list"
+            ></div>
+
+        </section>
+
+    </section>
+
+
+    <!-- =========================
+         TASK MODAL
+    ========================== -->
+
+    <div
+        id="task-modal"
+        class="modal hidden"
+    >
+
+        <div class="modal-card">
+
+            <div class="modal-heading">
+
+                <div>
+                    <span>NEW TASK</span>
+                    <h2>勉強タスクを追加</h2>
+                </div>
+
+                <button
+                    id="close-modal-button"
+                    class="modal-close"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <label class="form-label">
+
+                科目
+
+                <select id="task-subject">
+
+                    <option value="英語">英語</option>
+                    <option value="数学">数学</option>
+                    <option value="国語">国語</option>
+                    <option value="化学">化学</option>
+                    <option value="物理">物理</option>
+                    <option value="その他">その他</option>
+
+                </select>
+
+            </label>
+
+
+            <label class="form-label">
+
+                勉強内容
+
+                <input
+                    id="task-title"
+                    type="text"
+                    maxlength="100"
+                    placeholder="例：英文解釈 3題"
+                >
+
+            </label>
+
+
+            <label class="form-label">
+
+                タスクの規模
+
+                <select id="task-difficulty">
+
+                    <option value="light">
+                        軽い　＋1
+                    </option>
+
+                    <option value="normal" selected>
+                        普通　＋2
+                    </option>
+
+                    <option value="heavy">
+                        重い　＋3
+                    </option>
+
+                </select>
+
+            </label>
+
+
+            <button
+                id="create-task-button"
+                class="button primary"
+            >
+                タスクを追加
+            </button>
+
+            <p
+                id="task-message"
+                class="message"
+            ></p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         GROWTH RESULT
+    ========================== -->
+
+    <div
+        id="growth-modal"
+        class="modal hidden"
+    >
+
+        <div class="growth-result">
+
+            <div class="growth-result-badge">
+                TASK COMPLETE
+            </div>
+
+            <div
+                id="growth-result-icon"
+                class="growth-result-icon"
+            >
+                +
+            </div>
+
+            <h2 id="growth-result-title">
+                タスク完了
+            </h2>
+
+            <div class="growth-points">
+                +<span id="growth-result-points">2</span>
+            </div>
+
+            <p id="growth-result-message"></p>
+
+            <button
+                id="close-growth-button"
+                class="button primary"
+            >
+                盆栽を見る
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js"></script>
+
+</div>
+
+</body>
+</html>

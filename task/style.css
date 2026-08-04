@@ -1,0 +1,1610 @@
+:root {
+
+    --background: #f3eee4;
+    --surface: #fffdf8;
+    --surface-dark: #ebe4d7;
+
+    --text: #292923;
+    --muted: #858075;
+
+    --border: #ddd4c5;
+
+    --green-dark: #304b36;
+    --green: #526f55;
+    --green-light: #829b7c;
+
+    --brown-dark: #5b3e2d;
+    --brown: #76523b;
+    --brown-light: #9a7050;
+
+    --pot: #a76549;
+    --pot-light: #c18467;
+
+    --flower: #d48b8b;
+
+    --shadow:
+        0 12px 40px rgba(67, 57, 43, 0.08);
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Hiragino Sans",
+        "Yu Gothic",
+        "Noto Sans JP",
+        sans-serif;
+}
+
+
+* {
+    box-sizing: border-box;
+}
+
+
+html {
+    min-height: 100%;
+}
+
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    background: var(--background);
+    color: var(--text);
+}
+
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+
+button {
+    cursor: pointer;
+}
+
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =========================================================
+   AUTH
+========================================================= */
+
+#auth-screen {
+
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 24px;
+}
+
+
+.auth-card {
+
+    width: min(400px, 100%);
+
+    padding: 42px 34px;
+
+    background: var(--surface);
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 28px;
+
+    box-shadow: var(--shadow);
+
+    text-align: center;
+}
+
+
+.auth-logo {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+.logo-tree {
+
+    width: 70px;
+    height: 70px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 16px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #8da787,
+            #4c6b50 65%
+        );
+
+    color: white;
+
+    font-family:
+        serif;
+
+    font-size: 28px;
+
+    box-shadow:
+        0 10px 25px rgba(48, 75, 54, 0.18);
+}
+
+
+.auth-card h1 {
+
+    margin: 0;
+
+    font-size: 27px;
+
+    letter-spacing: 0.12em;
+}
+
+
+.auth-description {
+
+    margin:
+        14px
+        0
+        28px;
+
+    color: var(--muted);
+
+    line-height: 1.8;
+
+    font-size: 13px;
+}
+
+
+.auth-card input {
+
+    display: block;
+
+    width: 100%;
+
+    margin-bottom: 10px;
+
+    padding:
+        14px
+        15px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 12px;
+
+    background: white;
+
+    outline: none;
+}
+
+
+.auth-card input:focus {
+
+    border-color:
+        var(--green);
+}
+
+
+.button {
+
+    width: 100%;
+
+    min-height: 48px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    transition:
+        transform 0.15s,
+        opacity 0.15s;
+}
+
+
+.button:active {
+
+    transform: scale(0.98);
+}
+
+
+.button.primary {
+
+    background:
+        var(--green-dark);
+
+    color: white;
+}
+
+
+.button.secondary {
+
+    margin-top: 8px;
+
+    background:
+        var(--surface-dark);
+
+    color: var(--text);
+}
+
+
+.message {
+
+    min-height: 20px;
+
+    margin:
+        12px
+        0
+        0;
+
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+#main-screen {
+
+    width:
+        min(760px, 100%);
+
+    margin:
+        0 auto;
+
+    padding:
+        22px
+        16px
+        60px;
+}
+
+
+.header {
+
+    display: flex;
+
+    justify-content:
+        space-between;
+
+    align-items:
+        center;
+
+    margin-bottom:
+        20px;
+}
+
+
+.header h1 {
+
+    margin: 0;
+
+    font-size: 24px;
+
+    letter-spacing:
+        0.08em;
+}
+
+
+.header p {
+
+    margin:
+        4px
+        0
+        0;
+
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+
+.logout-button {
+
+    border: none;
+
+    background: transparent;
+
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   BONSAI CARD
+========================================================= */
+
+.bonsai-card {
+
+    padding:
+        20px;
+
+    background:
+        var(--surface);
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        26px;
+
+    box-shadow:
+        var(--shadow);
+}
+
+
+.bonsai-header {
+
+    display: flex;
+
+    justify-content:
+        space-between;
+
+    align-items:
+        center;
+
+    padding:
+        0
+        5px;
+}
+
+
+.bonsai-label {
+
+    color:
+        var(--green);
+
+    font-size:
+        9px;
+
+    letter-spacing:
+        0.2em;
+
+    font-weight:
+        700;
+}
+
+
+.bonsai-header h2 {
+
+    margin:
+        4px
+        0
+        0;
+
+    font-size:
+        17px;
+}
+
+
+.growth-display {
+
+    display: flex;
+
+    align-items:
+        baseline;
+
+    gap:
+        5px;
+}
+
+
+.growth-display span {
+
+    font-size:
+        28px;
+
+    font-weight:
+        700;
+
+    color:
+        var(--green-dark);
+}
+
+
+.growth-display small {
+
+    color:
+        var(--muted);
+
+    font-size:
+        10px;
+}
+
+
+/* =========================================================
+   SVG BONSAI
+========================================================= */
+
+.bonsai-stage {
+
+    position:
+        relative;
+
+    width:
+        100%;
+
+    height:
+        min(520px, 72vw);
+
+    min-height:
+        360px;
+
+    margin-top:
+        4px;
+
+    overflow:
+        hidden;
+}
+
+
+.bonsai-svg {
+
+    width:
+        100%;
+
+    height:
+        100%;
+
+    display:
+        block;
+}
+
+
+/* 地面 */
+
+.ground-shadow {
+
+    fill:
+        rgba(60, 48, 38, 0.10);
+
+}
+
+
+/* 幹 */
+
+.trunk-main {
+
+    fill:
+        var(--brown);
+
+    stroke:
+        var(--brown-dark);
+
+    stroke-width:
+        1.5;
+
+    stroke-linejoin:
+        round;
+
+    transform-origin:
+        center bottom;
+
+    transition:
+        d 0.9s ease;
+}
+
+
+.trunk-highlight {
+
+    fill:
+        none;
+
+    stroke:
+        var(--brown-light);
+
+    stroke-width:
+        3;
+
+    opacity:
+        0.42;
+
+    stroke-linecap:
+        round;
+}
+
+
+/* 枝 */
+
+.branch {
+
+    fill:
+        none;
+
+    stroke:
+        var(--brown);
+
+    stroke-linecap:
+        round;
+
+    stroke-linejoin:
+        round;
+
+    transition:
+        opacity 0.7s ease,
+        stroke-width 0.7s ease;
+}
+
+
+/* 葉 */
+
+.leaf {
+
+    fill:
+        var(--green);
+
+    transform-box:
+        fill-box;
+
+    transform-origin:
+        center;
+
+    opacity:
+        0;
+
+    animation:
+        leaf-grow 0.7s ease forwards;
+}
+
+
+.leaf-light {
+
+    fill:
+        var(--green-light);
+}
+
+
+/* 花 */
+
+.flower-petal {
+
+    fill:
+        var(--flower);
+
+    opacity:
+        0;
+
+    animation:
+        flower-grow 0.8s ease forwards;
+}
+
+
+.flower-center {
+
+    fill:
+        #c57a62;
+}
+
+
+/* 鉢 */
+
+.pot-rim {
+
+    fill:
+        var(--pot-light);
+
+    stroke:
+        var(--pot);
+
+    stroke-width:
+        1.5;
+}
+
+
+.pot-body {
+
+    fill:
+        var(--pot);
+
+    stroke:
+        #8e563e;
+
+    stroke-width:
+        1.5;
+}
+
+
+.pot-highlight {
+
+    fill:
+        rgba(255,255,255,0.13);
+}
+
+
+.pot-line {
+
+    fill:
+        none;
+
+    stroke:
+        rgba(75,40,28,0.18);
+
+    stroke-width:
+        2;
+}
+
+
+/* =========================================================
+   GROWTH PROGRESS
+========================================================= */
+
+.growth-progress {
+
+    padding:
+        0
+        5px
+        5px;
+}
+
+
+.progress-label {
+
+    display:
+        flex;
+
+    justify-content:
+        space-between;
+
+    align-items:
+        center;
+
+    color:
+        var(--muted);
+
+    font-size:
+        11px;
+}
+
+
+.progress-label strong {
+
+    color:
+        var(--text);
+}
+
+
+.progress-bar {
+
+    height:
+        7px;
+
+    margin-top:
+        8px;
+
+    background:
+        var(--surface-dark);
+
+    border-radius:
+        100px;
+
+    overflow:
+        hidden;
+}
+
+
+.progress-bar-fill {
+
+    width:
+        0%;
+
+    height:
+        100%;
+
+    background:
+        var(--green);
+
+    border-radius:
+        inherit;
+
+    transition:
+        width 0.8s ease;
+}
+
+
+/* =========================================================
+   SECTIONS
+========================================================= */
+
+.section {
+
+    margin-top:
+        28px;
+}
+
+
+.section-heading {
+
+    display:
+        flex;
+
+    justify-content:
+        space-between;
+
+    align-items:
+        center;
+
+    margin-bottom:
+        12px;
+}
+
+
+.section-heading h2 {
+
+    margin:
+        0;
+
+    font-size:
+        18px;
+}
+
+
+.section-heading p {
+
+    margin:
+        4px
+        0
+        0;
+
+    color:
+        var(--muted);
+
+    font-size:
+        11px;
+}
+
+
+/* =========================================================
+   ADD BUTTON
+========================================================= */
+
+.add-task-button {
+
+    width:
+        43px;
+
+    height:
+        43px;
+
+    border:
+        none;
+
+    border-radius:
+        50%;
+
+    background:
+        var(--green-dark);
+
+    color:
+        white;
+
+    font-size:
+        24px;
+
+    line-height:
+        1;
+}
+
+
+/* =========================================================
+   TASK
+========================================================= */
+
+.task-list {
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    gap:
+        8px;
+}
+
+
+.task {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        12px;
+
+    padding:
+        14px;
+
+    background:
+        var(--surface);
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        15px;
+
+    transition:
+        opacity 0.3s,
+        transform 0.3s;
+}
+
+
+.task.completed {
+
+    opacity:
+        0.52;
+}
+
+
+.task-checkbox {
+
+    flex:
+        0 0 auto;
+
+    width:
+        27px;
+
+    height:
+        27px;
+
+    border:
+        2px solid
+        var(--border);
+
+    border-radius:
+        50%;
+
+    background:
+        transparent;
+
+    position:
+        relative;
+}
+
+
+.task-checkbox:not(:disabled):hover {
+
+    border-color:
+        var(--green);
+}
+
+
+.task.completed .task-checkbox {
+
+    border-color:
+        var(--green);
+
+    background:
+        var(--green);
+}
+
+
+.task.completed .task-checkbox::after {
+
+    content:
+        "✓";
+
+    position:
+        absolute;
+
+    left:
+        50%;
+
+    top:
+        50%;
+
+    transform:
+        translate(
+            -50%,
+            -55%
+        );
+
+    color:
+        white;
+
+    font-size:
+        15px;
+}
+
+
+.task-main {
+
+    min-width:
+        0;
+
+    flex:
+        1;
+}
+
+
+.task-title {
+
+    font-size:
+        14px;
+
+    font-weight:
+        600;
+
+    word-break:
+        break-word;
+}
+
+
+.task.completed .task-title {
+
+    text-decoration:
+        line-through;
+}
+
+
+.task-meta {
+
+    margin-top:
+        4px;
+
+    color:
+        var(--muted);
+
+    font-size:
+        10px;
+}
+
+
+.task-growth {
+
+    flex:
+        0 0 auto;
+
+    color:
+        var(--green-dark);
+
+    font-size:
+        12px;
+
+    font-weight:
+        700;
+}
+
+
+.empty-state {
+
+    padding:
+        32px
+        18px;
+
+    border:
+        1px dashed
+        var(--border);
+
+    border-radius:
+        15px;
+
+    text-align:
+        center;
+
+    color:
+        var(--muted);
+
+    background:
+        rgba(255,255,255,0.35);
+
+    font-size:
+        12px;
+
+    line-height:
+        1.8;
+}
+
+
+/* =========================================================
+   HISTORY
+========================================================= */
+
+.history-list {
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    gap:
+        8px;
+}
+
+
+.history-item {
+
+    display:
+        flex;
+
+    justify-content:
+        space-between;
+
+    align-items:
+        center;
+
+    padding:
+        13px
+        15px;
+
+    background:
+        var(--surface);
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius:
+        13px;
+}
+
+
+.history-title {
+
+    font-size:
+        13px;
+}
+
+
+.history-date {
+
+    margin-top:
+        4px;
+
+    color:
+        var(--muted);
+
+    font-size:
+        10px;
+}
+
+
+.history-growth {
+
+    color:
+        var(--green-dark);
+
+    font-size:
+        13px;
+
+    font-weight:
+        700;
+}
+
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+.modal {
+
+    position:
+        fixed;
+
+    inset:
+        0;
+
+    z-index:
+        100;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    padding:
+        20px;
+
+    background:
+        rgba(35, 31, 26, 0.42);
+
+    backdrop-filter:
+        blur(5px);
+}
+
+
+.modal-card {
+
+    width:
+        min(430px, 100%);
+
+    padding:
+        25px;
+
+    background:
+        var(--surface);
+
+    border-radius:
+        22px;
+
+    box-shadow:
+        var(--shadow);
+}
+
+
+.modal-heading {
+
+    display:
+        flex;
+
+    justify-content:
+        space-between;
+
+    align-items:
+        flex-start;
+
+    margin-bottom:
+        22px;
+}
+
+
+.modal-heading span {
+
+    color:
+        var(--green);
+
+    font-size:
+        9px;
+
+    letter-spacing:
+        0.2em;
+
+    font-weight:
+        700;
+}
+
+
+.modal-heading h2 {
+
+    margin:
+        4px
+        0
+        0;
+
+    font-size:
+        19px;
+}
+
+
+.modal-close {
+
+    width:
+        35px;
+
+    height:
+        35px;
+
+    border:
+        none;
+
+    border-radius:
+        50%;
+
+    background:
+        var(--surface-dark);
+
+    font-size:
+        23px;
+}
+
+
+.form-label {
+
+    display:
+        block;
+
+    margin-bottom:
+        16px;
+
+    color:
+        var(--muted);
+
+    font-size:
+        11px;
+}
+
+
+.form-label input,
+.form-label select {
+
+    display:
+        block;
+
+    width:
+        100%;
+
+    margin-top:
+        6px;
+
+    padding:
+        13px
+        14px;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius:
+        11px;
+
+    background:
+        white;
+
+    color:
+        var(--text);
+
+    outline:
+        none;
+}
+
+
+.form-label input:focus,
+.form-label select:focus {
+
+    border-color:
+        var(--green);
+}
+
+
+/* =========================================================
+   GROWTH RESULT
+========================================================= */
+
+.growth-result {
+
+    width:
+        min(390px, 100%);
+
+    padding:
+        36px
+        25px;
+
+    background:
+        var(--surface);
+
+    border-radius:
+        25px;
+
+    text-align:
+        center;
+
+    box-shadow:
+        var(--shadow);
+
+    animation:
+        result-appear 0.4s ease;
+}
+
+
+.growth-result-badge {
+
+    color:
+        var(--green);
+
+    font-size:
+        10px;
+
+    letter-spacing:
+        0.25em;
+
+    font-weight:
+        700;
+}
+
+
+.growth-result-icon {
+
+    width:
+        72px;
+
+    height:
+        72px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    margin:
+        18px
+        auto
+        12px;
+
+    border-radius:
+        50%;
+
+    background:
+        #e6eee3;
+
+    color:
+        var(--green-dark);
+
+    font-size:
+        27px;
+
+    font-weight:
+        700;
+}
+
+
+.growth-result h2 {
+
+    margin:
+        0;
+
+    font-size:
+        19px;
+}
+
+
+.growth-points {
+
+    margin-top:
+        8px;
+
+    color:
+        var(--green-dark);
+
+    font-size:
+        45px;
+
+    font-weight:
+        700;
+}
+
+
+.growth-result p {
+
+    margin:
+        8px
+        0
+        24px;
+
+    color:
+        var(--muted);
+
+    font-size:
+        13px;
+
+    line-height:
+        1.8;
+}
+
+
+/* =========================================================
+   GROWTH ANIMATION
+========================================================= */
+
+.growth-pulse {
+
+    position:
+        absolute;
+
+    left:
+        50%;
+
+    top:
+        48%;
+
+    transform:
+        translate(
+            -50%,
+            -50%
+        );
+
+    width:
+        100px;
+
+    height:
+        100px;
+
+    border:
+        2px solid
+        rgba(82,111,85,0.45);
+
+    border-radius:
+        50%;
+
+    pointer-events:
+        none;
+
+    animation:
+        pulse 0.9s ease forwards;
+}
+
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes leaf-grow {
+
+    from {
+
+        opacity:
+            0;
+
+        transform:
+            scale(0)
+            rotate(-20deg);
+
+    }
+
+    to {
+
+        opacity:
+            1;
+
+        transform:
+            scale(1)
+            rotate(-20deg);
+
+    }
+
+}
+
+
+@keyframes flower-grow {
+
+    from {
+
+        opacity:
+            0;
+
+        transform:
+            scale(0);
+
+    }
+
+    to {
+
+        opacity:
+            1;
+
+        transform:
+            scale(1);
+
+    }
+
+}
+
+
+@keyframes pulse {
+
+    from {
+
+        opacity:
+            0.8;
+
+        transform:
+            translate(
+                -50%,
+                -50%
+            )
+            scale(0.4);
+
+    }
+
+    to {
+
+        opacity:
+            0;
+
+        transform:
+            translate(
+                -50%,
+                -50%
+            )
+            scale(1.8);
+
+    }
+
+}
+
+
+@keyframes result-appear {
+
+    from {
+
+        opacity:
+            0;
+
+        transform:
+            translateY(15px)
+            scale(0.96);
+
+    }
+
+    to {
+
+        opacity:
+            1;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 520px) {
+
+    #main-screen {
+
+        padding:
+            16px
+            11px
+            calc(
+                45px
+                + env(safe-area-inset-bottom)
+            );
+    }
+
+
+    .bonsai-card {
+
+        padding:
+            16px;
+    }
+
+
+    .bonsai-stage {
+
+        height:
+            440px;
+
+        min-height:
+            0;
+    }
+
+
+    .auth-card {
+
+        padding:
+            35px
+            22px;
+    }
+
+
+    .header h1 {
+
+        font-size:
+            21px;
+    }
+
+}
