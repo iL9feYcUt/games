@@ -1347,50 +1347,50 @@ function renderBranches(
 
         {
             d: `
-                M300 245
-                C270 225 238 205 200 185
+                M300 240
+                C285 232 265 220 245 210
             `,
-            width: 11
+            width: 8
         },
 
         {
             d: `
-                M300 220
-                C330 198 364 178 405 160
-            `,
-            width: 10
-        },
-
-        {
-            d: `
-                M296 285
-                C262 267 227 255 185 245
-            `,
-            width: 9
-        },
-
-        {
-            d: `
-                M304 275
-                C340 250 375 235 425 228
-            `,
-            width: 9
-        },
-
-        {
-            d: `
-                M292 195
-                C270 175 250 155 235 132
+                M300 225
+                C315 210 335 200 355 190
             `,
             width: 7
         },
 
         {
             d: `
-                M307 190
-                C335 168 352 146 370 120
+                M296 270
+                C280 258 260 248 240 238
             `,
-            width: 7
+            width: 6
+        },
+
+        {
+            d: `
+                M304 265
+                C320 255 335 245 350 238
+            `,
+            width: 6
+        },
+
+        {
+            d: `
+                M292 200
+                C280 188 270 175 260 160
+            `,
+            width: 5
+        },
+
+        {
+            d: `
+                M307 195
+                C320 185 330 170 340 150
+            `,
+            width: 5
         }
 
     ];
@@ -1564,8 +1564,8 @@ function renderLeaves(
 
     const count =
         Math.min(
-            450,
-            Math.max(0, Math.floor(leafCount * 3))
+            700,
+            Math.max(0, Math.floor(leafCount * 6))
         );
 
 
@@ -1581,31 +1581,14 @@ function renderLeaves(
      * リロードしても位置が変わらない。
      */
 
-    const centerX =
-        300;
+    const centerX = 300;
 
-    const centerY =
-        Math.max(
-            230,
-            185 -
-            growth * 0.08
-        );
+    // raise canopy slightly and make it compact
+    const centerY = Math.max(200, 165 - growth * 0.05);
 
+    const radiusX = Math.min(140, 60 + count * 0.8);
 
-    const radiusX =
-        Math.min(
-            190,
-            75 +
-            count * 1.4
-        );
-
-
-    const radiusY =
-        Math.min(
-            140,
-            55 +
-            count * 0.9
-        );
+    const radiusY = Math.min(110, 40 + count * 0.6);
 
 
     for (
@@ -1650,8 +1633,8 @@ function renderLeaves(
 
 
         const size =
-            9 +
-            (i % 4) * 1.5;
+            7 +
+            (i % 3) * 1.2;
 
 
         createLeaf(
