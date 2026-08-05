@@ -1559,8 +1559,8 @@ function renderLeaves(
 
     const centerY =
         Math.max(
-            185,
-            220 -
+            230,
+            185 -
             growth * 0.08
         );
 
@@ -1679,8 +1679,14 @@ function createLeaf(
     const rotation =
         (index * 47) % 360;
 
+    // wrap leaf in a group so CSS transform on the path
+    // doesn't override the translate/rotate positioning
+    const group =
+        createSvgElement(
+            "g"
+        );
 
-    leaf.setAttribute(
+    group.setAttribute(
         "transform",
         `
             translate(${x} ${y})
@@ -1693,9 +1699,10 @@ function createLeaf(
     leaf.style.animationDelay =
         `${(index % 8) * 0.025}s`;
 
+    group.appendChild(leaf);
 
     svgLeaves.appendChild(
-        leaf
+        group
     );
 
 }
