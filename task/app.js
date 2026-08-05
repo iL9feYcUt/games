@@ -1559,8 +1559,8 @@ function renderLeaves(
 
     const centerY =
         Math.max(
-            130,
-            185 -
+            185,
+            220 -
             growth * 0.08
         );
 
