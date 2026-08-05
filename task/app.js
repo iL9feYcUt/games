@@ -1327,6 +1327,14 @@ function renderBranches(
     svgBranches.innerHTML =
         "";
 
+    // position branches closer to the trunk by translating the whole group
+    // keep branches using their base coordinates (avoid group translate)
+    // previous attempts to translate the group caused unexpected offsets
+    // so we remove the transform and rely on base path coordinates.
+    if (svgBranches.hasAttribute("transform")) {
+        svgBranches.removeAttribute("transform");
+    }
+
 
     /*
      * 基本となる枝。
@@ -1412,11 +1420,29 @@ function renderBranches(
                 "path"
             );
 
+        // align each branch vertically with the trunk top
+        const bottom = 395;
+
+        const height =
+            Math.min(
+                250,
+                155 +
+                growth * 0.45
+            );
+
+        const top = bottom - height;
+
+        // shift so branch roots align with trunk upper area (top + 50)
+        const deltaY = (top + 50) - 245;
 
         branch.setAttribute(
             "d",
             baseBranches[i].d
         );
+
+        if (deltaY !== 0) {
+            branch.setAttribute("transform", `translate(0 ${deltaY})`);
+        }
 
 
         branch.setAttribute(
@@ -1442,8 +1468,9 @@ function renderBranches(
          * 枝先の細い枝
          */
 
+        // only add fine twigs when there are at least 4 branches
         if (
-            branchCount >= 3 &&
+            branchCount >= 4 &&
             i < 4
         ) {
 
@@ -1463,48 +1490,48 @@ function renderBranches(
                 4;
 
 
-            if (i % 2 === 0) {
+            // derive twig start from the branch path end so twigs attach to branch tips
+            try {
+                const baseD = baseBranches[i].d;
+                const nums = (baseD.match(/-?\d+\.?\d*/g) || []).map(Number);
+                const endX = nums[nums.length - 2] || (205 + i * 7);
+                const endY = nums[nums.length - 1] || (185 + i * 12);
+
+                // direction vector from trunk center to branch end
+                const vx = endX - 300;
+                const vy = endY - (top + 25);
+                const vlen = Math.max(1, Math.sqrt(vx * vx + vy * vy));
+                const nx = vx / vlen;
+                const ny = vy / vlen;
+
+                // tip point slightly outward from the branch end
+                const tipDist = 22;
+                const tipX = endX + nx * tipDist;
+                const tipY = endY + ny * tipDist;
+
+                // control points placed along the direction vector (small perp offset)
+                const cp1X = endX + nx * 8 + ny * 1;
+                const cp1Y = endY + ny * 8 - nx * 1;
+                const cp2X = endX + nx * 16 + ny * 2;
+                const cp2Y = endY + ny * 16 - nx * 2;
 
                 twig.setAttribute(
                     "d",
-                    `
-                        M ${205 + i * 7}
-                          ${185 + i * 12}
-
-                        C
-                          ${185 + i * 3}
-                          ${170 + i * 8},
-
-                          ${172 + i * 2}
-                          ${160 + i * 5},
-
-                          ${160 + i}
-                          ${150 + i * 5}
-                    `
+                    `M ${endX} ${endY} C ${cp1X} ${cp1Y}, ${cp2X} ${cp2Y}, ${tipX} ${tipY}`
                 );
 
-            } else {
-
+            } catch (e) {
+                // fallback to previous simple coordinates if parsing fails
                 twig.setAttribute(
                     "d",
-                    `
-                        M ${395 - i * 5}
-                          ${160 + i * 14}
-
-                        C
-                          ${415 - i * 2}
-                          ${145 + i * 8},
-
-                          ${430 - i * 2}
-                          ${135 + i * 5},
-
-                          ${444 - i}
-                          ${126 + i * 4}
-                    `
+                    `M ${205 + i * 7} ${185 + i * 12} C ${185 + i * 3} ${170 + i * 8}, ${172 + i * 2} ${160 + i * 5}, ${160 + i} ${150 + i * 5}`
                 );
-
             }
 
+
+            if (deltaY !== 0) {
+                twig.setAttribute("transform", `translate(0 ${deltaY})`);
+            }
 
             svgBranches.appendChild(
                 twig
@@ -1537,8 +1564,8 @@ function renderLeaves(
 
     const count =
         Math.min(
-            90,
-            leafCount
+            450,
+            Math.max(0, Math.floor(leafCount * 3))
         );
 
 
@@ -1569,15 +1596,15 @@ function renderLeaves(
         Math.min(
             190,
             75 +
-            count * 2.0
+            count * 1.4
         );
 
 
     const radiusY =
         Math.min(
-            120,
-            45 +
-            count * 1.0
+            140,
+            55 +
+            count * 0.9
         );
 
 
@@ -1592,28 +1619,34 @@ function renderLeaves(
          * 不自然な格子状配置を避ける。
          */
 
-        const angle =
-            i * 2.399963;
+        // use a deterministic pseudo-random function so layout is
+        // stable across reloads but appears random
+        const pseudo = s => {
+            const v = Math.abs(Math.sin(s) * 10000);
+            return v - Math.floor(v);
+        };
 
+        const aRand = pseudo(i * 12.9898 + count);
+        const nRand = pseudo(i * 78.233 + count * 2);
+        const rRand = pseudo(i * 39.346 + count * 3);
+
+        const angle =
+            i * 2.399963 + (aRand - 0.5) * 0.8;
 
         const normalized =
-            Math.sqrt(
-                (i + 0.5) / count
-            );
+            Math.sqrt((i + 0.5) / count) * (0.7 + nRand * 0.6);
 
-
-        const x =
+        let x =
             centerX +
             Math.cos(angle) *
             radiusX *
-            normalized;
+            normalized * (0.85 + rRand * 0.3);
 
-
-        const y =
+        let y =
             centerY +
             Math.sin(angle) *
             radiusY *
-            normalized;
+            normalized * (0.9 + rRand * 0.2);
 
 
         const size =
