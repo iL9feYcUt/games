@@ -1,4011 +1,4077 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport"
-      content="width=device-width,initial-scale=1,maximum-scale=5,user-scalable=yes">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,user-scalable=yes">
 
-<title>Rail Diagram Editor</title>
+    <title>Rail Diagram Editor</title>
 
-<style>
-*{
-    box-sizing:border-box;
-}
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-:root{
-    --bg:#eef1f5;
-    --panel:#fff;
-    --border:#d5d9df;
-    --text:#222;
-    --accent:#1976d2;
-    --hover:#e8f2ff;
-    --danger:#d32f2f;
-}
+        :root {
+            --bg: #eef1f5;
+            --panel: #fff;
+            --border: #d5d9df;
+            --text: #222;
+            --accent: #1976d2;
+            --hover: #e8f2ff;
+            --danger: #d32f2f;
+        }
 
-html,body{
-    width:100%;
-    height:100%;
-    margin:0;
-    overflow:hidden;
-    font-family:
-        "Yu Gothic UI",
-        "Meiryo",
-        sans-serif;
-    color:var(--text);
-    background:var(--bg);
-}
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+            font-family:
+                "Yu Gothic UI",
+                "Meiryo",
+                sans-serif;
+            color: var(--text);
+            background: var(--bg);
+        }
 
-button,
-input,
-select{
-    font:inherit;
-}
+        button,
+        input,
+        select {
+            font: inherit;
+        }
 
-button{
-    border:0;
-    cursor:pointer;
-}
+        button {
+            border: 0;
+            cursor: pointer;
+        }
 
-button:disabled{
-    opacity:.35;
-    cursor:default;
-}
+        button:disabled {
+            opacity: .35;
+            cursor: default;
+        }
 
-#app{
-    width:100%;
-    height:100%;
-    display:flex;
-    flex-direction:column;
-}
+        #app {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
 
-/* =========================
+        /* =========================
    HEADER
 ========================= */
 
-#header{
-    height:52px;
-    flex:none;
-    display:flex;
-    align-items:center;
-    padding:0 12px;
-    gap:15px;
-    background:var(--panel);
-    border-bottom:1px solid var(--border);
-    z-index:100;
-}
+        #header {
+            height: 52px;
+            flex: none;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            gap: 15px;
+            background: var(--panel);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+        }
 
-.logo{
-    font-weight:700;
-    font-size:18px;
-    white-space:nowrap;
-}
+        .logo {
+            font-weight: 700;
+            font-size: 18px;
+            white-space: nowrap;
+        }
 
-.menu{
-    display:flex;
-    gap:4px;
-}
+        .menu {
+            display: flex;
+            gap: 4px;
+        }
 
-.menu button{
-    background:transparent;
-    padding:8px 12px;
-    border-radius:6px;
-}
+        .menu button {
+            background: transparent;
+            padding: 8px 12px;
+            border-radius: 6px;
+        }
 
-.menu button:hover{
-    background:var(--hover);
-}
+        .menu button:hover {
+            background: var(--hover);
+        }
 
-.header-right{
-    margin-left:auto;
-    display:flex;
-    gap:6px;
-}
+        .header-right {
+            margin-left: auto;
+            display: flex;
+            gap: 6px;
+        }
 
-/* =========================
+        /* =========================
    MAIN
 ========================= */
 
-#main{
-    min-height:0;
-    flex:1;
-    display:flex;
-}
+        #main {
+            min-height: 0;
+            flex: 1;
+            display: flex;
+        }
 
-/* =========================
+        /* =========================
    LEFT PANEL
 ========================= */
 
-#leftPanel{
-    width:210px;
-    flex:none;
-    overflow-y:auto;
-    background:var(--panel);
-    border-right:1px solid var(--border);
-    padding:10px;
-}
+        #leftPanel {
+            width: 210px;
+            flex: none;
+            overflow-y: auto;
+            background: var(--panel);
+            border-right: 1px solid var(--border);
+            padding: 10px;
+        }
 
-.panel-title{
-    font-weight:bold;
-    font-size:14px;
-    margin:6px 4px 10px;
-}
+        .panel-title {
+            font-weight: bold;
+            font-size: 14px;
+            margin: 6px 4px 10px;
+        }
 
-.tool-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:6px;
-}
+        .tool-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
 
-.tool{
-    min-height:43px;
-    border:1px solid var(--border);
-    background:#f8f9fa;
-    border-radius:7px;
-    font-size:13px;
-}
+        .tool {
+            min-height: 43px;
+            border: 1px solid var(--border);
+            background: #f8f9fa;
+            border-radius: 7px;
+            font-size: 13px;
+        }
 
-.tool:hover{
-    background:var(--hover);
-}
+        .tool:hover {
+            background: var(--hover);
+        }
 
-.tool.active{
-    color:#fff;
-    background:var(--accent);
-    border-color:var(--accent);
-}
+        .tool.active {
+            color: #fff;
+            background: var(--accent);
+            border-color: var(--accent);
+        }
 
-.separator{
-    height:1px;
-    background:var(--border);
-    margin:14px 0;
-}
+        .separator {
+            height: 1px;
+            background: var(--border);
+            margin: 14px 0;
+        }
 
-.control-row{
-    display:flex;
-    align-items:center;
-    gap:7px;
-    margin:8px 3px;
-    font-size:13px;
-}
+        .control-row {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin: 8px 3px;
+            font-size: 13px;
+        }
 
-.control-row input[type="color"]{
-    width:38px;
-    height:30px;
-    padding:1px;
-}
+        .control-row input[type="color"] {
+            width: 38px;
+            height: 30px;
+            padding: 1px;
+        }
 
-.control-row input[type="range"]{
-    flex:1;
-}
+        .control-row input[type="range"] {
+            flex: 1;
+        }
 
-/* =========================
+        /* =========================
    EDITOR
 ========================= */
 
-#editor{
-    min-width:0;
-    min-height:0;
-    flex:1;
-    display:flex;
-    flex-direction:column;
-}
+        #editor {
+            min-width: 0;
+            min-height: 0;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
 
-/* =========================
+        /* =========================
    TOOLBAR
 ========================= */
 
-#toolbar{
-    height:46px;
-    flex:none;
-    display:flex;
-    align-items:center;
-    gap:5px;
-    padding:5px 8px;
-    overflow-x:auto;
-    background:var(--panel);
-    border-bottom:1px solid var(--border);
-}
+        #toolbar {
+            height: 46px;
+            flex: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 8px;
+            overflow-x: auto;
+            background: var(--panel);
+            border-bottom: 1px solid var(--border);
+        }
 
-.tb{
-    height:34px;
-    min-width:34px;
-    padding:0 10px;
-    border-radius:6px;
-    background:#f3f4f6;
-    white-space:nowrap;
-}
+        .tb {
+            height: 34px;
+            min-width: 34px;
+            padding: 0 10px;
+            border-radius: 6px;
+            background: #f3f4f6;
+            white-space: nowrap;
+        }
 
-.tb:hover{
-    background:var(--hover);
-}
+        .tb:hover {
+            background: var(--hover);
+        }
 
-.zoom-label{
-    min-width:55px;
-    text-align:center;
-    font-size:13px;
-}
+        .zoom-label {
+            min-width: 55px;
+            text-align: center;
+            font-size: 13px;
+        }
 
-/* =========================
+        /* =========================
    CANVAS
 ========================= */
 
-#viewport{
-    position:relative;
-    flex:1;
-    min-height:0;
-    overflow:hidden;
-    background:#bfc3c8;
-    touch-action:none;
-    user-select:none;
-}
+        #viewport {
+            position: relative;
+            flex: 1;
+            min-height: 0;
+            overflow: hidden;
+            background: #bfc3c8;
+            touch-action: none;
+            user-select: none;
+        }
 
-#canvas{
-    position:absolute;
-    left:0;
-    top:0;
-    width:5000px;
-    height:4000px;
-    transform-origin:0 0;
-    background:#fff;
-    box-shadow:0 0 20px rgba(0,0,0,.25);
-}
+        #canvas {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 5000px;
+            height: 4000px;
+            transform-origin: 0 0;
+            background: #fff;
+            box-shadow: 0 0 20px rgba(0, 0, 0, .25);
+        }
 
-/* =========================
+        /* =========================
    SVG OBJECTS
 ========================= */
 
-.track{
-    fill:none;
-    stroke:#111;
-    stroke-width:4;
-    stroke-linecap:round;
-    stroke-linejoin:round;
-    vector-effect:non-scaling-stroke;
-}
+        .track {
+            fill: none;
+            stroke: #111;
+            stroke-width: 4;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            vector-effect: non-scaling-stroke;
+        }
 
-.track.secondary{
-    stroke:#555;
-}
+        .track.secondary {
+            stroke: #555;
+        }
 
-.platform{
-    fill:none;
-    stroke:#000;
-    stroke-width:2;
-    vector-effect:non-scaling-stroke;
-}
+        .platform {
+            fill: none;
+            stroke: #000;
+            stroke-width: 2;
+            vector-effect: non-scaling-stroke;
+        }
 
-.diagram-text{
-    font-size:20px;
-    fill:#111;
-    user-select:none;
-}
+        .diagram-text {
+            font-size: 20px;
+            fill: #111;
+            user-select: none;
+        }
 
-.object{
-    cursor:pointer;
-}
+        .object {
+            cursor: pointer;
+        }
 
-.object.selected{
-    filter:
-        drop-shadow(0 0 4px #1976d2)
-        drop-shadow(0 0 2px #1976d2);
-}
+        .object.selected {
+            filter:
+                drop-shadow(0 0 4px #1976d2) drop-shadow(0 0 2px #1976d2);
+        }
 
-.handle{
-    fill:#fff;
-    stroke:#1976d2;
-    stroke-width:2;
-    vector-effect:non-scaling-stroke;
-}
+        .handle {
+            fill: #fff;
+            stroke: #1976d2;
+            stroke-width: 2;
+            vector-effect: non-scaling-stroke;
+        }
 
-/* =========================
+        /* =========================
    RIGHT PANEL
 ========================= */
 
-#rightPanel{
-    width:235px;
-    flex:none;
-    background:var(--panel);
-    border-left:1px solid var(--border);
-    padding:12px;
-    overflow-y:auto;
-}
+        #rightPanel {
+            width: 235px;
+            flex: none;
+            background: var(--panel);
+            border-left: 1px solid var(--border);
+            padding: 12px;
+            overflow-y: auto;
+        }
 
-.property{
-    margin-bottom:15px;
-}
+        .property {
+            margin-bottom: 15px;
+        }
 
-.property label{
-    display:block;
-    font-size:12px;
-    margin-bottom:5px;
-    color:#666;
-}
+        .property label {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 5px;
+            color: #666;
+        }
 
-.property input,
-.property select{
-    width:100%;
-    min-height:34px;
-    border:1px solid var(--border);
-    border-radius:6px;
-    padding:5px;
-}
+        .property input,
+        .property select {
+            width: 100%;
+            min-height: 34px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 5px;
+        }
 
-/* =========================
+        /* =========================
    STATUS
 ========================= */
 
-#status{
-    height:29px;
-    flex:none;
-    display:flex;
-    align-items:center;
-    gap:18px;
-    padding:0 10px;
-    background:var(--panel);
-    border-top:1px solid var(--border);
-    font-size:11px;
-    white-space:nowrap;
-    overflow:hidden;
-}
+        #status {
+            height: 29px;
+            flex: none;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 0 10px;
+            background: var(--panel);
+            border-top: 1px solid var(--border);
+            font-size: 11px;
+            white-space: nowrap;
+            overflow: hidden;
+        }
 
-/* =========================
+        /* =========================
    MOBILE
 ========================= */
 
-#mobileBar{
-    display:none;
-}
+        #mobileBar {
+            display: none;
+        }
 
-@media(max-width:900px){
+        @media(max-width:900px) {
 
-    #header{
-        height:48px;
-    }
+            #header {
+                height: 48px;
+            }
 
-    .logo{
-        font-size:15px;
-    }
+            .logo {
+                font-size: 15px;
+            }
 
-    .menu{
-        display:none;
-    }
+            .menu {
+                display: none;
+            }
 
-    #leftPanel,
-    #rightPanel{
-        display:none;
-    }
+            #leftPanel,
+            #rightPanel {
+                display: none;
+            }
 
-    #toolbar{
-        height:42px;
-    }
+            #toolbar {
+                height: 42px;
+            }
 
-    .tb{
-        height:32px;
-        padding:0 8px;
-        font-size:12px;
-    }
+            .tb {
+                height: 32px;
+                padding: 0 8px;
+                font-size: 12px;
+            }
 
-    #mobileBar{
-        position:fixed;
-        z-index:500;
-        display:flex;
-        left:50%;
-        bottom:10px;
-        transform:translateX(-50%);
-        gap:5px;
-        padding:7px;
-        border-radius:17px;
-        background:rgba(255,255,255,.95);
-        box-shadow:0 5px 25px rgba(0,0,0,.25);
-        max-width:96vw;
-        overflow-x:auto;
-    }
+            #mobileBar {
+                position: fixed;
+                z-index: 500;
+                display: flex;
+                left: 50%;
+                bottom: 10px;
+                transform: translateX(-50%);
+                gap: 5px;
+                padding: 7px;
+                border-radius: 17px;
+                background: rgba(255, 255, 255, .95);
+                box-shadow: 0 5px 25px rgba(0, 0, 0, .25);
+                max-width: 96vw;
+                overflow-x: auto;
+            }
 
-    #mobileBar button{
-        flex:none;
-        width:43px;
-        height:43px;
-        border-radius:50%;
-        background:#f1f3f5;
-        font-size:17px;
-    }
+            #mobileBar button {
+                flex: none;
+                width: 43px;
+                height: 43px;
+                border-radius: 50%;
+                background: #f1f3f5;
+                font-size: 17px;
+            }
 
-    #mobileBar button.active{
-        color:#fff;
-        background:var(--accent);
-    }
+            #mobileBar button.active {
+                color: #fff;
+                background: var(--accent);
+            }
 
-    #status{
-        height:25px;
-        gap:10px;
-    }
-}
+            #status {
+                height: 25px;
+                gap: 10px;
+            }
+        }
 
-/* =========================
+        /* =========================
    DARK
 ========================= */
 
-body.dark{
-    --bg:#181a1d;
-    --panel:#24272b;
-    --border:#3c4148;
-    --text:#eee;
-    --hover:#303b4b;
-}
+        body.dark {
+            --bg: #181a1d;
+            --panel: #24272b;
+            --border: #3c4148;
+            --text: #eee;
+            --hover: #303b4b;
+        }
 
-body.dark #viewport{
-    background:#111;
-}
+        body.dark #viewport {
+            background: #111;
+        }
 
-body.dark #canvas{
-    background:#fff;
-}
+        body.dark #canvas {
+            background: #fff;
+        }
 
-body.dark .tool,
-body.dark .tb{
-    color:#eee;
-    background:#303338;
-}
+        body.dark .tool,
+        body.dark .tb {
+            color: #eee;
+            background: #303338;
+        }
 
-body.dark #mobileBar{
-    background:rgba(35,38,42,.96);
-}
+        body.dark #mobileBar {
+            background: rgba(35, 38, 42, .96);
+        }
 
-body.dark .diagram-text{
-    fill:#111;
-}
+        body.dark .diagram-text {
+            fill: #111;
+        }
 
-/* =========================
+        /* =========================
    CONTEXT MENU
 ========================= */
 
-#contextMenu{
-    position:fixed;
-    z-index:9999;
-    display:none;
-    min-width:170px;
-    padding:5px;
-    background:#fff;
-    border-radius:9px;
-    box-shadow:0 5px 25px rgba(0,0,0,.25);
-}
+        #contextMenu {
+            position: fixed;
+            z-index: 9999;
+            display: none;
+            min-width: 170px;
+            padding: 5px;
+            background: #fff;
+            border-radius: 9px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, .25);
+        }
 
-#contextMenu button{
-    display:block;
-    width:100%;
-    text-align:left;
-    background:transparent;
-    padding:11px 13px;
-    border-radius:6px;
-}
+        #contextMenu button {
+            display: block;
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            padding: 11px 13px;
+            border-radius: 6px;
+        }
 
-#contextMenu button:hover{
-    background:#edf4ff;
-}
+        #contextMenu button:hover {
+            background: #edf4ff;
+        }
 
-/* =========================
+        /* =========================
    TOAST
 ========================= */
 
-#toast{
-    position:fixed;
-    left:50%;
-    bottom:65px;
-    transform:translate(-50%,20px);
-    z-index:10000;
-    padding:10px 18px;
-    border-radius:9px;
-    color:#fff;
-    background:rgba(30,30,30,.9);
-    opacity:0;
-    pointer-events:none;
-    transition:.2s;
-}
+        #toast {
+            position: fixed;
+            left: 50%;
+            bottom: 65px;
+            transform: translate(-50%, 20px);
+            z-index: 10000;
+            padding: 10px 18px;
+            border-radius: 9px;
+            color: #fff;
+            background: rgba(30, 30, 30, .9);
+            opacity: 0;
+            pointer-events: none;
+            transition: .2s;
+        }
 
-#toast.show{
-    opacity:1;
-    transform:translate(-50%,0);
-}
+        #toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
 
-/* =========================
+        /* =========================
    DIALOG
 ========================= */
 
-#dialog{
-    position:fixed;
-    inset:0;
-    z-index:9000;
-    display:none;
-    align-items:center;
-    justify-content:center;
-    background:rgba(0,0,0,.45);
-}
+        #dialog {
+            position: fixed;
+            inset: 0;
+            z-index: 9000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, .45);
+        }
 
-.dialog-box{
-    width:min(420px,90vw);
-    padding:20px;
-    border-radius:12px;
-    background:var(--panel);
-    box-shadow:0 10px 40px rgba(0,0,0,.3);
-}
+        .dialog-box {
+            width: min(420px, 90vw);
+            padding: 20px;
+            border-radius: 12px;
+            background: var(--panel);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, .3);
+        }
 
-.dialog-box h3{
-    margin:0 0 15px;
-}
+        .dialog-box h3 {
+            margin: 0 0 15px;
+        }
 
-.dialog-box input{
-    width:100%;
-    height:40px;
-    border:1px solid var(--border);
-    border-radius:6px;
-    padding:8px;
-}
+        .dialog-box input {
+            width: 100%;
+            height: 40px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 8px;
+        }
 
-.dialog-actions{
-    display:flex;
-    justify-content:flex-end;
-    gap:7px;
-    margin-top:15px;
-}
+        .dialog-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 7px;
+            margin-top: 15px;
+        }
 
-.dialog-actions button{
-    padding:9px 16px;
-    border-radius:7px;
-}
+        .dialog-actions button {
+            padding: 9px 16px;
+            border-radius: 7px;
+        }
 
-.primary{
-    color:#fff;
-    background:var(--accent);
-}
-</style>
+        .primary {
+            color: #fff;
+            background: var(--accent);
+        }
+    </style>
 </head>
 
 <body>
 
-<div id="app">
+    <div id="app">
 
-<header id="header">
+        <header id="header">
 
-    <div class="logo">🚉 Rail Diagram Editor</div>
+            <div class="logo">🚉 Rail Diagram Editor</div>
 
-    <div class="menu">
-        <button onclick="Editor.newDiagram()">新規</button>
-        <button onclick="Editor.saveJSON()">保存</button>
-        <button onclick="Editor.loadJSON()">読込</button>
-        <button onclick="Editor.exportSVG()">SVG</button>
-        <button onclick="Editor.exportPNG()">PNG</button>
+            <div class="menu">
+                <button onclick="Editor.newDiagram()">新規</button>
+                <button onclick="Editor.saveJSON()">保存</button>
+                <button onclick="Editor.loadJSON()">読込</button>
+                <button onclick="Editor.exportSVG()">SVG</button>
+                <button onclick="Editor.exportPNG()">PNG</button>
+            </div>
+
+            <div class="header-right">
+                <button class="tb" onclick="Editor.toggleDark()">◐</button>
+            </div>
+
+        </header>
+
+        <div id="main">
+
+            <aside id="leftPanel">
+
+                <div class="panel-title">描画ツール</div>
+
+                <div class="tool-grid">
+
+                    <button class="tool active" data-tool="select">🖱 選択</button>
+
+                    <button class="tool" data-tool="line">─ 線路</button>
+
+                    <button class="tool" data-tool="polyline">╱ 折線</button>
+
+                    <button class="tool" data-tool="curve">⌒ 曲線</button>
+
+                    <button class="tool" data-tool="pointL">◁ 左分岐</button>
+
+                    <button class="tool" data-tool="pointR">▷ 右分岐</button>
+
+                    <button class="tool" data-tool="scissors">╬ シーサス</button>
+
+                    <button class="tool" data-tool="doubleSlip">◈ ダブルスリップ</button>
+
+                    <button class="tool" data-tool="platform">▭ ホーム</button>
+
+                    <button class="tool" data-tool="buffer">■ 車止め</button>
+
+                    <button class="tool" data-tool="text">Ａ 文字</button>
+
+                </div>
+
+                <div class="separator"></div>
+
+                <div class="panel-title">線路設定</div>
+
+                <div class="control-row">
+                    <span>色</span>
+                    <input id="strokeColor" type="color" value="#111111">
+                </div>
+
+                <div class="control-row">
+                    <span>太さ</span>
+                    <input id="strokeWidth" type="range" min="1" max="12" value="4">
+                    <span id="strokeWidthValue">4</span>
+                </div>
+
+                <div class="control-row">
+                    <span>破線</span>
+                    <input id="strokeDashed" type="checkbox">
+                </div>
+
+                <div class="separator"></div>
+
+                <div class="panel-title">表示</div>
+
+                <div class="control-row">
+                    <label>
+                        <input id="gridCheck" type="checkbox" checked>
+                        グリッド
+                    </label>
+                </div>
+
+                <div class="control-row">
+                    <label>
+                        <input id="snapCheck" type="checkbox" checked>
+                        スナップ
+                    </label>
+                </div>
+
+                <div class="control-row">
+                    <span>グリッド</span>
+                    <select id="gridSize">
+                        <option value="10">10</option>
+                        <option value="20" selected>20</option>
+                        <option value="25">25</option>
+                        <option value="50">50</option>
+                    </select>
+                </div>
+
+            </aside>
+
+            <main id="editor">
+
+                <div id="toolbar">
+
+                    <button class="tb" onclick="Editor.undo()">↶</button>
+
+                    <button class="tb" onclick="Editor.redo()">↷</button>
+
+                    <button class="tb" onclick="Editor.copy()">コピー</button>
+
+                    <button class="tb" onclick="Editor.paste()">貼付</button>
+
+                    <button class="tb" onclick="Editor.deleteSelected()">削除</button>
+
+                    <button class="tb" onclick="Editor.selectAll()">全選択</button>
+
+                    <span>|</span>
+
+                    <button class="tb" onclick="Editor.zoom(-1)">－</button>
+
+                    <span id="zoomLabel" class="zoom-label">100%</span>
+
+                    <button class="tb" onclick="Editor.zoom(1)">＋</button>
+
+                    <button class="tb" onclick="Editor.fit()">全体表示</button>
+
+                    <button class="tb" onclick="Editor.center()">中央</button>
+
+                </div>
+
+                <div id="viewport">
+
+                    <svg id="canvas" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5000 4000">
+
+                        <defs>
+
+                            <pattern id="gridPattern" width="20" height="20" patternUnits="userSpaceOnUse">
+
+                                <path d="M20 0H0V20" fill="none" stroke="#dfe3e8" stroke-width="1" />
+
+                            </pattern>
+
+                        </defs>
+
+                        <rect id="grid" x="0" y="0" width="5000" height="4000" fill="url(#gridPattern)" />
+
+                        <g id="objects"></g>
+
+                        <g id="preview"></g>
+
+                        <g id="selection"></g>
+
+                    </svg>
+
+                </div>
+
+                <div id="status">
+
+                    <span>X: <b id="statusX">0</b></span>
+                    <span>Y: <b id="statusY">0</b></span>
+                    <span>ズーム: <b id="statusZoom">100%</b></span>
+                    <span>選択: <b id="statusSelected">0</b></span>
+                    <span>オブジェクト: <b id="statusObjects">0</b></span>
+
+                </div>
+
+            </main>
+
+            <aside id="rightPanel">
+
+                <div class="panel-title">プロパティ</div>
+
+                <div class="property">
+                    <label>種類</label>
+                    <input id="propType" readonly value="未選択">
+                </div>
+
+                <div class="property">
+                    <label>線色</label>
+                    <input id="propColor" type="color" value="#111111">
+                </div>
+
+                <div class="property">
+                    <label>線幅</label>
+                    <input id="propWidth" type="number" min="1" max="30" value="4">
+                </div>
+
+                <div class="property">
+                    <label>
+                        <input id="propDashed" type="checkbox">
+                        破線にする
+                    </label>
+                </div>
+
+                <div class="property">
+                    <label>回転</label>
+                    <input id="propRotation" type="number" value="0">
+                </div>
+
+                <button class="tb" style="width:100%" onclick="Editor.applyProperties()">
+                    適用
+                </button>
+
+            </aside>
+
+        </div>
+
     </div>
 
-    <div class="header-right">
-        <button class="tb" onclick="Editor.toggleDark()">◐</button>
-    </div>
+    <div id="mobileBar">
 
-</header>
+        <button class="active" data-tool="select">🖱</button>
 
-<div id="main">
+        <button data-tool="line">─</button>
 
-<aside id="leftPanel">
+        <button data-tool="polyline">╱</button>
 
-    <div class="panel-title">描画ツール</div>
+        <button data-tool="pointL">◁</button>
 
-    <div class="tool-grid">
+        <button data-tool="pointR">▷</button>
 
-        <button class="tool active"
-                data-tool="select">🖱 選択</button>
+        <button data-tool="scissors">╬</button>
 
-        <button class="tool"
-                data-tool="line">─ 線路</button>
+        <button data-tool="doubleSlip">◈</button>
 
-        <button class="tool"
-                data-tool="polyline">╱ 折線</button>
+        <button data-tool="platform">▭</button>
 
-        <button class="tool"
-                data-tool="curve">⌒ 曲線</button>
+        <button data-tool="text">Ａ</button>
 
-        <button class="tool"
-                data-tool="pointL">◁ 左分岐</button>
+        <button onclick="Editor.undo()">↶</button>
 
-        <button class="tool"
-                data-tool="pointR">▷ 右分岐</button>
-
-        <button class="tool"
-                data-tool="scissors">╬ シーサス</button>
-
-        <button class="tool"
-                data-tool="doubleSlip">◈ ダブルスリップ</button>
-
-        <button class="tool"
-                data-tool="platform">▭ ホーム</button>
-
-        <button class="tool"
-                data-tool="buffer">■ 車止め</button>
-
-        <button class="tool"
-                data-tool="text">Ａ 文字</button>
+        <button onclick="Editor.redo()">↷</button>
 
     </div>
 
-    <div class="separator"></div>
+    <div id="contextMenu">
 
-    <div class="panel-title">線路設定</div>
-
-    <div class="control-row">
-        <span>色</span>
-        <input id="strokeColor"
-               type="color"
-               value="#111111">
-    </div>
-
-    <div class="control-row">
-        <span>太さ</span>
-        <input id="strokeWidth"
-               type="range"
-               min="1"
-               max="12"
-               value="4">
-        <span id="strokeWidthValue">4</span>
-    </div>
-
-    <div class="separator"></div>
-
-    <div class="panel-title">表示</div>
-
-    <div class="control-row">
-        <label>
-            <input id="gridCheck"
-                   type="checkbox"
-                   checked>
-            グリッド
-        </label>
-    </div>
-
-    <div class="control-row">
-        <label>
-            <input id="snapCheck"
-                   type="checkbox"
-                   checked>
-            スナップ
-        </label>
-    </div>
-
-    <div class="control-row">
-        <span>グリッド</span>
-        <select id="gridSize">
-            <option value="10">10</option>
-            <option value="20" selected>20</option>
-            <option value="25">25</option>
-            <option value="50">50</option>
-        </select>
-    </div>
-
-</aside>
-
-<main id="editor">
-
-    <div id="toolbar">
-
-        <button class="tb"
-                onclick="Editor.undo()">↶</button>
-
-        <button class="tb"
-                onclick="Editor.redo()">↷</button>
-
-        <button class="tb"
-                onclick="Editor.copy()">コピー</button>
-
-        <button class="tb"
-                onclick="Editor.paste()">貼付</button>
-
-        <button class="tb"
-                onclick="Editor.deleteSelected()">削除</button>
-
-        <button class="tb"
-                onclick="Editor.selectAll()">全選択</button>
-
-        <span>|</span>
-
-        <button class="tb"
-                onclick="Editor.zoom(-1)">－</button>
-
-        <span id="zoomLabel"
-              class="zoom-label">100%</span>
-
-        <button class="tb"
-                onclick="Editor.zoom(1)">＋</button>
-
-        <button class="tb"
-                onclick="Editor.fit()">全体表示</button>
-
-        <button class="tb"
-                onclick="Editor.center()">中央</button>
+        <button onclick="Editor.contextCopy()">コピー</button>
+        <button onclick="Editor.contextFront()">最前面</button>
+        <button onclick="Editor.contextBack()">最背面</button>
+        <button onclick="Editor.deleteSelected()">削除</button>
 
     </div>
 
-    <div id="viewport">
+    <div id="toast"></div>
 
-        <svg id="canvas"
-             xmlns="http://www.w3.org/2000/svg"
-             viewBox="0 0 5000 4000">
+    <input id="fileInput" type="file" accept=".json" hidden>
 
-            <defs>
+    <script>
 
-                <pattern id="gridPattern"
-                         width="20"
-                         height="20"
-                         patternUnits="userSpaceOnUse">
+        "use strict";
 
-                    <path d="M20 0H0V20"
-                          fill="none"
-                          stroke="#dfe3e8"
-                          stroke-width="1"/>
+        /* ============================================================
+           CONSTANTS
+        ============================================================ */
 
-                </pattern>
+        const NS = "http://www.w3.org/2000/svg";
 
-            </defs>
+        const SVG = document.getElementById("canvas");
+        const VIEW = document.getElementById("viewport");
+        const OBJECTS = document.getElementById("objects");
+        const PREVIEW = document.getElementById("preview");
+        const SELECTION = document.getElementById("selection");
+        const GRID = document.getElementById("grid");
 
-            <rect id="grid"
-                  x="0"
-                  y="0"
-                  width="5000"
-                  height="4000"
-                  fill="url(#gridPattern)"/>
+        const Editor = {
 
-            <g id="objects"></g>
+            tool: "select",
 
-            <g id="preview"></g>
+            zoomLevel: 1,
 
-            <g id="selection"></g>
+            minZoom: .2,
+            maxZoom: 5,
 
-        </svg>
+            gridSize: 20,
+            snap: true,
+            gridVisible: true,
 
-    </div>
+            strokeColor: "#111111",
+            strokeWidth: 4,
+            dashed: false,
 
-    <div id="status">
+            objects: [],
 
-        <span>X: <b id="statusX">0</b></span>
-        <span>Y: <b id="statusY">0</b></span>
-        <span>ズーム: <b id="statusZoom">100%</b></span>
-        <span>選択: <b id="statusSelected">0</b></span>
-        <span>オブジェクト: <b id="statusObjects">0</b></span>
+            selected: [],
 
-    </div>
+            clipboard: [],
 
-</main>
+            history: [],
+            historyIndex: -1,
 
-<aside id="rightPanel">
+            drawing: null,
 
-    <div class="panel-title">プロパティ</div>
+            dragging: null,
 
-    <div class="property">
-        <label>種類</label>
-        <input id="propType"
-               readonly
-               value="未選択">
-    </div>
+            panning: null,
 
-    <div class="property">
-        <label>線色</label>
-        <input id="propColor"
-               type="color"
-               value="#111111">
-    </div>
+            pointers: new Map(),
 
-    <div class="property">
-        <label>線幅</label>
-        <input id="propWidth"
-               type="number"
-               min="1"
-               max="30"
-               value="4">
-    </div>
+            pinchDistance: 0,
+            pinchCenter: null,
 
-    <div class="property">
-        <label>回転</label>
-        <input id="propRotation"
-               type="number"
-               value="0">
-    </div>
+            longPressTimer: null,
 
-    <button class="tb"
-            style="width:100%"
-            onclick="Editor.applyProperties()">
-        適用
-    </button>
+            contextTarget: null,
 
-</aside>
+            initialized: false,
 
-</div>
+            /* ========================================================
+               INIT
+            ======================================================== */
 
-</div>
+            init() {
 
-<div id="mobileBar">
+                this.bindTools();
+                this.bindCanvas();
+                this.bindKeyboard();
+                this.bindControls();
 
-    <button class="active"
-            data-tool="select">🖱</button>
+                this.pushHistory();
 
-    <button data-tool="line">─</button>
+                this.center();
 
-    <button data-tool="polyline">╱</button>
+                this.initialized = true;
 
-    <button data-tool="pointL">◁</button>
+            },
 
-<button data-tool="pointR">▷</button>
+            /* ========================================================
+               SVG HELPERS
+            ======================================================== */
 
-    <button data-tool="scissors">╬</button>
+            el(tag, attrs = {}) {
 
-    <button data-tool="doubleSlip">◈</button>
+                const e = document.createElementNS(NS, tag);
 
-    <button data-tool="platform">▭</button>
+                Object.entries(attrs).forEach(([k, v]) => {
+                    e.setAttribute(k, v);
+                });
 
-    <button data-tool="text">Ａ</button>
+                return e;
 
-    <button onclick="Editor.undo()">↶</button>
+            },
 
-    <button onclick="Editor.redo()">↷</button>
+            snap(v) {
 
-</div>
+                if (!this.snap) return v;
 
-<div id="contextMenu">
+                return Math.round(v / this.gridSize) * this.gridSize;
 
-    <button onclick="Editor.contextCopy()">コピー</button>
-    <button onclick="Editor.contextFront()">最前面</button>
-    <button onclick="Editor.contextBack()">最背面</button>
-    <button onclick="Editor.deleteSelected()">削除</button>
+            },
 
-</div>
+            point(clientX, clientY) {
 
-<div id="toast"></div>
+                const r = SVG.getBoundingClientRect();
 
-<input id="fileInput"
-       type="file"
-       accept=".json"
-       hidden>
+                return {
 
-<script>
+                    x: (clientX - r.left) / this.zoomLevel,
+                    y: (clientY - r.top) / this.zoomLevel
 
-"use strict";
+                };
 
-/* ============================================================
-   CONSTANTS
-============================================================ */
+            },
 
-const NS="http://www.w3.org/2000/svg";
+            /* ========================================================
+               TOOL
+            ======================================================== */
 
-const SVG=document.getElementById("canvas");
-const VIEW=document.getElementById("viewport");
-const OBJECTS=document.getElementById("objects");
-const PREVIEW=document.getElementById("preview");
-const SELECTION=document.getElementById("selection");
-const GRID=document.getElementById("grid");
+            bindTools() {
 
-const Editor={
+                document
+                    .querySelectorAll("[data-tool]")
+                    .forEach(btn => {
 
-    tool:"select",
+                        btn.addEventListener("click", () => {
 
-    zoomLevel:1,
+                            this.setTool(
+                                btn.dataset.tool
+                            );
 
-    minZoom:.2,
-    maxZoom:5,
+                        });
 
-    gridSize:20,
-    snap:true,
-    gridVisible:true,
+                    });
 
-    objects:[],
+            },
 
-    selected:[],
+            setTool(tool) {
 
-    clipboard:[],
+                this.tool = tool;
 
-    history:[],
-    historyIndex:-1,
+                document
+                    .querySelectorAll("[data-tool]")
+                    .forEach(b => {
+                        b.classList.toggle(
+                            "active",
+                            b.dataset.tool === tool
+                        );
+                    });
 
-    drawing:null,
+                PREVIEW.innerHTML = "";
 
-dragging:null,
+            },
 
-    panning:null,
+            /* ========================================================
+               CONTROLS
+            ======================================================== */
 
-    pointers:new Map(),
+            bindControls() {
 
-    pinchDistance:0,
-    pinchCenter:null,
+                document
+                    .getElementById("gridCheck")
+                    .onchange = e => {
 
-    longPressTimer:null,
+                        this.gridVisible = e.target.checked;
 
-    contextTarget:null,
+                        GRID.style.display =
+                            this.gridVisible
+                                ? "block"
+                                : "none";
 
-    initialized:false,
+                    };
 
-    /* ========================================================
-       INIT
-    ======================================================== */
+                document
+                    .getElementById("snapCheck")
+                    .onchange = e => {
+                        this.snap = e.target.checked;
+                    };
 
-    init(){
+                document
+                    .getElementById("gridSize")
+                    .onchange = e => {
 
-        this.bindTools();
-        this.bindCanvas();
-        this.bindKeyboard();
-        this.bindControls();
+                        this.gridSize =
+                            Number(e.target.value);
 
-        this.pushHistory();
+                        GRID.innerHTML = "";
 
-        this.center();
+                        const p = this.el("pattern", {
+                            id: "gridPattern",
+                            width: this.gridSize,
+                            height: this.gridSize,
+                            patternUnits: "userSpaceOnUse"
+                        });
 
-        this.initialized=true;
+                        const path = this.el("path", {
+                            d:
+                                `M${this.gridSize} 0H0V${this.gridSize}`,
+                            fill: "none",
+                            stroke: "#dfe3e8",
+                            "stroke-width": "1"
+                        });
 
-    },
+                        p.appendChild(path);
 
-    /* ========================================================
-       SVG HELPERS
-    ======================================================== */
+                        SVG.querySelector("defs")
+                            .appendChild(p);
 
-    el(tag,attrs={}){
+                        GRID.setAttribute(
+                            "fill",
+                            `url(#${p.id})`
+                        );
 
-        const e=document.createElementNS(NS,tag);
+                    };
 
-        Object.entries(attrs).forEach(([k,v])=>{
-            e.setAttribute(k,v);
-        });
+                document
+                    .getElementById("strokeWidth")
+                    .oninput = e => {
 
-        return e;
+                        const w = Number(e.target.value);
 
-    },
+                        this.strokeWidth = w;
 
-    snap(v){
+                        document
+                            .getElementById(
+                                "strokeWidthValue"
+                            )
+                            .textContent = w;
 
-        if(!this.snap) return v;
+                        // 選択中のオブジェクトにも反映
+                        document
+                            .getElementById(
+                                "propWidth"
+                            )
+                            .value = w;
 
-        return Math.round(v/this.gridSize)*this.gridSize;
+                        this.applyProperties();
 
-    },
+                    };
 
-    point(clientX,clientY){
+                document
+                    .getElementById("propColor")
+                    .oninput = e => {
+                        this.strokeColor =
+                            e.target.value;
+                        this.applyProperties();
+                    };
 
-        const r=SVG.getBoundingClientRect();
+                document
+                    .getElementById("strokeColor")
+                    .oninput = e => {
 
-        return {
+                        this.strokeColor =
+                            e.target.value;
 
-            x:(clientX-r.left)/this.zoomLevel,
-            y:(clientY-r.top)/this.zoomLevel
+                        document
+                            .getElementById(
+                                "propColor"
+                            )
+                            .value =
+                            e.target.value;
 
-        };
+                        this.applyProperties();
 
-    },
+                    };
 
-    /* ========================================================
-       TOOL
-    ======================================================== */
+                document
+                    .getElementById("strokeDashed")
+                    .onchange = e => {
 
-    bindTools(){
+                        this.dashed =
+                            e.target.checked;
 
-        document
-            .querySelectorAll("[data-tool]")
-            .forEach(btn=>{
+                        document
+                            .getElementById(
+                                "propDashed"
+                            )
+                            .checked =
+                            this.dashed;
 
-                btn.addEventListener("click",()=>{
+                    };
 
-                    this.setTool(
-                        btn.dataset.tool
+                document
+                    .getElementById("propDashed")
+                    .onchange = e => {
+
+                        this.applyProperties();
+
+                        // 左パネルにも同期
+                        document
+                            .getElementById(
+                                "strokeDashed"
+                            )
+                            .checked =
+                            e.target.checked;
+
+                    };
+
+                document
+                    .getElementById("propWidth")
+                    .oninput = e => {
+
+                        document
+                            .getElementById(
+                                "strokeWidth"
+                            )
+                            .value =
+                            e.target.value;
+
+                        document
+                            .getElementById(
+                                "strokeWidthValue"
+                            )
+                            .textContent =
+                            e.target.value;
+
+                        this.applyProperties();
+
+                    };
+
+            },
+
+            /* ========================================================
+               POINTER EVENTS
+            ======================================================== */
+
+            bindCanvas() {
+
+                VIEW.addEventListener(
+                    "pointerdown",
+                    e => this.pointerDown(e),
+                    { passive: false }
+                );
+
+                VIEW.addEventListener(
+                    "pointermove",
+                    e => this.pointerMove(e),
+                    { passive: false }
+                );
+
+                VIEW.addEventListener(
+                    "pointerup",
+                    e => this.pointerUp(e),
+                    { passive: false }
+                );
+
+                VIEW.addEventListener(
+                    "pointercancel",
+                    e => this.pointerUp(e),
+                    { passive: false }
+                );
+
+                VIEW.addEventListener(
+                    "wheel",
+                    e => {
+
+                        if (!e.ctrlKey) {
+
+                            e.preventDefault();
+
+                            const factor =
+                                e.deltaY < 0
+                                    ? 1.1
+                                    : .9;
+
+                            this.zoomAt(
+                                e.clientX,
+                                e.clientY,
+                                this.zoomLevel * factor
+                            );
+
+                        }
+
+                    },
+                    { passive: false }
+                );
+
+                VIEW.addEventListener(
+                    "contextmenu",
+                    e => {
+                        e.preventDefault();
+                        this.showContext(
+                            e.clientX,
+                            e.clientY,
+                            e.target
+                        );
+                    }
+                );
+
+            },
+
+            pointerDown(e) {
+
+                e.preventDefault();
+
+                this.pointers.set(
+                    e.pointerId,
+                    {
+                        x: e.clientX,
+                        y: e.clientY
+                    }
+                );
+
+                try {
+                    VIEW.setPointerCapture(
+                        e.pointerId
+                    );
+                } catch (_) { }
+
+                if (this.pointers.size >= 2) {
+
+                    this.cancelLongPress();
+
+                    const p = this.twoPoints();
+
+                    this.pinchDistance =
+                        this.distance(p[0], p[1]);
+
+                    this.pinchCenter =
+                        this.centerPoint(p[0], p[1]);
+
+                    this.dragging = null;
+
+                    return;
+
+                }
+
+                const p = this.point(
+                    e.clientX,
+                    e.clientY
+                );
+
+                this.updateStatus(p);
+
+                // パン: 中ボタン、または選択ツールで空白をクリック
+                const isMiddle = e.button === 1;
+
+                if (
+                    isMiddle ||
+                    (
+                        this.tool === "select" &&
+                        !e.target.closest(".object")
+                    )
+                ) {
+
+                    this.panning = {
+                        x: e.clientX,
+                        y: e.clientY,
+                        left: VIEW.scrollLeft,
+                        top: VIEW.scrollTop
+                    };
+
+                    this.cancelLongPress();
+
+                    return;
+
+                }
+
+                if (
+                    this.tool === "select" &&
+                    e.target.closest(".object")
+                ) {
+
+                    this.selectPointerDown(
+                        e,
+                        e.target.closest(".object")
                     );
 
-                });
-
-            });
-
-    },
-
-    setTool(tool){
-
-        this.tool=tool;
-
-        document
-            .querySelectorAll("[data-tool]")
-            .forEach(b=>{
-                b.classList.toggle(
-                    "active",
-                    b.dataset.tool===tool
-                );
-            });
-
-        PREVIEW.innerHTML="";
-
-    },
-
-    /* ========================================================
-       CONTROLS
-    ======================================================== */
-
-    bindControls(){
-
-        document
-            .getElementById("gridCheck")
-            .onchange=e=>{
-
-                this.gridVisible=e.target.checked;
-
-                GRID.style.display=
-                    this.gridVisible
-                    ?"block"
-                    :"none";
-
-            };
-
-        document
-            .getElementById("snapCheck")
-            .onchange=e=>{
-                this.snap=e.target.checked;
-            };
-
-        document
-            .getElementById("gridSize")
-            .onchange=e=>{
-
-                this.gridSize=
-                    Number(e.target.value);
-
-                GRID.innerHTML="";
-
-                const p=this.el("pattern",{
-                    id:"gridPattern",
-                    width:this.gridSize,
-                    height:this.gridSize,
-                    patternUnits:"userSpaceOnUse"
-                });
-
-                const path=this.el("path",{
-                    d:
-                    `M${this.gridSize} 0H0V${this.gridSize}`,
-                    fill:"none",
-                    stroke:"#dfe3e8",
-                    "stroke-width":"1"
-                });
-
-                p.appendChild(path);
-
-                SVG.querySelector("defs")
-                    .appendChild(p);
-
-                GRID.setAttribute(
-                    "fill",
-                    `url(#${p.id})`
-                );
-
-            };
-
-document
-            .getElementById("strokeWidth")
-            .oninput=e=>{
-
-                const w=e.target.value;
-
-                document
-                    .getElementById(
-                        "strokeWidthValue"
-                    )
-                    .textContent=w;
-
-                // 選択中のオブジェクトにも反映
-                document
-                    .getElementById(
-                        "propWidth"
-                    )
-                    .value=w;
-
-                this.applyProperties();
-
-            };
-
-        document
-            .getElementById("propColor")
-            .oninput=e=>{
-                this.applyProperties();
-            };
-
-        document
-            .getElementById("strokeColor")
-            .oninput=e=>{
-
-                document
-                    .getElementById(
-                        "propColor"
-                    )
-                    .value=
-                    e.target.value;
-
-                this.applyProperties();
-
-            };
-
-        document
-            .getElementById("propWidth")
-            .oninput=e=>{
-
-                document
-                    .getElementById(
-                        "strokeWidth"
-                    )
-                    .value=
-                    e.target.value;
-
-                document
-                    .getElementById(
-                        "strokeWidthValue"
-                    )
-                    .textContent=
-                    e.target.value;
-
-                this.applyProperties();
-
-            };
-
-    },
-
-    /* ========================================================
-       POINTER EVENTS
-    ======================================================== */
-
-    bindCanvas(){
-
-        VIEW.addEventListener(
-            "pointerdown",
-            e=>this.pointerDown(e),
-            {passive:false}
-        );
-
-        VIEW.addEventListener(
-            "pointermove",
-            e=>this.pointerMove(e),
-            {passive:false}
-        );
-
-        VIEW.addEventListener(
-            "pointerup",
-            e=>this.pointerUp(e),
-            {passive:false}
-        );
-
-        VIEW.addEventListener(
-            "pointercancel",
-            e=>this.pointerUp(e),
-            {passive:false}
-        );
-
-        VIEW.addEventListener(
-            "wheel",
-            e=>{
-
-                if(!e.ctrlKey){
-
-                    e.preventDefault();
-
-                    const factor=
-                        e.deltaY<0
-                        ?1.1
-                        :.9;
-
-                    this.zoomAt(
-                        e.clientX,
-                        e.clientY,
-                        this.zoomLevel*factor
+                    this.startLongPress(
+                        e,
+                        e.target.closest(".object")
                     );
+
+                    return;
+
+                }
+
+                this.cancelLongPress();
+
+                switch (this.tool) {
+
+                    case "line":
+                        this.startLine(p);
+                        break;
+
+                    case "polyline":
+                        this.startPolyline(p);
+                        break;
+
+                    case "curve":
+                        this.startCurve(p);
+                        break;
+
+                    case "pointL":
+                        this.addPoint(p, false);
+                        break;
+
+                    case "pointR":
+                        this.addPoint(p, true);
+                        break;
+
+                    case "scissors":
+                        this.addScissors(p);
+                        break;
+
+                    case "doubleSlip":
+                        this.addDoubleSlip(p);
+                        break;
+
+                    case "platform":
+                        this.addPlatform(p);
+                        break;
+
+                    case "buffer":
+                        this.addBuffer(p);
+                        break;
+
+                    case "text":
+                        this.addText(p);
+                        break;
 
                 }
 
             },
-            {passive:false}
-        );
 
-        VIEW.addEventListener(
-            "contextmenu",
-            e=>{
-                e.preventDefault();
-                this.showContext(
-                    e.clientX,
-                    e.clientY,
-                    e.target
-                );
-            }
-        );
+            pointerMove(e) {
 
-    },
-
-    pointerDown(e){
-
-        e.preventDefault();
-
-        this.pointers.set(
-            e.pointerId,
-            {
-                x:e.clientX,
-                y:e.clientY
-            }
-        );
-
-        try{
-            VIEW.setPointerCapture(
-                e.pointerId
-            );
-        }catch(_){}
-
-        if(this.pointers.size>=2){
-
-            this.cancelLongPress();
-
-            const p=this.twoPoints();
-
-            this.pinchDistance=
-                this.distance(p[0],p[1]);
-
-            this.pinchCenter=
-                this.centerPoint(p[0],p[1]);
-
-            this.dragging=null;
-
-            return;
-
-        }
-
-        const p=this.point(
-            e.clientX,
-            e.clientY
-        );
-
-        this.updateStatus(p);
-
-        // パン: 中ボタン、または選択ツールで空白をクリック
-        const isMiddle=e.button===1;
-
-        if(
-            isMiddle ||
-            (
-                this.tool==="select" &&
-                !e.target.closest(".object")
-            )
-        ){
-
-            this.panning={
-                x:e.clientX,
-                y:e.clientY,
-                left:VIEW.scrollLeft,
-                top:VIEW.scrollTop
-            };
-
-            this.cancelLongPress();
-
-            return;
-
-        }
-
-        if(
-            this.tool==="select" &&
-            e.target.closest(".object")
-        ){
-
-            this.selectPointerDown(
-                e,
-                e.target.closest(".object")
-            );
-
-            this.startLongPress(
-                e,
-                e.target.closest(".object")
-            );
-
-            return;
-
-        }
-
-        this.cancelLongPress();
-
-        switch(this.tool){
-
-            case "line":
-                this.startLine(p);
-                break;
-
-            case "polyline":
-                this.startPolyline(p);
-                break;
-
-            case "curve":
-                this.startCurve(p);
-                break;
-
-            case "pointL":
-                this.addPoint(p,false);
-                break;
-
-            case "pointR":
-                this.addPoint(p,true);
-                break;
-
-            case "scissors":
-                this.addScissors(p);
-                break;
-
-            case "doubleSlip":
-                this.addDoubleSlip(p);
-                break;
-
-            case "platform":
-                this.addPlatform(p);
-                break;
-
-            case "buffer":
-                this.addBuffer(p);
-                break;
-
-            case "text":
-                this.addText(p);
-                break;
-
-        }
-
-    },
-
-    pointerMove(e){
-
-        if(!this.pointers.has(e.pointerId))
-            return;
-
-        this.pointers.set(
-            e.pointerId,
-            {
-                x:e.clientX,
-                y:e.clientY
-            }
-        );
-
-        if(this.pointers.size>=2){
-
-            this.cancelLongPress();
-
-            const p=this.twoPoints();
-
-            const distance=
-                this.distance(p[0],p[1]);
-
-            const center=
-                this.centerPoint(p[0],p[1]);
-
-            if(this.pinchDistance){
-
-                const factor=
-                    distance/
-                    this.pinchDistance;
-
-                if(Math.abs(factor-1)>.002){
-
-                    this.zoomAt(
-                        center.x,
-                        center.y,
-                        this.zoomLevel*factor
-                    );
-
-                }
-
-            }
-
-            if(this.pinchCenter){
-
-                const dx=
-                    center.x-
-                    this.pinchCenter.x;
-
-                const dy=
-                    center.y-
-                    this.pinchCenter.y;
-
-                VIEW.scrollLeft-=dx;
-                VIEW.scrollTop-=dy;
-
-            }
-
-            this.pinchDistance=distance;
-            this.pinchCenter=center;
-
-            return;
-
-        }
-
-const p=this.point(
-            e.clientX,
-            e.clientY
-        );
-
-        this.updateStatus(p);
-
-        if(this.panning){
-
-            VIEW.scrollLeft=
-                this.panning.left-
-                (e.clientX-this.panning.x);
-
-            VIEW.scrollTop=
-                this.panning.top-
-                (e.clientY-this.panning.y);
-
-            return;
-
-        }
-
-        if(this.dragging){
-
-            this.moveSelected(
-                p.x,
-                p.y
-            );
-
-            return;
-
-        }
-
-        switch(this.tool){
-
-            case "line":
-                this.previewLine(p);
-                break;
-
-            case "curve":
-                this.previewCurve(p);
-                break;
-
-            case "polyline":
-                this.previewPolyline(p);
-                break;
-
-        }
-
-    },
-
-    pointerUp(e){
-
-        this.cancelLongPress();
-
-        this.pointers.delete(
-            e.pointerId
-        );
-
-        if(this.pointers.size<2){
-
-            this.pinchDistance=0;
-            this.pinchCenter=null;
-
-        }
-
-        if(this.dragging){
-
-            this.dragging=null;
-            this.pushHistory();
-
-        }
-
-        if(this.panning){
-
-            this.panning=null;
-
-        }
-
-        const p=this.point(
-            e.clientX,
-            e.clientY
-        );
-
-        switch(this.tool){
-
-            case "line":
-                this.finishLine(p);
-                break;
-
-            case "curve":
-                this.finishCurve(p);
-                break;
-
-            case "polyline":
-                break;
-
-        }
-
-        try{
-            VIEW.releasePointerCapture(
-                e.pointerId
-            );
-        }catch(_){}
-
-    },
-
-    /* ========================================================
-       LINE
-    ======================================================== */
-
-    startLine(p){
-
-        this.drawing={
-            type:"line",
-            x:this.snap(p.x),
-            y:this.snap(p.y)
-        };
-
-        this.previewLine(p);
-
-    },
-
-    previewLine(p){
-
-        if(!this.drawing)
-            return;
-
-        PREVIEW.innerHTML="";
-
-        const x=this.snap(p.x);
-        const y=this.snap(p.y);
-
-        const line=this.el("line",{
-            x1:this.drawing.x,
-            y1:this.drawing.y,
-            x2:x,
-            y2:y,
-            stroke:"#1976d2",
-            "stroke-width":"3",
-            "stroke-dasharray":"8 6",
-            fill:"none"
-        });
-
-        PREVIEW.appendChild(line);
-
-    },
-
-    finishLine(p){
-
-        if(!this.drawing)
-            return;
-
-        const x=this.snap(p.x);
-        const y=this.snap(p.y);
-
-        if(
-            Math.hypot(
-                x-this.drawing.x,
-                y-this.drawing.y
-            )<5
-        ){
-
-            this.drawing=null;
-            PREVIEW.innerHTML="";
-            return;
-
-        }
-
-        this.createLine(
-            this.drawing.x,
-            this.drawing.y,
-            x,
-            y
-        );
-
-        this.drawing=null;
-        PREVIEW.innerHTML="";
-
-        this.pushHistory();
-
-    },
-
-    createLine(x1,y1,x2,y2){
-
-        const g=this.el("g",{
-            class:"object"
-        });
-
-        const line=this.el("line",{
-            class:"track",
-            x1,y1,x2,y2
-        });
-
-        g.appendChild(line);
-
-        this.addObject(
-            g,
-            "line"
-        );
-
-    },
-
-    /* ========================================================
-       POLYLINE
-    ======================================================== */
-
-    startPolyline(p){
-
-        this.drawing={
-            type:"polyline",
-            points:[
-                {
-                    x:this.snap(p.x),
-                    y:this.snap(p.y)
-                }
-            ]
-        };
-
-        this.previewPolyline(p);
-
-    },
-
-    previewPolyline(p){
-
-        if(!this.drawing)
-            return;
-
-        const points=[
-            ...this.drawing.points,
-            {
-                x:this.snap(p.x),
-                y:this.snap(p.y)
-            }
-        ];
-
-        PREVIEW.innerHTML="";
-
-        const poly=this.el(
-            "polyline",
-            {
-                points:
-                    points
-                    .map(q=>`${q.x},${q.y}`)
-                    .join(" "),
-                class:"track",
-                stroke:"#1976d2",
-                "stroke-dasharray":"8 6"
-            }
-        );
-
-        PREVIEW.appendChild(poly);
-
-    },
-
-    /* ========================================================
-       CURVE
-    ======================================================== */
-
-    startCurve(p){
-
-        this.drawing={
-            type:"curve",
-            x:this.snap(p.x),
-            y:this.snap(p.y)
-        };
-
-    },
-
-    previewCurve(p){
-
-        if(!this.drawing)
-            return;
-
-        PREVIEW.innerHTML="";
-
-        const x=this.snap(p.x);
-        const y=this.snap(p.y);
-
-        const cx=
-            (this.drawing.x+x)/2;
-
-        const cy=
-            (this.drawing.y+y)/2-80;
-
-        const path=this.el("path",{
-            d:
-            `M${this.drawing.x} ${this.drawing.y}
-             Q${cx} ${cy} ${x} ${y}`,
-            fill:"none",
-            stroke:"#1976d2",
-            "stroke-width":"3",
-            "stroke-dasharray":"8 6"
-        });
-
-        PREVIEW.appendChild(path);
-
-    },
-
-    finishCurve(p){
-
-        if(!this.drawing)
-            return;
-
-        const x=this.snap(p.x);
-        const y=this.snap(p.y);
-
-        const cx=
-            (this.drawing.x+x)/2;
-
-        const cy=
-            (this.drawing.y+y)/2-80;
-
-        const g=this.el("g",{
-            class:"object"
-        });
-
-        const path=this.el("path",{
-            class:"track",
-            d:
-            `M${this.drawing.x} ${this.drawing.y}
-             Q${cx} ${cy} ${x} ${y}`
-        });
-
-        g.appendChild(path);
-
-        this.addObject(
-            g,
-            "curve"
-        );
-
-        this.drawing=null;
-        PREVIEW.innerHTML="";
-
-        this.pushHistory();
-
-    },
-
-    /* ========================================================
-       POINT
-    ======================================================== */
-
-    addPoint(p,right){
-
-        const x=this.snap(p.x);
-        const y=this.snap(p.y);
-
-        const dir=right?1:-1;
-
-        const g=this.el("g",{
-            class:"object"
-        });
-
-        const main=this.el("line",{
-            class:"track",
-            x1:x-70,
-            y1:y,
-            x2:x+70,
-            y2:y
-        });
-
-        const branch=this.el("path",{
-            class:"track",
-            d:
-            `M${x-20*dir} ${y}
-             L${x+45*dir} ${y-55}`
-        });
-
-        const joint=this.el("circle",{
-            cx:x-20*dir,
-            cy:y,
-            r:5,
-            fill:"#111"
-        });
-
-        g.append(
-            main,
-            branch,
-            joint
-        );
-
-        this.addObject(
-            g,
-            right
-                ?"pointR"
-                :"pointL"
-        );
-
-        this.pushHistory();
-
-    },
-
-    /* ========================================================
-       DOUBLE SLIP SWITCH
-    ======================================================== */
-
-    addDoubleSlip(p){
-
-        const x=this.snap(p.x);
-        const y=this.snap(p.y);
-
-        const g=this.el("g",{
-            class:"object"
-        });
-
-        const h=this.gridSize;
-
-        const top=this.el("line",{
-            class:"track",
-            x1:x-100,
-            y1:y-h,
-            x2:x+100,
-            y2:y-h
-        });
-
-        const bottom=this.el("line",{
-            class:"track",
-            x1:x-100,
-            y1:y+h,
-            x2:x+100,
-            y2:y+h
-        });
-
-        const diagA=this.el("line",{
-            class:"track",
-            x1:x-60,
-            y1:y-h,
-            x2:x+60,
-            y2:y+h
-        });
-
-        const diagB=this.el("line",{
-            class:"track",
-            x1:x-60,
-            y1:y+h,
-            x2:x+60,
-            y2:y-h
-        });
-
-        g.append(
-            top,
-            bottom,
-            diagA,
-            diagB
-        );
-
-        this.addObject(
-            g,
-            "doubleSlip"
-        );
-
-        this.pushHistory();
-
-    },
-
-    /* ========================================================
-       SCISSORS
-    ======================================================== */
-
-    addScissors(p){
-
-        const x=this.snap(p.x);
-        const y=this.snap(p.y);
-
-        const g=this.el("g",{
-            class:"object"
-        });
-
-        const h=this.gridSize;
-
-        const top=this.el("line",{
-            class:"track",
-            x1:x-90,
-            y1:y-h,
-            x2:x+90,
-            y2:y-h
-        });
-
-        const bottom=this.el("line",{
-            class:"track",
-            x1:x-90,
-            y1:y+h,
-            x2:x+90,
-            y2:y+h
-        });
-
-        const a=this.el("path",{
-            class:"track",
-            d:
-            `M${x-55} ${y-h}
-             L${x+25} ${y+h}`
-        });
-
-        const b=this.el("path",{
-            class:"track",
-            d:
-            `M${x-55} ${y+h}
-             L${x+25} ${y-h}`
-        });
-
-        g.append(
-            top,
-            bottom,
-            a,
-            b
-        );
-
-        this.addObject(
-            g,
-            "scissors"
-        );
-
-        this.pushHistory();
-
-    },
-
-    /* ========================================================
-       PLATFORM
-    ======================================================== */
-
-    addPlatform(p){
-
-        const x=this.snap(p.x);
-        const y=this.snap(p.y);
-
-        const g=this.el("g",{
-            class:"object"
-        });
-
-        const h=this.gridSize;
-
-        const r=this.el("rect",{
-            class:"platform",
-            x:x-90,
-            y:y-h/2,
-            width:180,
-            height:h,
-            fill:"none"
-        });
-
-        g.appendChild(r);
-
-        this.addObject(
-            g,
-            "platform"
-        );
-
-        this.pushHistory();
-
-    },
-
-    /* ========================================================
-       BUFFER
-       (線路終端に垂直・終端に接した短い線)
-    ======================================================== */
-
-    addBuffer(p){
-
-        const x=this.snap(p.x);
-        const y=this.snap(p.y);
-
-        // 最寄りの線路オブジェクトを探す
-        let best=null;
-        let bestDist=Infinity;
-        let bestType=null;
-
-        this.objects.forEach(o=>{
-
-            if(
-                o.dataset.type==="buffer" ||
-                o.dataset.type==="text" ||
-                o.dataset.type==="platform"
-            )
-                return;
-
-            const track=
-                o.querySelector(
-                    "line.track,path.track"
-                );
-
-            if(!track) return;
-
-            // オブジェクトの変換(移動)を考慮
-            const tr=o.getAttribute("transform")||"";
-            const m=tr.match(
-                /translate\(\s*([-\d.]+)[ ,]([-\d.]+)\s*\)/
-            );
-
-            const ox=m?Number(m[1]):0;
-            const oy=m?Number(m[2]):0;
-
-            // 線路の端点を収集
-            const ends=[];
-
-            if(track.tagName==="line"){
-
-                ends.push([
-                    ox+Number(track.getAttribute("x1")),
-                    oy+Number(track.getAttribute("y1"))
-                ]);
-
-                ends.push([
-                    ox+Number(track.getAttribute("x2")),
-                    oy+Number(track.getAttribute("y2"))
-                ]);
-
-            }else{
-
-                // path: 始点・終点から概算
-                const d=track.getAttribute("d")||"";
-
-                const nums=d.match(
-                    /[-+]?[0-9]*\.?[0-9]+/g
-                )||[];
-
-                if(nums.length>=4){
-
-                    const x0=ox+Number(nums[0]);
-                    const y0=oy+Number(nums[1]);
-
-                    // 終点は最後の2数(コマンド混じりを簡易取得)
-                    let xe=x0;
-                    let ye=y0;
-
-                    if(nums.length>=2){
-
-                        xe=ox+Number(
-                            nums[nums.length-2]
-                        );
-
-                        ye=oy+Number(
-                            nums[nums.length-1]
-                        );
-
-                    }
-
-                    ends.push([x0,y0]);
-
-                    if(
-                        Math.abs(xe-x0)>.01 ||
-                        Math.abs(ye-y0)>.01
-                    ){
-
-                        ends.push([xe,ye]);
-
-                    }
-
-                }
-
-            }
-
-            ends.forEach((p,i)=>{
-
-                const d=Math.hypot(
-                    p[0]-x,
-                    p[1]-y
-                );
-
-                if(d>=bestDist)
+                if (!this.pointers.has(e.pointerId))
                     return;
 
-                bestDist=d;
+                this.pointers.set(
+                    e.pointerId,
+                    {
+                        x: e.clientX,
+                        y: e.clientY
+                    }
+                );
 
-                // 線路の向きは端点ペアから推定
-                const other=
-                    ends[(i+1)%ends.length];
+                if (this.pointers.size >= 2) {
 
-                best={
-                    ex:p[0],
-                    ey:p[1],
-                    dx:p[0]-other[0],
-                    dy:p[1]-other[1]
-                };
+                    this.cancelLongPress();
 
-            });
+                    const p = this.twoPoints();
 
-        });
+                    const distance =
+                        this.distance(p[0], p[1]);
 
-        const g=this.el("g",{
-            class:"object"
-        });
+                    const center =
+                        this.centerPoint(p[0], p[1]);
 
-        // 線が1本もない場合はX形の簡易車止めを描く
-        const len=this.snap(
-            Math.max(18,this.gridSize)
-        );
+                    if (this.pinchDistance) {
 
-        if(best){
+                        const factor =
+                            distance /
+                            this.pinchDistance;
 
-            const L=Math.hypot(
-                best.dx,
-                best.dy
-            )||1;
+                        if (Math.abs(factor - 1) > .002) {
 
-            // 線路に垂直な方向
-            const px=-best.dy/L;
-            const py=best.dx/L;
+                            this.zoomAt(
+                                center.x,
+                                center.y,
+                                this.zoomLevel * factor
+                            );
 
-            const stretch=Math.min(
-                len,
-                Math.hypot(x-best.ex,y-best.ey)
-            );
-
-            const line=this.el("line",{
-                class:"track",
-                x1:best.ex+px*stretch*.3,
-                y1:best.ey+py*stretch*.3,
-                x2:best.ex+px*stretch,
-                y2:best.ey+py*stretch
-            });
-
-            g.appendChild(line);
-
-        }else{
-
-            const a=this.el("line",{
-                class:"track",
-                x1:x-len,
-                y1:y,
-                x2:x+len,
-                y2:y
-            });
-
-            g.appendChild(a);
-
-        }
-
-        this.addObject(
-            g,
-            "buffer"
-        );
-
-        this.pushHistory();
-
-    },
-
-    /* ========================================================
-       TEXT
-    ======================================================== */
-
-    addText(p){
-
-        const value=
-            prompt(
-                "表示する文字を入力してください"
-            );
-
-        if(
-            value===null ||
-            value===""
-        )
-            return;
-
-        const x=this.snap(p.x);
-        const y=this.snap(p.y);
-
-        const g=this.el("g",{
-            class:"object"
-        });
-
-        const text=this.el("text",{
-            class:"diagram-text",
-            x,
-            y
-        });
-
-        text.textContent=value;
-
-        g.appendChild(text);
-
-        this.addObject(
-            g,
-            "text"
-        );
-
-        this.pushHistory();
-
-    },
-
-    /* ========================================================
-       OBJECT MANAGEMENT
-    ======================================================== */
-
-    addObject(g,type){
-
-        g.dataset.type=type;
-
-        g.dataset.id=
-            crypto.randomUUID
-            ?crypto.randomUUID()
-            :String(Date.now())+
-             Math.random();
-
-        OBJECTS.appendChild(g);
-
-        this.objects.push(g);
-
-        g.addEventListener(
-            "dblclick",
-            e=>{
-
-                e.stopPropagation();
-
-                if(type==="text"){
-
-                    const text=
-                        g.querySelector(
-                            "text"
-                        );
-
-                    const value=
-                        prompt(
-                            "文字を編集",
-                            text.textContent
-                        );
-
-                    if(value!==null){
-
-                        this.pushHistory();
-
-                        text.textContent=
-                            value;
-
-                        this.pushHistory();
+                        }
 
                     }
 
+                    if (this.pinchCenter) {
+
+                        const dx =
+                            center.x -
+                            this.pinchCenter.x;
+
+                        const dy =
+                            center.y -
+                            this.pinchCenter.y;
+
+                        VIEW.scrollLeft -= dx;
+                        VIEW.scrollTop -= dy;
+
+                    }
+
+                    this.pinchDistance = distance;
+                    this.pinchCenter = center;
+
+                    return;
+
                 }
 
-            }
-        );
-
-        this.updateStatus();
-
-    },
-
-    /* ========================================================
-       SELECTION
-    ======================================================== */
-
-    selectPointerDown(e,g){
-
-        const multi=
-            e.shiftKey ||
-            e.ctrlKey ||
-            e.metaKey;
-
-        if(!multi){
-
-            this.clearSelection();
-
-        }
-
-        if(
-            this.selected.includes(g)
-        ){
-
-            if(multi){
-
-                this.selected=
-                    this.selected.filter(
-                        x=>x!==g
-                    );
-
-                g.classList.remove(
-                    "selected"
+                const p = this.point(
+                    e.clientX,
+                    e.clientY
                 );
 
-            }
+                this.updateStatus(p);
 
-        }else{
+                if (this.panning) {
 
-            this.selected.push(g);
+                    VIEW.scrollLeft =
+                        this.panning.left -
+                        (e.clientX - this.panning.x);
 
-            g.classList.add(
-                "selected"
-            );
+                    VIEW.scrollTop =
+                        this.panning.top -
+                        (e.clientY - this.panning.y);
 
-        }
+                    return;
 
-        if(
-            this.selected.length
-        ){
+                }
 
-            const p=this.point(
-                e.clientX,
-                e.clientY
-            );
+                if (this.dragging) {
 
-            this.dragging={
-                x:p.x,
-                y:p.y,
-                snapX:this.snap(p.x),
-                snapY:this.snap(p.y),
-                originals:
-                    this.selected.map(
-                        o=>({
-                            el:o,
-                            transform:
-                                o.getAttribute(
-                                    "transform"
-                                )
-                        })
+                    this.moveSelected(
+                        p.x,
+                        p.y
+                    );
+
+                    return;
+
+                }
+
+                switch (this.tool) {
+
+                    case "line":
+                        this.previewLine(p);
+                        break;
+
+                    case "curve":
+                        this.previewCurve(p);
+                        break;
+
+                    case "polyline":
+                        this.previewPolyline(p);
+                        break;
+
+                }
+
+            },
+
+            pointerUp(e) {
+
+                this.cancelLongPress();
+
+                this.pointers.delete(
+                    e.pointerId
+                );
+
+                if (this.pointers.size < 2) {
+
+                    this.pinchDistance = 0;
+                    this.pinchCenter = null;
+
+                }
+
+                if (this.dragging) {
+
+                    this.dragging = null;
+                    this.pushHistory();
+
+                }
+
+                if (this.panning) {
+
+                    this.panning = null;
+
+                }
+
+                const p = this.point(
+                    e.clientX,
+                    e.clientY
+                );
+
+                switch (this.tool) {
+
+                    case "line":
+                        this.finishLine(p);
+                        break;
+
+                    case "curve":
+                        this.finishCurve(p);
+                        break;
+
+                    case "polyline":
+                        break;
+
+                }
+
+                try {
+                    VIEW.releasePointerCapture(
+                        e.pointerId
+                    );
+                } catch (_) { }
+
+            },
+
+            /* ========================================================
+               LINE
+            ======================================================== */
+
+            startLine(p) {
+
+                this.drawing = {
+                    type: "line",
+                    x: this.snap(p.x),
+                    y: this.snap(p.y)
+                };
+
+                this.previewLine(p);
+
+            },
+
+            previewLine(p) {
+
+                if (!this.drawing)
+                    return;
+
+                PREVIEW.innerHTML = "";
+
+                const x = this.snap(p.x);
+                const y = this.snap(p.y);
+
+                const line = this.el("line", {
+                    x1: this.drawing.x,
+                    y1: this.drawing.y,
+                    x2: x,
+                    y2: y,
+                    stroke: "#1976d2",
+                    "stroke-width": "3",
+                    "stroke-dasharray": "8 6",
+                    fill: "none"
+                });
+
+                PREVIEW.appendChild(line);
+
+            },
+
+            finishLine(p) {
+
+                if (!this.drawing)
+                    return;
+
+                const x = this.snap(p.x);
+                const y = this.snap(p.y);
+
+                if (
+                    Math.hypot(
+                        x - this.drawing.x,
+                        y - this.drawing.y
+                    ) < 5
+                ) {
+
+                    this.drawing = null;
+                    PREVIEW.innerHTML = "";
+                    return;
+
+                }
+
+                this.createLine(
+                    this.drawing.x,
+                    this.drawing.y,
+                    x,
+                    y
+                );
+
+                this.drawing = null;
+                PREVIEW.innerHTML = "";
+
+                this.pushHistory();
+
+            },
+
+            createLine(x1, y1, x2, y2) {
+
+                const g = this.el("g", {
+                    class: "object"
+                });
+
+                const line = this.el("line", {
+                    class: "track",
+                    x1, y1, x2, y2
+                });
+
+                g.appendChild(line);
+
+                this.addObject(
+                    g,
+                    "line"
+                );
+
+            },
+
+            /* ========================================================
+               POLYLINE
+            ======================================================== */
+
+            startPolyline(p) {
+
+                this.drawing = {
+                    type: "polyline",
+                    points: [
+                        {
+                            x: this.snap(p.x),
+                            y: this.snap(p.y)
+                        }
+                    ]
+                };
+
+                this.previewPolyline(p);
+
+            },
+
+            previewPolyline(p) {
+
+                if (!this.drawing)
+                    return;
+
+                const points = [
+                    ...this.drawing.points,
+                    {
+                        x: this.snap(p.x),
+                        y: this.snap(p.y)
+                    }
+                ];
+
+                PREVIEW.innerHTML = "";
+
+                const poly = this.el(
+                    "polyline",
+                    {
+                        points:
+                            points
+                                .map(q => `${q.x},${q.y}`)
+                                .join(" "),
+                        class: "track",
+                        stroke: "#1976d2",
+                        "stroke-dasharray": "8 6"
+                    }
+                );
+
+                PREVIEW.appendChild(poly);
+
+            },
+
+            /* ========================================================
+               CURVE
+            ======================================================== */
+
+            startCurve(p) {
+
+                this.drawing = {
+                    type: "curve",
+                    x: this.snap(p.x),
+                    y: this.snap(p.y)
+                };
+
+            },
+
+            previewCurve(p) {
+
+                if (!this.drawing)
+                    return;
+
+                PREVIEW.innerHTML = "";
+
+                const x = this.snap(p.x);
+                const y = this.snap(p.y);
+
+                const cx =
+                    (this.drawing.x + x) / 2;
+
+                const cy =
+                    (this.drawing.y + y) / 2 - 80;
+
+                const path = this.el("path", {
+                    d:
+                        `M${this.drawing.x} ${this.drawing.y}
+             Q${cx} ${cy} ${x} ${y}`,
+                    fill: "none",
+                    stroke: "#1976d2",
+                    "stroke-width": "3",
+                    "stroke-dasharray": "8 6"
+                });
+
+                PREVIEW.appendChild(path);
+
+            },
+
+            finishCurve(p) {
+
+                if (!this.drawing)
+                    return;
+
+                const x = this.snap(p.x);
+                const y = this.snap(p.y);
+
+                const cx =
+                    (this.drawing.x + x) / 2;
+
+                const cy =
+                    (this.drawing.y + y) / 2 - 80;
+
+                const g = this.el("g", {
+                    class: "object"
+                });
+
+                const path = this.el("path", {
+                    class: "track",
+                    d:
+                        `M${this.drawing.x} ${this.drawing.y}
+             Q${cx} ${cy} ${x} ${y}`
+                });
+
+                g.appendChild(path);
+
+                this.addObject(
+                    g,
+                    "curve"
+                );
+
+                this.drawing = null;
+                PREVIEW.innerHTML = "";
+
+                this.pushHistory();
+
+            },
+
+            /* ========================================================
+               POINT
+            ======================================================== */
+
+            addPoint(p, right) {
+
+                const x = this.snap(p.x);
+                const y = this.snap(p.y);
+
+                const dir = right ? 1 : -1;
+
+                const g = this.el("g", {
+                    class: "object"
+                });
+
+                const main = this.el("line", {
+                    class: "track",
+                    x1: x - 70,
+                    y1: y,
+                    x2: x + 70,
+                    y2: y
+                });
+
+                const branch = this.el("path", {
+                    class: "track",
+                    d:
+                        `M${x - 20 * dir} ${y}
+             L${x + 45 * dir} ${y - 55}`
+                });
+
+                const joint = this.el("circle", {
+                    cx: x - 20 * dir,
+                    cy: y,
+                    r: 5,
+                    fill: "#111"
+                });
+
+                g.append(
+                    main,
+                    branch,
+                    joint
+                );
+
+                this.addObject(
+                    g,
+                    right
+                        ? "pointR"
+                        : "pointL"
+                );
+
+                this.pushHistory();
+
+            },
+
+            /* ========================================================
+               DOUBLE SLIP SWITCH
+            ======================================================== */
+
+            addDoubleSlip(p) {
+
+                const x = this.snap(p.x);
+                const y = this.snap(p.y);
+
+                const g = this.el("g", {
+                    class: "object"
+                });
+
+                const h = this.gridSize;
+
+                const top = this.el("line", {
+                    class: "track",
+                    x1: x - 100,
+                    y1: y - h,
+                    x2: x + 100,
+                    y2: y - h
+                });
+
+                const bottom = this.el("line", {
+                    class: "track",
+                    x1: x - 100,
+                    y1: y + h,
+                    x2: x + 100,
+                    y2: y + h
+                });
+
+                const diagA = this.el("line", {
+                    class: "track",
+                    x1: x - 60,
+                    y1: y - h,
+                    x2: x + 60,
+                    y2: y + h
+                });
+
+                const diagB = this.el("line", {
+                    class: "track",
+                    x1: x - 60,
+                    y1: y + h,
+                    x2: x + 60,
+                    y2: y - h
+                });
+
+                g.append(
+                    top,
+                    bottom,
+                    diagA,
+                    diagB
+                );
+
+                this.addObject(
+                    g,
+                    "doubleSlip"
+                );
+
+                this.pushHistory();
+
+            },
+
+            /* ========================================================
+               SCISSORS
+            ======================================================== */
+
+            addScissors(p) {
+
+                const x = this.snap(p.x);
+                const y = this.snap(p.y);
+
+                const g = this.el("g", {
+                    class: "object"
+                });
+
+                const h = this.gridSize;
+
+                const top = this.el("line", {
+                    class: "track",
+                    x1: x - 90,
+                    y1: y - h,
+                    x2: x + 90,
+                    y2: y - h
+                });
+
+                const bottom = this.el("line", {
+                    class: "track",
+                    x1: x - 90,
+                    y1: y + h,
+                    x2: x + 90,
+                    y2: y + h
+                });
+
+                const a = this.el("path", {
+                    class: "track",
+                    d:
+                        `M${x - 55} ${y - h}
+             L${x + 25} ${y + h}`
+                });
+
+                const b = this.el("path", {
+                    class: "track",
+                    d:
+                        `M${x - 55} ${y + h}
+             L${x + 25} ${y - h}`
+                });
+
+                g.append(
+                    top,
+                    bottom,
+                    a,
+                    b
+                );
+
+                this.addObject(
+                    g,
+                    "scissors"
+                );
+
+                this.pushHistory();
+
+            },
+
+            /* ========================================================
+               PLATFORM
+            ======================================================== */
+
+            addPlatform(p) {
+
+                const x = this.snap(p.x);
+                const y = this.snap(p.y);
+
+                const g = this.el("g", {
+                    class: "object"
+                });
+
+                const h = this.gridSize;
+
+                const r = this.el("rect", {
+                    class: "platform",
+                    x: x - 90,
+                    y: y - h / 2,
+                    width: 180,
+                    height: h,
+                    fill: "none"
+                });
+
+                g.appendChild(r);
+
+                this.addObject(
+                    g,
+                    "platform"
+                );
+
+                this.pushHistory();
+
+            },
+
+            /* ========================================================
+               BUFFER
+               (線路終端に垂直・終端に接した短い線)
+            ======================================================== */
+
+            addBuffer(p) {
+
+                const x = this.snap(p.x);
+                const y = this.snap(p.y);
+
+                // 最寄りの線路オブジェクトを探す
+                let best = null;
+                let bestDist = Infinity;
+                let bestType = null;
+
+                this.objects.forEach(o => {
+
+                    if (
+                        o.dataset.type === "buffer" ||
+                        o.dataset.type === "text" ||
+                        o.dataset.type === "platform"
                     )
-            };
+                        return;
 
-            this.updateProperties();
+                    const track =
+                        o.querySelector(
+                            "line.track,path.track"
+                        );
 
-        }
+                    if (!track) return;
 
-        this.updateStatus();
-
-    },
-
-    clearSelection(){
-
-        this.selected.forEach(
-            g=>{
-                g.classList.remove(
-                    "selected"
-                );
-            }
-        );
-
-        this.selected=[];
-
-        this.updateStatus();
-
-    },
-
-    selectAll(){
-
-        this.clearSelection();
-
-        this.objects.forEach(
-            g=>{
-                g.classList.add(
-                    "selected"
-                );
-
-                this.selected.push(g);
-            }
-        );
-
-        this.updateProperties();
-        this.updateStatus();
-
-    },
-
-    /* ========================================================
-       MOVE
-    ======================================================== */
-
-    moveSelected(x,y){
-
-        if(!this.dragging)
-            return;
-
-// スナップ付きの新位置
-        const nx=this.snap(x);
-        const ny=this.snap(y);
-
-        const dx=
-            nx-this.dragging.snapX;
-
-        const dy=
-            ny-this.dragging.snapY;
-
-        if(
-            dx===0 &&
-            dy===0
-        )
-            return;
-
-        this.dragging.originals.forEach(
-            item=>{
-
-                let tx=0;
-                let ty=0;
-
-                const tr=
-                    item.transform;
-
-                const m=
-                    tr &&
-                    tr.match(
+                    // オブジェクトの変換(移動)を考慮
+                    const tr = o.getAttribute("transform") || "";
+                    const m = tr.match(
                         /translate\(\s*([-\d.]+)[ ,]([-\d.]+)\s*\)/
                     );
 
-                if(m){
+                    const ox = m ? Number(m[1]) : 0;
+                    const oy = m ? Number(m[2]) : 0;
 
-                    tx=Number(m[1]);
-                    ty=Number(m[2]);
+                    // 線路の端点を収集
+                    const ends = [];
 
-                }
+                    if (track.tagName === "line") {
 
-item.el.setAttribute(
-                    "transform",
-                    `translate(${tx+dx},${ty+dy})`
+                        ends.push([
+                            ox + Number(track.getAttribute("x1")),
+                            oy + Number(track.getAttribute("y1"))
+                        ]);
+
+                        ends.push([
+                            ox + Number(track.getAttribute("x2")),
+                            oy + Number(track.getAttribute("y2"))
+                        ]);
+
+                    } else {
+
+                        // path: 始点・終点から概算
+                        const d = track.getAttribute("d") || "";
+
+                        const nums = d.match(
+                            /[-+]?[0-9]*\.?[0-9]+/g
+                        ) || [];
+
+                        if (nums.length >= 4) {
+
+                            const x0 = ox + Number(nums[0]);
+                            const y0 = oy + Number(nums[1]);
+
+                            // 終点は最後の2数(コマンド混じりを簡易取得)
+                            let xe = x0;
+                            let ye = y0;
+
+                            if (nums.length >= 2) {
+
+                                xe = ox + Number(
+                                    nums[nums.length - 2]
+                                );
+
+                                ye = oy + Number(
+                                    nums[nums.length - 1]
+                                );
+
+                            }
+
+                            ends.push([x0, y0]);
+
+                            if (
+                                Math.abs(xe - x0) > .01 ||
+                                Math.abs(ye - y0) > .01
+                            ) {
+
+                                ends.push([xe, ye]);
+
+                            }
+
+                        }
+
+                    }
+
+                    ends.forEach((p, i) => {
+
+                        const d = Math.hypot(
+                            p[0] - x,
+                            p[1] - y
+                        );
+
+                        if (d >= bestDist)
+                            return;
+
+                        bestDist = d;
+
+                        // 線路の向きは端点ペアから推定
+                        const other =
+                            ends[(i + 1) % ends.length];
+
+                        best = {
+                            ex: p[0],
+                            ey: p[1],
+                            dx: p[0] - other[0],
+                            dy: p[1] - other[1]
+                        };
+
+                    });
+
+                });
+
+                const g = this.el("g", {
+                    class: "object"
+                });
+
+                // 線が1本もない場合はX形の簡易車止めを描く
+                const len = this.snap(
+                    Math.max(18, this.gridSize)
                 );
 
-            }
-        );
+                if (best) {
 
-        this.dragging.snapX=nx;
-        this.dragging.snapY=ny;
+                    const L = Math.hypot(
+                        best.dx,
+                        best.dy
+                    ) || 1;
 
-    },
+                    // 線路に垂直な方向
+                    const px = -best.dy / L;
+                    const py = best.dx / L;
 
-    /* ========================================================
-       COPY
-    ======================================================== */
-
-    copy(){
-
-        this.clipboard=
-            this.selected.map(
-                g=>g.cloneNode(true)
-            );
-
-        this.toast(
-            `${this.clipboard.length}個コピーしました`
-        );
-
-    },
-
-    paste(){
-
-        if(!this.clipboard.length)
-            return;
-
-        this.clearSelection();
-
-        this.clipboard.forEach(
-            clone=>{
-
-                const g=
-                    clone.cloneNode(true);
-
-                const old=
-                    g.getAttribute(
-                        "transform"
-                    )||"";
-
-                const m=
-                    old.match(
-                        /translate\(\s*([-\d.]+)[ ,]([-\d.]+)\s*\)/
+                    const stretch = Math.min(
+                        len,
+                        Math.hypot(x - best.ex, y - best.ey)
                     );
 
-                let x=20;
-                let y=20;
+                    const line = this.el("line", {
+                        class: "track",
+                        x1: best.ex + px * stretch * .3,
+                        y1: best.ey + py * stretch * .3,
+                        x2: best.ex + px * stretch,
+                        y2: best.ey + py * stretch
+                    });
 
-                if(m){
+                    g.appendChild(line);
 
-                    x+=Number(m[1]);
-                    y+=Number(m[2]);
+                } else {
+
+                    const a = this.el("line", {
+                        class: "track",
+                        x1: x - len,
+                        y1: y,
+                        x2: x + len,
+                        y2: y
+                    });
+
+                    g.appendChild(a);
 
                 }
 
-                g.setAttribute(
-                    "transform",
-                    `translate(${x},${y})`
+                this.addObject(
+                    g,
+                    "buffer"
                 );
 
-                g.dataset.id=
+                this.pushHistory();
+
+            },
+
+            /* ========================================================
+               TEXT
+            ======================================================== */
+
+            addText(p) {
+
+                const value =
+                    prompt(
+                        "表示する文字を入力してください"
+                    );
+
+                if (
+                    value === null ||
+                    value === ""
+                )
+                    return;
+
+                const x = this.snap(p.x);
+                const y = this.snap(p.y);
+
+                const g = this.el("g", {
+                    class: "object"
+                });
+
+                const text = this.el("text", {
+                    class: "diagram-text",
+                    x,
+                    y
+                });
+
+                text.textContent = value;
+
+                g.appendChild(text);
+
+                this.addObject(
+                    g,
+                    "text"
+                );
+
+                this.pushHistory();
+
+            },
+
+            /* ========================================================
+               OBJECT MANAGEMENT
+            ======================================================== */
+
+            addObject(g, type) {
+
+                g.dataset.type = type;
+
+                g.dataset.id =
                     crypto.randomUUID
-                    ?crypto.randomUUID()
-                    :String(Date.now())+
-                     Math.random();
+                        ? crypto.randomUUID()
+                        : String(Date.now()) +
+                        Math.random();
+
+                // 新しく配置した線路に現在の色・太さを反映
+                g.querySelectorAll(
+                    ".track"
+                ).forEach(
+                    t => {
+
+                        t.style.stroke =
+                            this.strokeColor;
+
+                        t.style.strokeWidth =
+                            String(this.strokeWidth);
+
+                        t.style.strokeDasharray =
+                            this.dashed
+                                ? (
+                                    (this.strokeWidth * 2) + "," +
+                                    (this.strokeWidth * 2)
+                                )
+                                : "";
+
+                    }
+                );
 
                 OBJECTS.appendChild(g);
 
                 this.objects.push(g);
 
-                g.classList.add(
-                    "selected"
-                );
+                g.addEventListener(
+                    "dblclick",
+                    e => {
 
-                this.selected.push(g);
+                        e.stopPropagation();
 
-                this.bindObject(g);
+                        if (type === "text") {
 
-            }
-        );
+                            const text =
+                                g.querySelector(
+                                    "text"
+                                );
 
-        this.pushHistory();
+                            const value =
+                                prompt(
+                                    "文字を編集",
+                                    text.textContent
+                                );
 
-        this.updateStatus();
+                            if (value !== null) {
 
-    },
+                                this.pushHistory();
 
-    /* ========================================================
-       DELETE
-    ======================================================== */
+                                text.textContent =
+                                    value;
 
-    deleteSelected(){
+                                this.pushHistory();
 
-        if(!this.selected.length)
-            return;
+                            }
 
-        this.pushHistory();
-
-        this.selected.forEach(
-            g=>{
-                const i=
-                    this.objects.indexOf(g);
-
-                if(i>=0)
-                    this.objects.splice(i,1);
-
-                g.remove();
-            }
-        );
-
-        this.selected=[];
-
-        this.pushHistory();
-
-        this.updateStatus();
-
-    },
-
-    /* ========================================================
-       PROPERTIES
-    ======================================================== */
-
-    updateProperties(){
-
-        if(
-            this.selected.length!==1
-        ){
-
-            document
-                .getElementById(
-                    "propType"
-                )
-                .value=
-                this.selected.length
-                ?"複数選択"
-                :"未選択";
-
-            return;
-
-        }
-
-        const g=
-            this.selected[0];
-
-        document
-            .getElementById(
-                "propType"
-            )
-            .value=
-            g.dataset.type||"object";
-
-        const track=
-            g.querySelector(
-                ".track"
-            );
-
-        if(track){
-
-            document
-                .getElementById(
-                    "propColor"
-                )
-                .value=
-                this.normalizeColor(
-                    track.style.stroke||
-                    track.getAttribute(
-                        "stroke"
-                    )||"#111111"
-                );
-
-            document
-                .getElementById(
-                    "propWidth"
-                )
-                .value=
-                track.style.strokeWidth||
-                track.getAttribute(
-                    "stroke-width"
-                )||4;
-
-        }
-
-    },
-
-    normalizeColor(color){
-
-        const ctx=
-            document
-                .createElement("canvas")
-                .getContext("2d");
-
-        ctx.fillStyle=color;
-
-        return ctx.fillStyle;
-
-    },
-
-    applyProperties(){
-
-        if(
-            this.selected.length!==1
-        )
-            return;
-
-        const g=
-            this.selected[0];
-
-        this.pushHistory();
-
-        const color=
-            document
-                .getElementById(
-                    "propColor"
-                )
-                .value;
-
-        const width=
-            document
-                .getElementById(
-                    "propWidth"
-                )
-                .value;
-
-        g.querySelectorAll(
-            ".track"
-        ).forEach(
-            el=>{
-
-                el.style.stroke=color;
-
-                el.style.strokeWidth=width;
-
-            }
-        );
-
-        this.pushHistory();
-
-    },
-
-    /* ========================================================
-       HISTORY
-    ======================================================== */
-
-    snapshot(){
-
-        return OBJECTS.innerHTML;
-
-    },
-
-    pushHistory(){
-
-        if(!this.initialized &&
-           this.history.length>0)
-            return;
-
-        const state=
-            this.snapshot();
-
-        if(
-            this.history[
-                this.historyIndex
-            ]===state
-        )
-            return;
-
-        this.history=
-            this.history.slice(
-                0,
-                this.historyIndex+1
-            );
-
-        this.history.push(state);
-
-        if(
-            this.history.length>100
-        ){
-
-            this.history.shift();
-
-        }else{
-
-            this.historyIndex++;
-
-        }
-
-    },
-
-    restore(state){
-
-        OBJECTS.innerHTML=state;
-
-        this.objects=
-            Array.from(
-                OBJECTS.children
-            );
-
-        this.objects.forEach(
-            g=>this.bindObject(g)
-        );
-
-        this.clearSelection();
-
-        this.updateStatus();
-
-    },
-
-    bindObject(g){
-
-        g.addEventListener(
-            "dblclick",
-            e=>{
-
-                e.stopPropagation();
-
-                const type=g.dataset.type;
-
-                if(type==="text"){
-
-                    const text=
-                        g.querySelector(
-                            "text"
-                        );
-
-                    const value=
-                        prompt(
-                            "文字を編集",
-                            text.textContent
-                        );
-
-                    if(value!==null){
-
-                        this.pushHistory();
-
-                        text.textContent=
-                            value;
-
-                        this.pushHistory();
+                        }
 
                     }
-
-                }
-
-            }
-        );
-
-    },
-
-    undo(){
-
-        if(
-            this.historyIndex<=0
-        )
-            return;
-
-        this.historyIndex--;
-
-        this.restore(
-            this.history[
-                this.historyIndex
-            ]
-        );
-
-    },
-
-    redo(){
-
-        if(
-            this.historyIndex>=
-            this.history.length-1
-        )
-            return;
-
-        this.historyIndex++;
-
-        this.restore(
-            this.history[
-                this.historyIndex
-            ]
-        );
-
-    },
-
-    /* ========================================================
-       ZOOM
-    ======================================================== */
-
-    zoom(direction){
-
-        const factor=
-            direction>0
-            ?1.2
-            :1/1.2;
-
-        this.setZoom(
-            this.zoomLevel*factor
-        );
-
-    },
-
-    setZoom(value){
-
-        value=
-            Math.max(
-                this.minZoom,
-                Math.min(
-                    this.maxZoom,
-                    value
-                )
-            );
-
-        this.zoomLevel=value;
-
-        SVG.style.transform=
-            `scale(${value})`;
-
-        document
-            .getElementById(
-                "zoomLabel"
-            )
-            .textContent=
-            Math.round(value*100)+"%";
-
-        document
-            .getElementById(
-                "statusZoom"
-            )
-            .textContent=
-            Math.round(value*100)+"%";
-
-    },
-
-    zoomAt(
-        clientX,
-        clientY,
-        value
-    ){
-
-        const old=this.zoomLevel;
-
-        const rect=
-            SVG.getBoundingClientRect();
-
-        const x=
-            (clientX-rect.left)/old;
-
-        const y=
-            (clientY-rect.top)/old;
-
-        this.setZoom(value);
-
-        const rect2=
-            SVG.getBoundingClientRect();
-
-        const nx=
-            rect2.left+
-            x*this.zoomLevel;
-
-        const ny=
-            rect2.top+
-            y*this.zoomLevel;
-
-        VIEW.scrollLeft+=
-            nx-clientX;
-
-        VIEW.scrollTop+=
-            ny-clientY;
-
-    },
-
-    fit(){
-
-        const r=
-            VIEW.getBoundingClientRect();
-
-        const scaleX=
-            r.width/5000;
-
-        const scaleY=
-            r.height/4000;
-
-        this.setZoom(
-            Math.min(
-                scaleX,
-                scaleY
-            )*.9
-        );
-
-        this.center();
-
-    },
-
-    center(){
-
-        const width=
-            5000*this.zoomLevel;
-
-        const height=
-            4000*this.zoomLevel;
-
-        VIEW.scrollLeft=
-            Math.max(
-                0,
-                (width-VIEW.clientWidth)/2
-            );
-
-        VIEW.scrollTop=
-            Math.max(
-                0,
-                (height-VIEW.clientHeight)/2
-            );
-
-    },
-
-    /* ========================================================
-       PAN / POINTER
-    ======================================================== */
-
-    twoPoints(){
-
-        return Array
-            .from(
-                this.pointers.values()
-            )
-            .slice(0,2);
-
-    },
-
-    distance(a,b){
-
-        return Math.hypot(
-            b.x-a.x,
-            b.y-a.y
-        );
-
-    },
-
-    centerPoint(a,b){
-
-        return {
-            x:(a.x+b.x)/2,
-            y:(a.y+b.y)/2
-        };
-
-    },
-
-    /* ========================================================
-       LONG PRESS
-    ======================================================== */
-
-    startLongPress(e,target){
-
-        this.cancelLongPress();
-
-        const x=e.clientX;
-        const y=e.clientY;
-
-        this.longPressTimer=
-            setTimeout(
-                ()=>{
-
-                    this.showContext(
-                        x,
-                        y,
-                        target
-                    );
-
-                },
-                600
-            );
-
-    },
-
-    cancelLongPress(){
-
-        if(
-            this.longPressTimer
-        ){
-
-            clearTimeout(
-                this.longPressTimer
-            );
-
-            this.longPressTimer=null;
-
-        }
-
-    },
-
-    /* ========================================================
-       CONTEXT MENU
-    ======================================================== */
-
-    showContext(x,y,target){
-
-        const menu=
-            document.getElementById(
-                "contextMenu"
-            );
-
-        this.contextTarget=
-            target &&
-            target.closest(".object");
-
-        menu.style.left=
-            Math.min(
-                x,
-                window.innerWidth-180
-            )+"px";
-
-        menu.style.top=
-            Math.min(
-                y,
-                window.innerHeight-180
-            )+"px";
-
-        menu.style.display="block";
-
-        setTimeout(
-            ()=>{
-
-                const close=e=>{
-
-                    if(
-                        !menu.contains(
-                            e.target
-                        )
-                    ){
-
-                        menu.style.display=
-                            "none";
-
-                        document
-                            .removeEventListener(
-                                "pointerdown",
-                                close
-                            );
-
-                    }
-
-                };
-
-                document.addEventListener(
-                    "pointerdown",
-                    close
                 );
+
+                this.updateStatus();
 
             },
-            0
-        );
 
-    },
+            /* ========================================================
+               SELECTION
+            ======================================================== */
 
-    contextCopy(){
+            selectPointerDown(e, g) {
 
-        if(this.contextTarget){
+                const multi =
+                    e.shiftKey ||
+                    e.ctrlKey ||
+                    e.metaKey;
 
-            this.clearSelection();
-
-            this.contextTarget.classList.add(
-                "selected"
-            );
-
-            this.selected=[
-                this.contextTarget
-            ];
-
-            this.copy();
-
-        }
-
-        this.hideContext();
-
-    },
-
-    contextFront(){
-
-        if(this.contextTarget){
-
-            OBJECTS.appendChild(
-                this.contextTarget
-            );
-
-        }
-
-        this.hideContext();
-
-    },
-
-    contextBack(){
-
-        if(this.contextTarget){
-
-            OBJECTS.insertBefore(
-                this.contextTarget,
-                OBJECTS.firstChild
-            );
-
-        }
-
-        this.hideContext();
-
-    },
-
-    hideContext(){
-
-        document
-            .getElementById(
-                "contextMenu"
-            )
-            .style.display="none";
-
-    },
-
-    /* ========================================================
-       STATUS
-    ======================================================== */
-
-    updateStatus(p){
-
-        if(p){
-
-            document
-                .getElementById(
-                    "statusX"
-                )
-                .textContent=
-                Math.round(p.x);
-
-            document
-                .getElementById(
-                    "statusY"
-                )
-                .textContent=
-                Math.round(p.y);
-
-        }
-
-        document
-            .getElementById(
-                "statusSelected"
-            )
-            .textContent=
-            this.selected.length;
-
-        document
-            .getElementById(
-                "statusObjects"
-            )
-            .textContent=
-            this.objects.length;
-
-    },
-
-    /* ========================================================
-       SAVE JSON
-    ======================================================== */
-
-    saveJSON(){
-
-        const data={
-
-            version:1,
-
-            width:5000,
-
-            height:4000,
-
-            gridSize:this.gridSize,
-
-            snap:this.snap,
-
-            objects:
-                OBJECTS.innerHTML
-
-        };
-
-        const blob=
-            new Blob(
-                [
-                    JSON.stringify(
-                        data,
-                        null,
-                        2
-                    )
-                ],
-                {
-                    type:
-                    "application/json"
-                }
-            );
-
-        this.download(
-            blob,
-            "rail-diagram.json"
-        );
-
-        this.toast(
-            "JSONを保存しました"
-        );
-
-    },
-
-    /* ========================================================
-       LOAD JSON
-    ======================================================== */
-
-    loadJSON(){
-
-        const input=
-            document.getElementById(
-                "fileInput"
-            );
-
-        input.value="";
-
-        input.onchange=e=>{
-
-            const file=
-                e.target.files[0];
-
-            if(!file)
-                return;
-
-            const reader=
-                new FileReader();
-
-            reader.onload=ev=>{
-
-                try{
-
-                    const data=
-                        JSON.parse(
-                            ev.target.result
-                        );
-
-                    OBJECTS.innerHTML=
-                        data.objects||"";
-
-                    this.gridSize=
-                        data.gridSize||20;
-
-                    this.snap=
-                        data.snap!==false;
-
-                    document
-                        .getElementById(
-                            "snapCheck"
-                        )
-                        .checked=
-                        this.snap;
-
-                    this.objects=
-                        Array.from(
-                            OBJECTS.children
-                        );
-
-                    this.objects.forEach(
-                        g=>this.bindObject(g)
-                    );
+                if (!multi) {
 
                     this.clearSelection();
 
-                    this.history=[];
-                    this.historyIndex=-1;
+                }
 
-                    this.pushHistory();
+                if (
+                    this.selected.includes(g)
+                ) {
 
-                    this.updateStatus();
+                    if (multi) {
 
-                    this.toast(
-                        "JSONを読み込みました"
+                        this.selected =
+                            this.selected.filter(
+                                x => x !== g
+                            );
+
+                        g.classList.remove(
+                            "selected"
+                        );
+
+                    }
+
+                } else {
+
+                    this.selected.push(g);
+
+                    g.classList.add(
+                        "selected"
                     );
 
-                }catch(err){
-
-                    console.error(err);
-
-                    alert(
-                        "JSONファイルを読み込めませんでした。"
-                    );
-
                 }
 
-            };
-
-            reader.readAsText(
-                file,
-                "UTF-8"
-            );
-
-        };
-
-        input.click();
-
-    },
-
-    /* ========================================================
-       SVG EXPORT
-    ======================================================== */
-
-    svgStyleText(){
-
-        return (
-            ".track{"+
-                "fill:none;"+
-                "stroke:#111;"+
-                "stroke-width:4;"+
-                "stroke-linecap:round;"+
-                "stroke-linejoin:round;"+
-            "}"+
-            ".track.secondary{"+
-                "stroke:#555;"+
-            "}"+
-".platform{"+
-                "fill:none;"+
-                "stroke:#000;"+
-                "stroke-width:2;"+
-            "}"+
-            ".diagram-text{"+
-                "font-size:20px;"+
-                "fill:#111;"+
-            "}"
-        );
-    },
-
-    addExportStyle(svgClone){
-
-        const style=
-            this.el("style",{
-                type:"text/css"
-            });
-
-        style.textContent=
-            this.svgStyleText();
-
-        svgClone.insertBefore(
-            style,
-            svgClone.firstChild
-        );
-
-    },
-
-    exportSVG(){
-
-        const clone=
-            SVG.cloneNode(true);
-
-        clone
-            .querySelector(
-                "#selection"
-            )
-            ?.remove();
-
-        clone
-            .querySelector(
-                "#preview"
-            )
-            ?.remove();
-
-        clone
-            .querySelector(
-                "#grid"
-            )
-            ?.remove();
-
-        clone
-            .removeAttribute(
-                "style"
-            );
-
-        clone.setAttribute(
-            "width",
-            "5000"
-        );
-
-        clone.setAttribute(
-            "height",
-            "4000"
-        );
-
-        this.addExportStyle(clone);
-
-        const text=
-            '<?xml version="1.0" encoding="UTF-8"?>\n'+
-            new XMLSerializer()
-                .serializeToString(
-                    clone
-                );
-
-        this.download(
-            new Blob(
-                [text],
-                {
-                    type:
-                    "image/svg+xml"
-                }
-            ),
-            "rail-diagram.svg"
-        );
-
-        this.toast(
-            "SVGを書き出しました"
-        );
-
-    },
-
-    /* ========================================================
-       PNG EXPORT
-    ======================================================== */
-
-objectsBounds(){
-
-        const pts=[];
-
-        this.objects.forEach(o=>{
-
-            const tr=
-                o.getAttribute(
-                    "transform"
-                )||"";
-
-            const m=tr.match(
-                /translate\(\s*([-\d.]+)[ ,]([-\d.]+)\s*\)/
-            );
-
-            const ox=m?Number(m[1]):0;
-            const oy=m?Number(m[2]):0;
-
-            o.querySelectorAll(
-                "line,path,rect,text,circle"
-            ).forEach(el=>{
-
-                const tag=el.tagName;
-
-                if(tag==="line"){
-
-                    pts.push([
-                        ox+Number(
-                            el.getAttribute("x1")
-                        ),
-                        oy+Number(
-                            el.getAttribute("y1")
-                        )
-                    ]);
-
-                    pts.push([
-                        ox+Number(
-                            el.getAttribute("x2")
-                        ),
-                        oy+Number(
-                            el.getAttribute("y2")
-                        )
-                    ]);
-
-                }else if(tag==="rect"){
-
-                    const rx=ox+Number(
-                        el.getAttribute("x")
-                    );
-
-                    const ry=oy+Number(
-                        el.getAttribute("y")
-                    );
-
-                    const w=Number(
-                        el.getAttribute("width")
-                    );
-
-                    const h=Number(
-                        el.getAttribute("height")
-                    );
-
-                    pts.push(
-                        [rx,ry],
-                        [rx+w,ry],
-                        [rx,ry+h],
-                        [rx+w,ry+h]
-                    );
-
-                }else if(tag==="text"){
-
-                    pts.push([
-                        ox+Number(
-                            el.getAttribute("x")
-                        ),
-                        oy+Number(
-                            el.getAttribute("y")
-                        )
-                    ]);
-
-                }
-
-            });
-
-        });
-
-        if(!pts.length) return null;
-
-        let minX=Infinity;
-        let minY=Infinity;
-        let maxX=-Infinity;
-        let maxY=-Infinity;
-
-        pts.forEach(p=>{
-
-            minX=Math.min(minX,p[0]);
-            minY=Math.min(minY,p[1]);
-            maxX=Math.max(maxX,p[0]);
-            maxY=Math.max(maxY,p[1]);
-
-        });
-
-        // 余白
-        const pad=40;
-
-        minX-=pad;
-        minY-=pad;
-        maxX+=pad;
-        maxY+=pad;
-
-        return {
-            x:minX,
-            y:minY,
-            width:maxX-minX,
-            height:maxY-minY
-        };
-
-    },
-
-    exportPNG(){
-
-        const clone=
-            SVG.cloneNode(true);
-
-        clone
-            .querySelector(
-                "#selection"
-            )
-            ?.remove();
-
-        clone
-            .querySelector(
-                "#preview"
-            )
-            ?.remove();
-
-        clone
-            .querySelector(
-                "#grid"
-            )
-            ?.remove();
-
-        clone
-            .removeAttribute(
-                "style"
-            );
-
-        const bounds=
-            this.objectsBounds();
-
-        let width=5000;
-        let height=4000;
-        let vx=0;
-        let vy=0;
-
-        if(bounds){
-
-            width=bounds.width;
-            height=bounds.height;
-            vx=bounds.x;
-            vy=bounds.y;
-
-        }
-
-        clone.setAttribute(
-            "width",
-            String(width)
-        );
-
-        clone.setAttribute(
-            "height",
-            String(height)
-        );
-
-        clone.setAttribute(
-            "viewBox",
-            `${vx} ${vy} ${width} ${height}`
-        );
-
-        this.addExportStyle(clone);
-
-        const xml=
-            new XMLSerializer()
-                .serializeToString(
-                    clone
-                );
-
-        const blob=
-            new Blob(
-                [xml],
-                {
-                    type:
-                    "image/svg+xml"
-                }
-            );
-
-        const url=
-            URL.createObjectURL(
-                blob
-            );
-
-        const image=
-            new Image();
-
-        image.onload=()=>{
-
-            const scale=2;
-
-            const canvas=
-                document.createElement(
-                    "canvas"
-                );
-
-            canvas.width=
-                Math.max(1,
-                    Math.round(
-                        width*scale
-                    )
-                );
-
-            canvas.height=
-                Math.max(1,
-                    Math.round(
-                        height*scale
-                    )
-                );
-
-            const ctx=
-                canvas.getContext("2d");
-
-            ctx.fillStyle="#fff";
-
-            ctx.fillRect(
-                0,
-                0,
-                canvas.width,
-                canvas.height
-            );
-
-            ctx.drawImage(
-                image,
-                0,
-                0,
-                canvas.width,
-                canvas.height
-            );
-
-            canvas.toBlob(
-                png=>{
-
-                    this.download(
-                        png,
-                        "rail-diagram.png"
-                    );
-
-                    URL.revokeObjectURL(
-                        url
-                    );
-
-                    this.toast(
-                        "PNGを書き出しました"
-                    );
-
-                },
-                "image/png"
-            );
-
-        };
-
-        image.onerror=()=>{
-
-            URL.revokeObjectURL(url);
-
-            alert(
-                "PNGの生成に失敗しました。"
-            );
-
-        };
-
-        image.src=url;
-
-    },
-
-    /* ========================================================
-       NEW
-    ======================================================== */
-
-    newDiagram(){
-
-        if(
-            this.objects.length &&
-            !confirm(
-                "現在の図面を削除しますか？"
-            )
-        )
-            return;
-
-        OBJECTS.innerHTML="";
-
-        this.objects=[];
-
-        this.selected=[];
-
-        this.history=[];
-        this.historyIndex=-1;
-
-        this.pushHistory();
-
-        this.updateStatus();
-
-        this.center();
-
-    },
-
-    /* ========================================================
-       DARK
-    ======================================================== */
-
-    toggleDark(){
-
-        document
-            .body
-            .classList.toggle(
-                "dark"
-            );
-
-    },
-
-    /* ========================================================
-       KEYBOARD
-    ======================================================== */
-
-    bindKeyboard(){
-
-        document.addEventListener(
-            "keydown",
-            e=>{
-
-                if(
-                    e.target.matches(
-                        "input,textarea,select"
-                    )
-                )
-                    return;
-
-                if(
-                    e.ctrlKey &&
-                    e.key.toLowerCase()==="z"
-                ){
-
-                    e.preventDefault();
-
-                    this.undo();
-
-                    return;
-
-                }
-
-                if(
-                    e.ctrlKey &&
-                    e.key.toLowerCase()==="y"
-                ){
-
-                    e.preventDefault();
-
-                    this.redo();
-
-                    return;
-
-                }
-
-                if(
-                    e.ctrlKey &&
-                    e.key.toLowerCase()==="c"
-                ){
-
-                    e.preventDefault();
-
-                    this.copy();
-
-                    return;
-
-                }
-
-                if(
-                    e.ctrlKey &&
-                    e.key.toLowerCase()==="v"
-                ){
-
-                    e.preventDefault();
-
-                    this.paste();
-
-                    return;
-
-                }
-
-                if(
-                    e.ctrlKey &&
-                    e.key.toLowerCase()==="s"
-                ){
-
-                    e.preventDefault();
-
-                    this.saveJSON();
-
-                    return;
-
-                }
-
-                if(
-                    e.key==="Delete" ||
-                    e.key==="Backspace"
-                ){
-
-                    this.deleteSelected();
-
-                    return;
-
-                }
-
-                if(e.key==="Escape"){
-
-                    this.clearSelection();
-
-                    PREVIEW.innerHTML="";
-
-                    return;
-
-                }
-
-                const keys={
-
-                    "v":"select",
-                    "l":"line",
-                    "p":"polyline",
-                    "c":"curve",
-"1":"pointL",
-                    "2":"pointR",
-                    "3":"scissors",
-                    "4":"doubleSlip",
-                    "h":"platform",
-                    "b":"buffer",
-                    "t":"text"
-
-                };
-
-                const tool=
-                    keys[
-                        e.key.toLowerCase()
-                    ];
-
-                if(tool){
-
-                    this.setTool(tool);
-
-                }
-
-            }
-        );
-
-    },
-
-    /* ========================================================
-       DOWNLOAD
-    ======================================================== */
-
-    download(blob,name){
-
-        const url=
-            URL.createObjectURL(
-                blob
-            );
-
-        const a=
-            document.createElement("a");
-
-        a.href=url;
-        a.download=name;
-
-        document.body.appendChild(a);
-
-        a.click();
-
-        a.remove();
-
-        setTimeout(
-            ()=>URL.revokeObjectURL(url),
-            1000
-        );
-
-    },
-
-    /* ========================================================
-       TOAST
-    ======================================================== */
-
-    toast(message){
-
-        const t=
-            document.getElementById(
-                "toast"
-            );
-
-        t.textContent=message;
-
-        t.classList.add("show");
-
-        clearTimeout(
-            this.toastTimer
-        );
-
-        this.toastTimer=
-            setTimeout(
-                ()=>{
-                    t.classList.remove(
-                        "show"
-                    );
-                },
-                1800
-            );
-
-    }
-
-};
-
-
-/* ============================================================
-   GLOBAL POINTER / DOUBLE TAP FIX
-============================================================ */
-
-let lastTouchTime=0;
-
-VIEW.addEventListener(
-    "pointerdown",
-    e=>{
-
-        if(
-            e.pointerType==="touch"
-        ){
-
-            const now=Date.now();
-
-            if(
-                now-lastTouchTime<300
-            ){
-
-                const p=
-                    Editor.point(
+                if (
+                    this.selected.length
+                ) {
+
+                    const p = this.point(
                         e.clientX,
                         e.clientY
                     );
 
-                Editor.zoomAt(
-                    e.clientX,
-                    e.clientY,
-                    Editor.zoomLevel*1.5
+                    this.dragging = {
+                        x: p.x,
+                        y: p.y,
+                        snapX: this.snap(p.x),
+                        snapY: this.snap(p.y),
+                        originals:
+                            this.selected.map(
+                                o => ({
+                                    el: o,
+                                    transform:
+                                        o.getAttribute(
+                                            "transform"
+                                        )
+                                })
+                            )
+                    };
+
+                    this.updateProperties();
+
+                }
+
+                this.updateStatus();
+
+            },
+
+            clearSelection() {
+
+                this.selected.forEach(
+                    g => {
+                        g.classList.remove(
+                            "selected"
+                        );
+                    }
                 );
+
+                this.selected = [];
+
+                this.updateStatus();
+
+            },
+
+            selectAll() {
+
+                this.clearSelection();
+
+                this.objects.forEach(
+                    g => {
+                        g.classList.add(
+                            "selected"
+                        );
+
+                        this.selected.push(g);
+                    }
+                );
+
+                this.updateProperties();
+                this.updateStatus();
+
+            },
+
+            /* ========================================================
+               MOVE
+            ======================================================== */
+
+            moveSelected(x, y) {
+
+                if (!this.dragging)
+                    return;
+
+                // スナップ付きの新位置
+                const nx = this.snap(x);
+                const ny = this.snap(y);
+
+                const dx =
+                    nx - this.dragging.snapX;
+
+                const dy =
+                    ny - this.dragging.snapY;
+
+                if (
+                    dx === 0 &&
+                    dy === 0
+                )
+                    return;
+
+                this.dragging.originals.forEach(
+                    item => {
+
+                        let tx = 0;
+                        let ty = 0;
+
+                        const tr =
+                            item.transform;
+
+                        const m =
+                            tr &&
+                            tr.match(
+                                /translate\(\s*([-\d.]+)[ ,]([-\d.]+)\s*\)/
+                            );
+
+                        if (m) {
+
+                            tx = Number(m[1]);
+                            ty = Number(m[2]);
+
+                        }
+
+                        item.el.setAttribute(
+                            "transform",
+                            `translate(${tx + dx},${ty + dy})`
+                        );
+
+                    }
+                );
+
+                this.dragging.snapX = nx;
+                this.dragging.snapY = ny;
+
+            },
+
+            /* ========================================================
+               COPY
+            ======================================================== */
+
+            copy() {
+
+                this.clipboard =
+                    this.selected.map(
+                        g => g.cloneNode(true)
+                    );
+
+                this.toast(
+                    `${this.clipboard.length}個コピーしました`
+                );
+
+            },
+
+            paste() {
+
+                if (!this.clipboard.length)
+                    return;
+
+                this.clearSelection();
+
+                this.clipboard.forEach(
+                    clone => {
+
+                        const g =
+                            clone.cloneNode(true);
+
+                        const old =
+                            g.getAttribute(
+                                "transform"
+                            ) || "";
+
+                        const m =
+                            old.match(
+                                /translate\(\s*([-\d.]+)[ ,]([-\d.]+)\s*\)/
+                            );
+
+                        let x = 20;
+                        let y = 20;
+
+                        if (m) {
+
+                            x += Number(m[1]);
+                            y += Number(m[2]);
+
+                        }
+
+                        g.setAttribute(
+                            "transform",
+                            `translate(${x},${y})`
+                        );
+
+                        g.dataset.id =
+                            crypto.randomUUID
+                                ? crypto.randomUUID()
+                                : String(Date.now()) +
+                                Math.random();
+
+                        OBJECTS.appendChild(g);
+
+                        this.objects.push(g);
+
+                        g.classList.add(
+                            "selected"
+                        );
+
+                        this.selected.push(g);
+
+                        this.bindObject(g);
+
+                    }
+                );
+
+                this.pushHistory();
+
+                this.updateStatus();
+
+            },
+
+            /* ========================================================
+               DELETE
+            ======================================================== */
+
+            deleteSelected() {
+
+                if (!this.selected.length)
+                    return;
+
+                this.pushHistory();
+
+                this.selected.forEach(
+                    g => {
+                        const i =
+                            this.objects.indexOf(g);
+
+                        if (i >= 0)
+                            this.objects.splice(i, 1);
+
+                        g.remove();
+                    }
+                );
+
+                this.selected = [];
+
+                this.pushHistory();
+
+                this.updateStatus();
+
+            },
+
+            /* ========================================================
+               PROPERTIES
+            ======================================================== */
+
+            updateProperties() {
+
+                if (
+                    this.selected.length !== 1
+                ) {
+
+                    document
+                        .getElementById(
+                            "propType"
+                        )
+                        .value =
+                        this.selected.length
+                            ? "複数選択"
+                            : "未選択";
+
+                    return;
+
+                }
+
+                const g =
+                    this.selected[0];
+
+                document
+                    .getElementById(
+                        "propType"
+                    )
+                    .value =
+                    g.dataset.type || "object";
+
+                const track =
+                    g.querySelector(
+                        ".track"
+                    );
+
+                if (track) {
+
+                    document
+                        .getElementById(
+                            "propColor"
+                        )
+                        .value =
+                        this.normalizeColor(
+                            track.style.stroke ||
+                            track.getAttribute(
+                                "stroke"
+                            ) || "#111111"
+                        );
+
+                    document
+                        .getElementById(
+                            "propWidth"
+                        )
+                        .value =
+                        track.style.strokeWidth ||
+                        track.getAttribute(
+                            "stroke-width"
+                        ) || 4;
+
+                    document
+                        .getElementById(
+                            "propDashed"
+                        )
+                        .checked =
+                        Boolean(
+                            track.style.strokeDasharray
+                        ) &&
+                        track.style.strokeDasharray
+                        !==
+                        "" &&
+                        track.style.strokeDasharray
+                        !==
+                        "none";
+
+                }
+
+            },
+
+            normalizeColor(color) {
+
+                const ctx =
+                    document
+                        .createElement("canvas")
+                        .getContext("2d");
+
+                ctx.fillStyle = color;
+
+                return ctx.fillStyle;
+
+            },
+
+            applyProperties() {
+
+                if (
+                    this.selected.length !== 1
+                )
+                    return;
+
+                const g =
+                    this.selected[0];
+
+                this.pushHistory();
+
+                const color =
+                    document
+                        .getElementById(
+                            "propColor"
+                        )
+                        .value;
+
+                const width =
+                    document
+                        .getElementById(
+                            "propWidth"
+                        )
+                        .value;
+
+                this.strokeColor = color;
+                this.strokeWidth = Number(width);
+
+                const dashed =
+                    document
+                        .getElementById(
+                            "propDashed"
+                        )
+                        .checked;
+
+                this.dashed = dashed;
+
+                // 左パネルの設定値も同期
+                document
+                    .getElementById("strokeColor")
+                    .value = color;
+
+                document
+                    .getElementById("strokeWidth")
+                    .value = width;
+
+                document
+                    .getElementById("strokeWidthValue")
+                    .textContent = width;
+
+                g.querySelectorAll(
+                    ".track"
+                ).forEach(
+                    el => {
+
+                        el.style.stroke = color;
+
+                        el.style.strokeWidth = width;
+
+                        el.style.strokeDasharray =
+                            dashed
+                                ? (
+                                    (this.strokeWidth * 2) + "," +
+                                    (this.strokeWidth * 2)
+                                )
+                                : "";
+
+                    }
+                );
+
+                this.pushHistory();
+
+            },
+
+            /* ========================================================
+               HISTORY
+            ======================================================== */
+
+            snapshot() {
+
+                return OBJECTS.innerHTML;
+
+            },
+
+            pushHistory() {
+
+                if (!this.initialized &&
+                    this.history.length > 0)
+                    return;
+
+                const state =
+                    this.snapshot();
+
+                if (
+                    this.history[
+                    this.historyIndex
+                    ] === state
+                )
+                    return;
+
+                this.history =
+                    this.history.slice(
+                        0,
+                        this.historyIndex + 1
+                    );
+
+                this.history.push(state);
+
+                if (
+                    this.history.length > 100
+                ) {
+
+                    this.history.shift();
+
+                } else {
+
+                    this.historyIndex++;
+
+                }
+
+            },
+
+            restore(state) {
+
+                OBJECTS.innerHTML = state;
+
+                this.objects =
+                    Array.from(
+                        OBJECTS.children
+                    );
+
+                this.objects.forEach(
+                    g => this.bindObject(g)
+                );
+
+                this.clearSelection();
+
+                this.updateStatus();
+
+            },
+
+            bindObject(g) {
+
+                g.addEventListener(
+                    "dblclick",
+                    e => {
+
+                        e.stopPropagation();
+
+                        const type = g.dataset.type;
+
+                        if (type === "text") {
+
+                            const text =
+                                g.querySelector(
+                                    "text"
+                                );
+
+                            const value =
+                                prompt(
+                                    "文字を編集",
+                                    text.textContent
+                                );
+
+                            if (value !== null) {
+
+                                this.pushHistory();
+
+                                text.textContent =
+                                    value;
+
+                                this.pushHistory();
+
+                            }
+
+                        }
+
+                    }
+                );
+
+            },
+
+            undo() {
+
+                if (
+                    this.historyIndex <= 0
+                )
+                    return;
+
+                this.historyIndex--;
+
+                this.restore(
+                    this.history[
+                    this.historyIndex
+                    ]
+                );
+
+            },
+
+            redo() {
+
+                if (
+                    this.historyIndex >=
+                    this.history.length - 1
+                )
+                    return;
+
+                this.historyIndex++;
+
+                this.restore(
+                    this.history[
+                    this.historyIndex
+                    ]
+                );
+
+            },
+
+            /* ========================================================
+               ZOOM
+            ======================================================== */
+
+            zoom(direction) {
+
+                const factor =
+                    direction > 0
+                        ? 1.2
+                        : 1 / 1.2;
+
+                this.setZoom(
+                    this.zoomLevel * factor
+                );
+
+            },
+
+            setZoom(value) {
+
+                value =
+                    Math.max(
+                        this.minZoom,
+                        Math.min(
+                            this.maxZoom,
+                            value
+                        )
+                    );
+
+                this.zoomLevel = value;
+
+                SVG.style.transform =
+                    `scale(${value})`;
+
+                document
+                    .getElementById(
+                        "zoomLabel"
+                    )
+                    .textContent =
+                    Math.round(value * 100) + "%";
+
+                document
+                    .getElementById(
+                        "statusZoom"
+                    )
+                    .textContent =
+                    Math.round(value * 100) + "%";
+
+            },
+
+            zoomAt(
+                clientX,
+                clientY,
+                value
+            ) {
+
+                const old = this.zoomLevel;
+
+                const rect =
+                    SVG.getBoundingClientRect();
+
+                const x =
+                    (clientX - rect.left) / old;
+
+                const y =
+                    (clientY - rect.top) / old;
+
+                this.setZoom(value);
+
+                const rect2 =
+                    SVG.getBoundingClientRect();
+
+                const nx =
+                    rect2.left +
+                    x * this.zoomLevel;
+
+                const ny =
+                    rect2.top +
+                    y * this.zoomLevel;
+
+                VIEW.scrollLeft +=
+                    nx - clientX;
+
+                VIEW.scrollTop +=
+                    ny - clientY;
+
+            },
+
+            fit() {
+
+                const r =
+                    VIEW.getBoundingClientRect();
+
+                const scaleX =
+                    r.width / 5000;
+
+                const scaleY =
+                    r.height / 4000;
+
+                this.setZoom(
+                    Math.min(
+                        scaleX,
+                        scaleY
+                    ) * .9
+                );
+
+                this.center();
+
+            },
+
+            center() {
+
+                const width =
+                    5000 * this.zoomLevel;
+
+                const height =
+                    4000 * this.zoomLevel;
+
+                VIEW.scrollLeft =
+                    Math.max(
+                        0,
+                        (width - VIEW.clientWidth) / 2
+                    );
+
+                VIEW.scrollTop =
+                    Math.max(
+                        0,
+                        (height - VIEW.clientHeight) / 2
+                    );
+
+            },
+
+            /* ========================================================
+               PAN / POINTER
+            ======================================================== */
+
+            twoPoints() {
+
+                return Array
+                    .from(
+                        this.pointers.values()
+                    )
+                    .slice(0, 2);
+
+            },
+
+            distance(a, b) {
+
+                return Math.hypot(
+                    b.x - a.x,
+                    b.y - a.y
+                );
+
+            },
+
+            centerPoint(a, b) {
+
+                return {
+                    x: (a.x + b.x) / 2,
+                    y: (a.y + b.y) / 2
+                };
+
+            },
+
+            /* ========================================================
+               LONG PRESS
+            ======================================================== */
+
+            startLongPress(e, target) {
+
+                this.cancelLongPress();
+
+                const x = e.clientX;
+                const y = e.clientY;
+
+                this.longPressTimer =
+                    setTimeout(
+                        () => {
+
+                            this.showContext(
+                                x,
+                                y,
+                                target
+                            );
+
+                        },
+                        600
+                    );
+
+            },
+
+            cancelLongPress() {
+
+                if (
+                    this.longPressTimer
+                ) {
+
+                    clearTimeout(
+                        this.longPressTimer
+                    );
+
+                    this.longPressTimer = null;
+
+                }
+
+            },
+
+            /* ========================================================
+               CONTEXT MENU
+            ======================================================== */
+
+            showContext(x, y, target) {
+
+                const menu =
+                    document.getElementById(
+                        "contextMenu"
+                    );
+
+                this.contextTarget =
+                    target &&
+                    target.closest(".object");
+
+                menu.style.left =
+                    Math.min(
+                        x,
+                        window.innerWidth - 180
+                    ) + "px";
+
+                menu.style.top =
+                    Math.min(
+                        y,
+                        window.innerHeight - 180
+                    ) + "px";
+
+                menu.style.display = "block";
+
+                setTimeout(
+                    () => {
+
+                        const close = e => {
+
+                            if (
+                                !menu.contains(
+                                    e.target
+                                )
+                            ) {
+
+                                menu.style.display =
+                                    "none";
+
+                                document
+                                    .removeEventListener(
+                                        "pointerdown",
+                                        close
+                                    );
+
+                            }
+
+                        };
+
+                        document.addEventListener(
+                            "pointerdown",
+                            close
+                        );
+
+                    },
+                    0
+                );
+
+            },
+
+            contextCopy() {
+
+                if (this.contextTarget) {
+
+                    this.clearSelection();
+
+                    this.contextTarget.classList.add(
+                        "selected"
+                    );
+
+                    this.selected = [
+                        this.contextTarget
+                    ];
+
+                    this.copy();
+
+                }
+
+                this.hideContext();
+
+            },
+
+            contextFront() {
+
+                if (this.contextTarget) {
+
+                    OBJECTS.appendChild(
+                        this.contextTarget
+                    );
+
+                }
+
+                this.hideContext();
+
+            },
+
+            contextBack() {
+
+                if (this.contextTarget) {
+
+                    OBJECTS.insertBefore(
+                        this.contextTarget,
+                        OBJECTS.firstChild
+                    );
+
+                }
+
+                this.hideContext();
+
+            },
+
+            hideContext() {
+
+                document
+                    .getElementById(
+                        "contextMenu"
+                    )
+                    .style.display = "none";
+
+            },
+
+            /* ========================================================
+               STATUS
+            ======================================================== */
+
+            updateStatus(p) {
+
+                if (p) {
+
+                    document
+                        .getElementById(
+                            "statusX"
+                        )
+                        .textContent =
+                        Math.round(p.x);
+
+                    document
+                        .getElementById(
+                            "statusY"
+                        )
+                        .textContent =
+                        Math.round(p.y);
+
+                }
+
+                document
+                    .getElementById(
+                        "statusSelected"
+                    )
+                    .textContent =
+                    this.selected.length;
+
+                document
+                    .getElementById(
+                        "statusObjects"
+                    )
+                    .textContent =
+                    this.objects.length;
+
+            },
+
+            /* ========================================================
+               SAVE JSON
+            ======================================================== */
+
+            saveJSON() {
+
+                const data = {
+
+                    version: 1,
+
+                    width: 5000,
+
+                    height: 4000,
+
+                    gridSize: this.gridSize,
+
+                    snap: this.snap,
+
+                    objects:
+                        OBJECTS.innerHTML
+
+                };
+
+                const blob =
+                    new Blob(
+                        [
+                            JSON.stringify(
+                                data,
+                                null,
+                                2
+                            )
+                        ],
+                        {
+                            type:
+                                "application/json"
+                        }
+                    );
+
+                this.download(
+                    blob,
+                    "rail-diagram.json"
+                );
+
+                this.toast(
+                    "JSONを保存しました"
+                );
+
+            },
+
+            /* ========================================================
+               LOAD JSON
+            ======================================================== */
+
+            loadJSON() {
+
+                const input =
+                    document.getElementById(
+                        "fileInput"
+                    );
+
+                input.value = "";
+
+                input.onchange = e => {
+
+                    const file =
+                        e.target.files[0];
+
+                    if (!file)
+                        return;
+
+                    const reader =
+                        new FileReader();
+
+                    reader.onload = ev => {
+
+                        try {
+
+                            const data =
+                                JSON.parse(
+                                    ev.target.result
+                                );
+
+                            OBJECTS.innerHTML =
+                                data.objects || "";
+
+                            this.gridSize =
+                                data.gridSize || 20;
+
+                            this.snap =
+                                data.snap !== false;
+
+                            document
+                                .getElementById(
+                                    "snapCheck"
+                                )
+                                .checked =
+                                this.snap;
+
+                            this.objects =
+                                Array.from(
+                                    OBJECTS.children
+                                );
+
+                            this.objects.forEach(
+                                g => this.bindObject(g)
+                            );
+
+                            this.clearSelection();
+
+                            this.history = [];
+                            this.historyIndex = -1;
+
+                            this.pushHistory();
+
+                            this.updateStatus();
+
+                            this.toast(
+                                "JSONを読み込みました"
+                            );
+
+                        } catch (err) {
+
+                            console.error(err);
+
+                            alert(
+                                "JSONファイルを読み込めませんでした。"
+                            );
+
+                        }
+
+                    };
+
+                    reader.readAsText(
+                        file,
+                        "UTF-8"
+                    );
+
+                };
+
+                input.click();
+
+            },
+
+            /* ========================================================
+               SVG EXPORT
+            ======================================================== */
+
+            svgStyleText() {
+
+                return (
+                    ".track{" +
+                    "fill:none;" +
+                    "stroke:#111;" +
+                    "stroke-width:4;" +
+                    "stroke-linecap:round;" +
+                    "stroke-linejoin:round;" +
+                    "}" +
+                    ".track.secondary{" +
+                    "stroke:#555;" +
+                    "}" +
+                    ".platform{" +
+                    "fill:none;" +
+                    "stroke:#000;" +
+                    "stroke-width:2;" +
+                    "}" +
+                    ".diagram-text{" +
+                    "font-size:20px;" +
+                    "fill:#111;" +
+                    "}"
+                );
+            },
+
+            addExportStyle(svgClone) {
+
+                const style =
+                    this.el("style", {
+                        type: "text/css"
+                    });
+
+                style.textContent =
+                    this.svgStyleText();
+
+                svgClone.insertBefore(
+                    style,
+                    svgClone.firstChild
+                );
+
+            },
+
+            exportSVG() {
+
+                const clone =
+                    SVG.cloneNode(true);
+
+                clone
+                    .querySelector(
+                        "#selection"
+                    )
+                    ?.remove();
+
+                clone
+                    .querySelector(
+                        "#preview"
+                    )
+                    ?.remove();
+
+                clone
+                    .querySelector(
+                        "#grid"
+                    )
+                    ?.remove();
+
+                clone
+                    .removeAttribute(
+                        "style"
+                    );
+
+                clone.setAttribute(
+                    "width",
+                    "5000"
+                );
+
+                clone.setAttribute(
+                    "height",
+                    "4000"
+                );
+
+                this.addExportStyle(clone);
+
+                const text =
+                    '<?xml version="1.0" encoding="UTF-8"?>\n' +
+                    new XMLSerializer()
+                        .serializeToString(
+                            clone
+                        );
+
+                this.download(
+                    new Blob(
+                        [text],
+                        {
+                            type:
+                                "image/svg+xml"
+                        }
+                    ),
+                    "rail-diagram.svg"
+                );
+
+                this.toast(
+                    "SVGを書き出しました"
+                );
+
+            },
+
+            /* ========================================================
+               PNG EXPORT
+            ======================================================== */
+
+            objectsBounds() {
+
+                const pts = [];
+
+                this.objects.forEach(o => {
+
+                    const tr =
+                        o.getAttribute(
+                            "transform"
+                        ) || "";
+
+                    const m = tr.match(
+                        /translate\(\s*([-\d.]+)[ ,]([-\d.]+)\s*\)/
+                    );
+
+                    const ox = m ? Number(m[1]) : 0;
+                    const oy = m ? Number(m[2]) : 0;
+
+                    o.querySelectorAll(
+                        "line,path,rect,text,circle"
+                    ).forEach(el => {
+
+                        const tag = el.tagName;
+
+                        if (tag === "line") {
+
+                            pts.push([
+                                ox + Number(
+                                    el.getAttribute("x1")
+                                ),
+                                oy + Number(
+                                    el.getAttribute("y1")
+                                )
+                            ]);
+
+                            pts.push([
+                                ox + Number(
+                                    el.getAttribute("x2")
+                                ),
+                                oy + Number(
+                                    el.getAttribute("y2")
+                                )
+                            ]);
+
+                        } else if (tag === "rect") {
+
+                            const rx = ox + Number(
+                                el.getAttribute("x")
+                            );
+
+                            const ry = oy + Number(
+                                el.getAttribute("y")
+                            );
+
+                            const w = Number(
+                                el.getAttribute("width")
+                            );
+
+                            const h = Number(
+                                el.getAttribute("height")
+                            );
+
+                            pts.push(
+                                [rx, ry],
+                                [rx + w, ry],
+                                [rx, ry + h],
+                                [rx + w, ry + h]
+                            );
+
+                        } else if (tag === "text") {
+
+                            pts.push([
+                                ox + Number(
+                                    el.getAttribute("x")
+                                ),
+                                oy + Number(
+                                    el.getAttribute("y")
+                                )
+                            ]);
+
+                        }
+
+                    });
+
+                });
+
+                if (!pts.length) return null;
+
+                let minX = Infinity;
+                let minY = Infinity;
+                let maxX = -Infinity;
+                let maxY = -Infinity;
+
+                pts.forEach(p => {
+
+                    minX = Math.min(minX, p[0]);
+                    minY = Math.min(minY, p[1]);
+                    maxX = Math.max(maxX, p[0]);
+                    maxY = Math.max(maxY, p[1]);
+
+                });
+
+                // 余白
+                const pad = 40;
+
+                minX -= pad;
+                minY -= pad;
+                maxX += pad;
+                maxY += pad;
+
+                return {
+                    x: minX,
+                    y: minY,
+                    width: maxX - minX,
+                    height: maxY - minY
+                };
+
+            },
+
+            exportPNG() {
+
+                const clone =
+                    SVG.cloneNode(true);
+
+                clone
+                    .querySelector(
+                        "#selection"
+                    )
+                    ?.remove();
+
+                clone
+                    .querySelector(
+                        "#preview"
+                    )
+                    ?.remove();
+
+                clone
+                    .querySelector(
+                        "#grid"
+                    )
+                    ?.remove();
+
+                clone
+                    .removeAttribute(
+                        "style"
+                    );
+
+                const bounds =
+                    this.objectsBounds();
+
+                let width = 5000;
+                let height = 4000;
+                let vx = 0;
+                let vy = 0;
+
+                if (bounds) {
+
+                    width = bounds.width;
+                    height = bounds.height;
+                    vx = bounds.x;
+                    vy = bounds.y;
+
+                }
+
+                clone.setAttribute(
+                    "width",
+                    String(width)
+                );
+
+                clone.setAttribute(
+                    "height",
+                    String(height)
+                );
+
+                clone.setAttribute(
+                    "viewBox",
+                    `${vx} ${vy} ${width} ${height}`
+                );
+
+                this.addExportStyle(clone);
+
+                const xml =
+                    new XMLSerializer()
+                        .serializeToString(
+                            clone
+                        );
+
+                const blob =
+                    new Blob(
+                        [xml],
+                        {
+                            type:
+                                "image/svg+xml"
+                        }
+                    );
+
+                const url =
+                    URL.createObjectURL(
+                        blob
+                    );
+
+                const image =
+                    new Image();
+
+                image.onload = () => {
+
+                    const scale = 2;
+
+                    const canvas =
+                        document.createElement(
+                            "canvas"
+                        );
+
+                    canvas.width =
+                        Math.max(1,
+                            Math.round(
+                                width * scale
+                            )
+                        );
+
+                    canvas.height =
+                        Math.max(1,
+                            Math.round(
+                                height * scale
+                            )
+                        );
+
+                    const ctx =
+                        canvas.getContext("2d");
+
+                    ctx.fillStyle = "#fff";
+
+                    ctx.fillRect(
+                        0,
+                        0,
+                        canvas.width,
+                        canvas.height
+                    );
+
+                    ctx.drawImage(
+                        image,
+                        0,
+                        0,
+                        canvas.width,
+                        canvas.height
+                    );
+
+                    canvas.toBlob(
+                        png => {
+
+                            this.download(
+                                png,
+                                "rail-diagram.png"
+                            );
+
+                            URL.revokeObjectURL(
+                                url
+                            );
+
+                            this.toast(
+                                "PNGを書き出しました"
+                            );
+
+                        },
+                        "image/png"
+                    );
+
+                };
+
+                image.onerror = () => {
+
+                    URL.revokeObjectURL(url);
+
+                    alert(
+                        "PNGの生成に失敗しました。"
+                    );
+
+                };
+
+                image.src = url;
+
+            },
+
+            /* ========================================================
+               NEW
+            ======================================================== */
+
+            newDiagram() {
+
+                if (
+                    this.objects.length &&
+                    !confirm(
+                        "現在の図面を削除しますか？"
+                    )
+                )
+                    return;
+
+                OBJECTS.innerHTML = "";
+
+                this.objects = [];
+
+                this.selected = [];
+
+                this.history = [];
+                this.historyIndex = -1;
+
+                this.pushHistory();
+
+                this.updateStatus();
+
+                this.center();
+
+            },
+
+            /* ========================================================
+               DARK
+            ======================================================== */
+
+            toggleDark() {
+
+                document
+                    .body
+                    .classList.toggle(
+                        "dark"
+                    );
+
+            },
+
+            /* ========================================================
+               KEYBOARD
+            ======================================================== */
+
+            bindKeyboard() {
+
+                document.addEventListener(
+                    "keydown",
+                    e => {
+
+                        if (
+                            e.target.matches(
+                                "input,textarea,select"
+                            )
+                        )
+                            return;
+
+                        if (
+                            e.ctrlKey &&
+                            e.key.toLowerCase() === "z"
+                        ) {
+
+                            e.preventDefault();
+
+                            this.undo();
+
+                            return;
+
+                        }
+
+                        if (
+                            e.ctrlKey &&
+                            e.key.toLowerCase() === "y"
+                        ) {
+
+                            e.preventDefault();
+
+                            this.redo();
+
+                            return;
+
+                        }
+
+                        if (
+                            e.ctrlKey &&
+                            e.key.toLowerCase() === "c"
+                        ) {
+
+                            e.preventDefault();
+
+                            this.copy();
+
+                            return;
+
+                        }
+
+                        if (
+                            e.ctrlKey &&
+                            e.key.toLowerCase() === "v"
+                        ) {
+
+                            e.preventDefault();
+
+                            this.paste();
+
+                            return;
+
+                        }
+
+                        if (
+                            e.ctrlKey &&
+                            e.key.toLowerCase() === "s"
+                        ) {
+
+                            e.preventDefault();
+
+                            this.saveJSON();
+
+                            return;
+
+                        }
+
+                        if (
+                            e.key === "Delete" ||
+                            e.key === "Backspace"
+                        ) {
+
+                            this.deleteSelected();
+
+                            return;
+
+                        }
+
+                        if (e.key === "Escape") {
+
+                            this.clearSelection();
+
+                            PREVIEW.innerHTML = "";
+
+                            return;
+
+                        }
+
+                        const keys = {
+
+                            "v": "select",
+                            "l": "line",
+                            "p": "polyline",
+                            "c": "curve",
+                            "1": "pointL",
+                            "2": "pointR",
+                            "3": "scissors",
+                            "4": "doubleSlip",
+                            "h": "platform",
+                            "b": "buffer",
+                            "t": "text"
+
+                        };
+
+                        const tool =
+                            keys[
+                            e.key.toLowerCase()
+                            ];
+
+                        if (tool) {
+
+                            this.setTool(tool);
+
+                        }
+
+                    }
+                );
+
+            },
+
+            /* ========================================================
+               DOWNLOAD
+            ======================================================== */
+
+            download(blob, name) {
+
+                const url =
+                    URL.createObjectURL(
+                        blob
+                    );
+
+                const a =
+                    document.createElement("a");
+
+                a.href = url;
+                a.download = name;
+
+                document.body.appendChild(a);
+
+                a.click();
+
+                a.remove();
+
+                setTimeout(
+                    () => URL.revokeObjectURL(url),
+                    1000
+                );
+
+            },
+
+            /* ========================================================
+               TOAST
+            ======================================================== */
+
+            toast(message) {
+
+                const t =
+                    document.getElementById(
+                        "toast"
+                    );
+
+                t.textContent = message;
+
+                t.classList.add("show");
+
+                clearTimeout(
+                    this.toastTimer
+                );
+
+                this.toastTimer =
+                    setTimeout(
+                        () => {
+                            t.classList.remove(
+                                "show"
+                            );
+                        },
+                        1800
+                    );
 
             }
 
-            lastTouchTime=now;
-
-        }
-
-    },
-    {capture:true}
-);
+        };
 
 
-/* ============================================================
-   START
-============================================================ */
+        /* ============================================================
+           GLOBAL POINTER / DOUBLE TAP FIX
+        ============================================================ */
 
-window.addEventListener(
-    "DOMContentLoaded",
-    ()=>{
+        let lastTouchTime = 0;
 
-        Editor.init();
+        VIEW.addEventListener(
+            "pointerdown",
+            e => {
 
-    }
-);
+                if (
+                    e.pointerType === "touch"
+                ) {
 
-</script>
+                    const now = Date.now();
+
+                    if (
+                        now - lastTouchTime < 300
+                    ) {
+
+                        const p =
+                            Editor.point(
+                                e.clientX,
+                                e.clientY
+                            );
+
+                        Editor.zoomAt(
+                            e.clientX,
+                            e.clientY,
+                            Editor.zoomLevel * 1.5
+                        );
+
+                    }
+
+                    lastTouchTime = now;
+
+                }
+
+            },
+            { capture: true }
+        );
+
+
+        /* ============================================================
+           START
+        ============================================================ */
+
+        window.addEventListener(
+            "DOMContentLoaded",
+            () => {
+
+                Editor.init();
+
+            }
+        );
+
+    </script>
 
 </body>
+
 </html>
